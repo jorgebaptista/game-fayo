@@ -1,7 +1,5 @@
 fileFormatVersion: 2
 guid: 972a1bf83a0daad4b8b7d80e87814253
-timeCreated: 1532352086
-licenseType: Free
 TextureImporter:
   fileIDToRecycleName:
     21300000: run scarf sheet_0
@@ -17,8 +15,19 @@ TextureImporter:
     21300020: run scarf sheet_10
     21300022: run scarf sheet_11
     21300024: run scarf sheet_12
+    21300026: Fayo_Run_0
+    21300028: Fayo_Run_1
+    21300030: Fayo_Run_2
+    21300032: Fayo_Run_3
+    21300034: Fayo_Run_4
+    21300036: Fayo_Run_5
+    21300038: Fayo_Run_6
+    21300040: Fayo_Run_7
+    21300042: Fayo_Run_8
+    21300044: Fayo_Run_9
+    21300046: Fayo_Run_10
   externalObjects: {}
-  serializedVersion: 4
+  serializedVersion: 7
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -36,6 +45,8 @@ TextureImporter:
     heightScale: 0.25
     normalMapFilter: 0
   isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -46,7 +57,7 @@ TextureImporter:
     serializedVersion: 2
     filterMode: -1
     aniso: -1
-    mipBias: -1
+    mipBias: -100
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -58,18 +69,43 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spritePixelsToUnits: 400
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
   textureType: 8
   textureShape: 1
+  singleChannelComponent: 0
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
   platformSettings:
-  - buildTarget: DefaultTexturePlatform
+  - serializedVersion: 2
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+  - serializedVersion: 2
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+  - serializedVersion: 2
+    buildTarget: iPhone
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
@@ -79,7 +115,8 @@ TextureImporter:
     allowsAlphaSplitting: 0
     overridden: 0
     androidETC2FallbackOverride: 0
-  - buildTarget: Standalone
+  - serializedVersion: 2
+    buildTarget: Android
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
@@ -89,28 +126,9 @@ TextureImporter:
     allowsAlphaSplitting: 0
     overridden: 0
     androidETC2FallbackOverride: 0
-  - buildTarget: iPhone
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    androidETC2FallbackOverride: 0
-  - buildTarget: Android
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    androidETC2FallbackOverride: 0
-  - buildTarget: WebGL
-    maxTextureSize: 2048
+  - serializedVersion: 2
+    buildTarget: WebGL
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -123,176 +141,236 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: run scarf sheet_0
+      name: Fayo_Run_0
       rect:
         serializedVersion: 2
-        x: 794
-        y: 2439
-        width: 661
-        height: 533
+        x: 0
+        y: 2160
+        width: 1920
+        height: 1080
       alignment: 9
-      pivot: {x: 0.7415112, y: 0.23044081}
+      pivot: {x: 0.672, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
+      bones: []
+      spriteID: 21b1eedf3d282db429427b7595db4fa9
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     - serializedVersion: 2
-      name: run scarf sheet_1
+      name: Fayo_Run_1
       rect:
         serializedVersion: 2
-        x: 2714
-        y: 2444
-        width: 652
-        height: 528
+        x: 1920
+        y: 2160
+        width: 1920
+        height: 1080
       alignment: 9
-      pivot: {x: 0.7415112, y: 0.2304408}
+      pivot: {x: 0.672, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
+      bones: []
+      spriteID: db0bce9b7acb4054d8524be5016ee79c
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     - serializedVersion: 2
-      name: run scarf sheet_2
+      name: Fayo_Run_2
       rect:
         serializedVersion: 2
-        x: 4637
-        y: 2445
-        width: 637
-        height: 530
+        x: 3840
+        y: 2160
+        width: 1920
+        height: 1080
       alignment: 9
-      pivot: {x: 0.7415112, y: 0.2304408}
+      pivot: {x: 0.672, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
+      bones: []
+      spriteID: a115f72cfb3de4345b86b2f1fcab326e
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     - serializedVersion: 2
-      name: run scarf sheet_3
+      name: Fayo_Run_3
       rect:
         serializedVersion: 2
-        x: 6555
-        y: 2440
-        width: 660
-        height: 524
+        x: 5760
+        y: 2160
+        width: 1920
+        height: 1080
       alignment: 9
-      pivot: {x: 0.7415112, y: 0.2304408}
+      pivot: {x: 0.672, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
+      bones: []
+      spriteID: 40f2202f482dee34281543712cd840e8
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     - serializedVersion: 2
-      name: run scarf sheet_4
+      name: Fayo_Run_4
       rect:
         serializedVersion: 2
-        x: 795
-        y: 1359
-        width: 646
-        height: 531
+        x: 0
+        y: 1080
+        width: 1920
+        height: 1080
       alignment: 9
-      pivot: {x: 0.7415112, y: 0.2304408}
+      pivot: {x: 0.672, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
+      bones: []
+      spriteID: 1ac7a6125104e234c8e0cf3a8f12be4a
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     - serializedVersion: 2
-      name: run scarf sheet_5
+      name: Fayo_Run_5
       rect:
         serializedVersion: 2
-        x: 2700
-        y: 1360
-        width: 677
-        height: 530
+        x: 1920
+        y: 1080
+        width: 1920
+        height: 1080
       alignment: 9
-      pivot: {x: 0.7415112, y: 0.2304408}
+      pivot: {x: 0.672, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
+      bones: []
+      spriteID: 2cf9f17965289f840a365674844a9e29
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     - serializedVersion: 2
-      name: run scarf sheet_6
+      name: Fayo_Run_6
       rect:
         serializedVersion: 2
-        x: 4630
-        y: 1363
-        width: 682
-        height: 532
+        x: 3840
+        y: 1080
+        width: 1920
+        height: 1080
       alignment: 9
-      pivot: {x: 0.7415112, y: 0.2304408}
+      pivot: {x: 0.672, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
+      bones: []
+      spriteID: 1959f01db577ddb43b36ab63a403c494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     - serializedVersion: 2
-      name: run scarf sheet_7
+      name: Fayo_Run_7
       rect:
         serializedVersion: 2
-        x: 6555
-        y: 1350
-        width: 645
-        height: 541
+        x: 5760
+        y: 1080
+        width: 1920
+        height: 1080
       alignment: 9
-      pivot: {x: 0.7415112, y: 0.2304408}
+      pivot: {x: 0.672, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
+      bones: []
+      spriteID: 8906784c35628204bb9c40ec5df7138f
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     - serializedVersion: 2
-      name: run scarf sheet_8
+      name: Fayo_Run_8
       rect:
         serializedVersion: 2
-        x: 699
-        y: 298
-        width: 657
-        height: 502
+        x: 0
+        y: 0
+        width: 1920
+        height: 1080
       alignment: 9
-      pivot: {x: 0.7415112, y: 0.2304408}
+      pivot: {x: 0.63, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
+      bones: []
+      spriteID: b78799386e7edf848a6c86c628ac10f6
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     - serializedVersion: 2
-      name: run scarf sheet_9
+      name: Fayo_Run_9
       rect:
         serializedVersion: 2
-        x: 2709
-        y: 279
-        width: 623
-        height: 518
+        x: 1920
+        y: 0
+        width: 1920
+        height: 1080
       alignment: 9
-      pivot: {x: 0.7415112, y: 0.2304408}
+      pivot: {x: 0.672, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
+      bones: []
+      spriteID: ce8763cb6b9c00d489b36aecaa7663f5
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     - serializedVersion: 2
-      name: run scarf sheet_10
+      name: Fayo_Run_10
       rect:
         serializedVersion: 2
-        x: 4630
-        y: 264
-        width: 652
-        height: 532
+        x: 3840
+        y: 0
+        width: 1920
+        height: 1080
       alignment: 9
-      pivot: {x: 0.7415112, y: 0.2304408}
+      pivot: {x: 0.672, y: 0.4}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
-    - serializedVersion: 2
-      name: run scarf sheet_11
-      rect:
-        serializedVersion: 2
-        x: 3145
-        y: 273
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
+      bones: []
+      spriteID: b229dc997198b2344b205775cabbc6ca
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
+    bones: []
+    spriteID: 63b7d995599b6364892735bd646b54dd
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
   spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
