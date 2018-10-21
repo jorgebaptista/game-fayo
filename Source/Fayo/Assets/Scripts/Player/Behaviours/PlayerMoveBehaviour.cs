@@ -5,8 +5,11 @@ using UnityEngine;
 public class PlayerMoveBehaviour : StateMachineBehaviour
 {
     [SerializeField]
-    [Tooltip("Is this the initial animation?")]
+    [Tooltip("Is this starting animation?")]
     bool init;
+    [SerializeField]
+    [Tooltip("Can player move while this animation is playing?")]
+    bool canMove;
 
     PlayerScript playerScript;
 
@@ -14,11 +17,12 @@ public class PlayerMoveBehaviour : StateMachineBehaviour
     {
         playerScript = playerScript ?? animator.GetComponent<PlayerScript>();
 
-        if (!init) playerScript.ToggleMove(false);
+        if (!init) playerScript.ToggleMove(canMove);
     }
 
     override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
         if (init) playerScript.ToggleMove(true);
+        else playerScript.ToggleMove(false);
     }
 }

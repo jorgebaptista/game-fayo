@@ -21,7 +21,7 @@ public class PlayerScript : MonoBehaviour
     float accelerationTime = 2f;
     [SerializeField]
     [Tooltip("Time until movement reaches 0 Speed value.")]
-    float deaccelerationTime = 5f;
+    float deceleration = 9f;
 
     [Space]
     [SerializeField]
@@ -64,7 +64,7 @@ public class PlayerScript : MonoBehaviour
     [SerializeField]
     LayerMask groundLayerMask;
 
-    bool jump, isGrounded;
+    bool jump, isGrounded, canMoveInAir;
 
     Animator myAnimator;
     Rigidbody2D myRigidBody2D;
@@ -80,20 +80,30 @@ public class PlayerScript : MonoBehaviour
         horizontal = Input.GetAxisRaw("Horizontal");
 
         jump = Input.GetButtonDown("Jump");
-        if (jump && isGrounded) myAnimator.SetTrigger("Jump");
+        if (jump && isGrounded)
+        {
+            myAnimator.SetTrigger("Jump");
+            currentMoveSpeed = 0;
+        }
+
+        print(isMoving + " && " + (Mathf.Abs(horizontal) > 0));
+        print(currentMoveSpeed);
     }
 
     void FixedUpdate()
     {
         #region Movement
-        myAnimator.SetFloat("Horizontal", Mathf.Abs(horizontal) > 0 || currentMoveSpeed > 0 ? Mathf.Lerp(minMoveAnimSpeed, maxMoveAnimSpeed, currentMoveSpeed / maxMoveSpeed) : 0);
 
-        currentMoveSpeed = isMoving && Mathf.Abs(horizontal) > 0? Mathf.Clamp(currentMoveSpeed + accelerationTime * Time.deltaTime, minMoveSpeed, maxMoveSpeed) : 
-            Mathf.Clamp(currentMoveSpeed - deaccelerationTime * Time.deltaTime, 0, maxMoveSpeed);
+        //*** Animation bug on movement moving right after movespeed is 0
+        myAnimator.SetFloat("Horizontal", Mathf.Abs(horizontal) > 0 || (currentMoveSpeed > 0 && isMoving)? 
+            Mathf.Lerp(minMoveAnimSpeed, maxMoveAnimSpeed, currentMoveSpeed / maxMoveSpeed) : 0);
+
+        currentMoveSpeed = (isMoving || canMoveInAir) && Mathf.Abs(horizontal) > 0 ? Mathf.Clamp(currentMoveSpeed + accelerationTime * Time.deltaTime, minMoveSpeed, maxMoveSpeed) : 
+            Mathf.Clamp(currentMoveSpeed - deceleration * Time.deltaTime, 0, maxMoveSpeed);
 
         myRigidBody2D.velocity = new Vector2(currentHorizontal * currentMoveSpeed, myRigidBody2D.velocity.y);
 
-        if (!(Mathf.Abs(horizontal) > 0)) isMoving = false;
+        if (horizontal == 0 && currentMoveSpeed == 0) isMoving = false;
         else if (currentMoveSpeed > 0 && canMove) isMoving = true;
 
         if (horizontal > 0 && isFacingLeft || horizontal < 0 && !isFacingLeft) Flip();
@@ -108,6 +118,11 @@ public class PlayerScript : MonoBehaviour
     void Jump()
     {
         myRigidBody2D.AddForce(new Vector2(0, jumpForce));
+    }
+
+    public void ToggleCanMoveInAir(bool toggle)
+    {
+        canMoveInAir = toggle;
     }
 
     #region Debug
