@@ -51,6 +51,7 @@ public class PlayerScript : MonoBehaviour
     }
     #endregion
 
+    #region Jump
     [Header("Jump Settings")]
     [Space]
     [SerializeField]
@@ -65,6 +66,17 @@ public class PlayerScript : MonoBehaviour
     LayerMask groundLayerMask;
 
     bool jump, isGrounded, canMoveInAir;
+
+    void Jump()
+    {
+        myRigidBody2D.AddForce(new Vector2(0, jumpForce));
+    }
+
+    public void ToggleCanMoveInAir(bool toggle)
+    {
+        canMoveInAir = toggle;
+    } 
+    #endregion
 
     Animator myAnimator;
     Rigidbody2D myRigidBody2D;
@@ -86,8 +98,8 @@ public class PlayerScript : MonoBehaviour
             currentMoveSpeed = 0;
         }
 
-        print(isMoving + " && " + (Mathf.Abs(horizontal) > 0));
-        print(currentMoveSpeed);
+        //print(isMoving + " && " + (Mathf.Abs(horizontal) > 0));
+        //print(currentMoveSpeed);
     }
 
     void FixedUpdate()
@@ -109,20 +121,12 @@ public class PlayerScript : MonoBehaviour
         if (horizontal > 0 && isFacingLeft || horizontal < 0 && !isFacingLeft) Flip();
         #endregion
 
+        #region Jump
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayerMask);
 
         myAnimator.SetBool("Is Grounded", isGrounded);
-        myAnimator.SetFloat("Vertical", myRigidBody2D.velocity.y);
-    }
-
-    void Jump()
-    {
-        myRigidBody2D.AddForce(new Vector2(0, jumpForce));
-    }
-
-    public void ToggleCanMoveInAir(bool toggle)
-    {
-        canMoveInAir = toggle;
+        myAnimator.SetFloat("Vertical", myRigidBody2D.velocity.y); 
+        #endregion
     }
 
     #region Debug

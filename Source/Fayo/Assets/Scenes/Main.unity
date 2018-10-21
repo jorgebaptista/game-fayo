@@ -466,11 +466,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   minMoveSpeed: 2
-  maxMoveSpeed: 6
+  maxMoveSpeed: 5.5
   accelerationTime: 3
-  deceleration: 9
+  deceleration: 11
   minMoveAnimSpeed: 0.6
-  maxMoveAnimSpeed: 1.9
+  maxMoveAnimSpeed: 2
   jumpForce: 350
   groundCheck: {fileID: 2093922171}
   groundCheckRadius: 0.15
