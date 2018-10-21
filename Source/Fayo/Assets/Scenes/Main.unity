@@ -463,8 +463,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44e66b5fd3692d14d853f3180f782075, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minMoveSpeed: 1
-  maxMoveSpeed: 7
-  accelerationTime: 2
-  minMoveAnimSpeed: 0.5
-  maxMoveAnimSpeed: 2
+  minMoveSpeed: 2
+  maxMoveSpeed: 6
+  accelerationTime: 3
+  deaccelerationTime: 10
+  minMoveAnimSpeed: 0.6
+  maxMoveAnimSpeed: 1.9
