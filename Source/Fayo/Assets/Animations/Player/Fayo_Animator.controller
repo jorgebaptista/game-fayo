@@ -68,7 +68,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e20387f74c05c844beaf243f973a138, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  init: 0
+  init: 1
   canMove: 1
 --- !u!114 &114255166196573414
 MonoBehaviour:
@@ -724,8 +724,8 @@ AnimatorState:
   m_Motion: {fileID: 7400000, guid: 8f56f1bfab521c1418b979c6e13da32d, type: 2}
   m_Tag: 
   m_SpeedParameter: Horizontal
-  m_MirrorParameter: 
-  m_CycleOffsetParameter: 
+  m_MirrorParameter: Is Grounded
+  m_CycleOffsetParameter: Horizontal
   m_TimeParameter: Horizontal
 --- !u!1102 &1102832290613945132
 AnimatorState:
