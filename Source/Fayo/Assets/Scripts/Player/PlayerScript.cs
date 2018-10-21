@@ -1,6 +1,11 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+#region Debug
+#if UNITY_EDITOR
+using UnityEditor;
+#endif 
+#endregion
 
 public class PlayerScript : MonoBehaviour
 {
@@ -37,8 +42,6 @@ public class PlayerScript : MonoBehaviour
 
         isFacingLeft = !isFacingLeft;
         currentHorizontal *= -1;
-
-        //canMove = true;
     }
 
     public void ToggleMove(bool toggle)
@@ -47,6 +50,21 @@ public class PlayerScript : MonoBehaviour
         isMoving = toggle;
     }
     #endregion
+
+    [Header("Jump Settings")]
+    [Space]
+    [SerializeField]
+    float jumpForce = 350f;
+
+    [Space]
+    [SerializeField]
+    Transform groundCheck;
+    [SerializeField]
+    float groundCheckRadius = 0.2f;
+    [SerializeField]
+    LayerMask groundLayerMask;
+
+    bool jump, isGrounded;
 
     Animator myAnimator;
     Rigidbody2D myRigidBody2D;
@@ -61,7 +79,8 @@ public class PlayerScript : MonoBehaviour
     {
         horizontal = Input.GetAxisRaw("Horizontal");
 
-        print(currentMoveSpeed);
+        jump = Input.GetButtonDown("Jump");
+        if (jump && isGrounded) myAnimator.SetTrigger("Jump");
     }
 
     void FixedUpdate()
@@ -79,5 +98,25 @@ public class PlayerScript : MonoBehaviour
 
         if (horizontal > 0 && isFacingLeft || horizontal < 0 && !isFacingLeft) Flip();
         #endregion
+
+        isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayerMask);
+
+        myAnimator.SetBool("Is Grounded", isGrounded);
+        myAnimator.SetFloat("Vertical", myRigidBody2D.velocity.y);
     }
+
+    void Jump()
+    {
+        myRigidBody2D.AddForce(new Vector2(0, jumpForce));
+    }
+
+    #region Debug
+#if UNITY_EDITOR
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.green;
+        Gizmos.DrawSphere(groundCheck.position, groundCheckRadius);
+    }
+#endif 
+    #endregion
 }
