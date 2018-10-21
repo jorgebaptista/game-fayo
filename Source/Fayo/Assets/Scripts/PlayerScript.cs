@@ -4,12 +4,28 @@ using UnityEngine;
 
 public class PlayerScript : MonoBehaviour
 {
+    #region Movement
+    [Header("Movement Settings")]
+    [Space]
     [SerializeField]
-    float moveSpeed = 5f;
+    float minMoveSpeed = 1f;
+    [SerializeField]
+    float maxMoveSpeed = 5f;
+    [SerializeField]
+    [Tooltip("Time until movement reaches Max Movement Speed value.")]
+    float accelerationTime = 2f;
 
-    bool isFacingLeft;
+    [Space]
+    [SerializeField]
+    [Tooltip("Minimum value of run animation according to movement speed")]
+    float minMoveAnimSpeed = 0.7f;
+    [SerializeField]
+    [Tooltip("Maximum value of run animation according to movement speed")]
+    float maxMoveAnimSpeed = 1.8f;
 
-    float horizontal;
+    bool isFacingLeft, isMoving;
+    float horizontal, currentMoveSpeed;
+    #endregion
 
     Animator myAnimator;
     Rigidbody2D myRigidBody2D;
@@ -22,15 +38,21 @@ public class PlayerScript : MonoBehaviour
 
     void Update()
     {
-        horizontal = Input.GetAxis("Horizontal");
+        horizontal = Input.GetAxisRaw("Horizontal");
     }
 
     void FixedUpdate()
     {
-        myAnimator.SetFloat("Horizontal", Mathf.Abs(horizontal));
-        myRigidBody2D.velocity = new Vector2(horizontal * moveSpeed, myRigidBody2D.velocity.y);
+        #region Movement
+        currentMoveSpeed = isMoving ? Mathf.Clamp(currentMoveSpeed + accelerationTime * Time.deltaTime, minMoveSpeed, maxMoveSpeed) : 0;
+        myRigidBody2D.velocity = new Vector2(horizontal * currentMoveSpeed, myRigidBody2D.velocity.y);
+
+        myAnimator.SetFloat("Horizontal", isMoving? Mathf.Lerp(minMoveAnimSpeed, maxMoveAnimSpeed, currentMoveSpeed / maxMoveSpeed) : 0);
+
+        isMoving = Mathf.Abs(horizontal) > 0;
 
         if (horizontal > 0 && isFacingLeft || horizontal < 0 && !isFacingLeft) Flip();
+        #endregion
     }
 
     void Flip()
@@ -39,6 +61,7 @@ public class PlayerScript : MonoBehaviour
         myLocalRotation.y += 180f;
         transform.localEulerAngles = myLocalRotation;
 
+        isMoving = false;
         isFacingLeft = !isFacingLeft;
     }
 }
