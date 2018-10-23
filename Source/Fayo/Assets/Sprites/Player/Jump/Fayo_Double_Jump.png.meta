@@ -1,7 +1,5 @@
 fileFormatVersion: 2
 guid: 5332ce7cb6fb81a478ec7af7a0ecfb01
-timeCreated: 1532352067
-licenseType: Free
 TextureImporter:
   fileIDToRecycleName:
     21300000: salto sheet_0
@@ -12,8 +10,16 @@ TextureImporter:
     21300010: salto sheet_5
     21300012: salto sheet_6
     21300014: salto sheet_7
+    21300016: Fayo_Double_Jump_0
+    21300018: Fayo_Double_Jump_1
+    21300020: Fayo_Double_Jump_2
+    21300022: Fayo_Double_Jump_3
+    21300024: Fayo_Double_Jump_4
+    21300026: Fayo_Double_Jump_5
+    21300028: Fayo_Double_Jump_6
+    21300030: Fayo_Double_Jump_7
   externalObjects: {}
-  serializedVersion: 4
+  serializedVersion: 7
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -31,6 +37,8 @@ TextureImporter:
     heightScale: 0.25
     normalMapFilter: 0
   isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -41,7 +49,7 @@ TextureImporter:
     serializedVersion: 2
     filterMode: -1
     aniso: -1
-    mipBias: -1
+    mipBias: -100
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -53,18 +61,43 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spritePixelsToUnits: 400
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
   textureType: 8
   textureShape: 1
+  singleChannelComponent: 0
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
   platformSettings:
-  - buildTarget: DefaultTexturePlatform
+  - serializedVersion: 2
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+  - serializedVersion: 2
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+  - serializedVersion: 2
+    buildTarget: iPhone
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
@@ -74,7 +107,8 @@ TextureImporter:
     allowsAlphaSplitting: 0
     overridden: 0
     androidETC2FallbackOverride: 0
-  - buildTarget: Standalone
+  - serializedVersion: 2
+    buildTarget: Android
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
@@ -84,28 +118,9 @@ TextureImporter:
     allowsAlphaSplitting: 0
     overridden: 0
     androidETC2FallbackOverride: 0
-  - buildTarget: iPhone
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    androidETC2FallbackOverride: 0
-  - buildTarget: Android
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    androidETC2FallbackOverride: 0
-  - buildTarget: WebGL
-    maxTextureSize: 2048
+  - serializedVersion: 2
+    buildTarget: WebGL
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -118,7 +133,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: salto sheet_0
+      name: Fayo_Double_Jump_0
       rect:
         serializedVersion: 2
         x: 0
@@ -126,13 +141,19 @@ TextureImporter:
         width: 1920
         height: 1080
       alignment: 9
-      pivot: {x: 0.5308388, y: 0.45614037}
+      pivot: {x: 0.53, y: 0.53}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
+      bones: []
+      spriteID: d63b7112343f423439a95df27f1468aa
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     - serializedVersion: 2
-      name: salto sheet_1
+      name: Fayo_Double_Jump_1
       rect:
         serializedVersion: 2
         x: 1920
@@ -140,13 +161,19 @@ TextureImporter:
         width: 1920
         height: 1080
       alignment: 9
-      pivot: {x: 0.5308388, y: 0.4561404}
+      pivot: {x: 0.53, y: 0.53}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
+      bones: []
+      spriteID: 3eb6fc03fe16b70469004284ea381f6f
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     - serializedVersion: 2
-      name: salto sheet_2
+      name: Fayo_Double_Jump_2
       rect:
         serializedVersion: 2
         x: 3840
@@ -154,13 +181,19 @@ TextureImporter:
         width: 1920
         height: 1080
       alignment: 9
-      pivot: {x: 0.5308388, y: 0.4561404}
+      pivot: {x: 0.53, y: 0.53}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
+      bones: []
+      spriteID: ccbf8dddcfeec57458a78a264b59b57a
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     - serializedVersion: 2
-      name: salto sheet_3
+      name: Fayo_Double_Jump_3
       rect:
         serializedVersion: 2
         x: 0
@@ -168,13 +201,19 @@ TextureImporter:
         width: 1920
         height: 1080
       alignment: 9
-      pivot: {x: 0.5308388, y: 0.4561404}
+      pivot: {x: 0.53, y: 0.53}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
+      bones: []
+      spriteID: f2d215251e031014382a6618586971f6
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     - serializedVersion: 2
-      name: salto sheet_4
+      name: Fayo_Double_Jump_4
       rect:
         serializedVersion: 2
         x: 1920
@@ -182,13 +221,19 @@ TextureImporter:
         width: 1920
         height: 1080
       alignment: 9
-      pivot: {x: 0.5308388, y: 0.4561404}
+      pivot: {x: 0.53, y: 0.53}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
+      bones: []
+      spriteID: 2b8319af03230184c97194b9134d37a9
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     - serializedVersion: 2
-      name: salto sheet_5
+      name: Fayo_Double_Jump_5
       rect:
         serializedVersion: 2
         x: 3840
@@ -196,13 +241,19 @@ TextureImporter:
         width: 1920
         height: 1080
       alignment: 9
-      pivot: {x: 0.5308388, y: 0.4561404}
+      pivot: {x: 0.53, y: 0.53}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
+      bones: []
+      spriteID: 56125ed2984d566418a30df7e5a26190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     - serializedVersion: 2
-      name: salto sheet_6
+      name: Fayo_Double_Jump_6
       rect:
         serializedVersion: 2
         x: 0
@@ -210,13 +261,19 @@ TextureImporter:
         width: 1920
         height: 1080
       alignment: 9
-      pivot: {x: 0.5308388, y: 0.4561404}
+      pivot: {x: 0.53, y: 0.53}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
+      bones: []
+      spriteID: 9a979daf2024b6949842dbaf4b662765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     - serializedVersion: 2
-      name: salto sheet_7
+      name: Fayo_Double_Jump_7
       rect:
         serializedVersion: 2
         x: 1920
@@ -224,14 +281,28 @@ TextureImporter:
         width: 1920
         height: 1080
       alignment: 9
-      pivot: {x: 0.5308388, y: 0.4561404}
+      pivot: {x: 0.53, y: 0.53}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
+      bones: []
+      spriteID: 2484ba92e1ad88d498eb8f4c613aaa23
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
+    bones: []
+    spriteID: 19cf87065b4a8c64a852018cf2cac43d
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
   spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 

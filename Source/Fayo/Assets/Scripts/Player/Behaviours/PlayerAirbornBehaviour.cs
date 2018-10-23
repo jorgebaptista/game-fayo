@@ -5,8 +5,8 @@ using UnityEngine;
 public class PlayerAirbornBehaviour : StateMachineBehaviour
 {
     [SerializeField]
-    [Tooltip("Can player move in air while this animation is playing?")]
-    bool canMove;
+    [Tooltip("Is player airborne while this animation is playing?")]
+    bool airborne;
 
     PlayerScript playerScript;
 
@@ -14,6 +14,6 @@ public class PlayerAirbornBehaviour : StateMachineBehaviour
     {
         playerScript = playerScript ?? animator.GetComponent<PlayerScript>();
 
-        playerScript.ToggleCanMoveInAir(canMove);
+        playerScript.ToggleAirborne(airborne);
     }
 }

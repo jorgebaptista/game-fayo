@@ -55,7 +55,11 @@ public class PlayerScript : MonoBehaviour
     [Header("Jump Settings")]
     [Space]
     [SerializeField]
-    float jumpForce = 350f;
+    [Tooltip("How strong should jump be in newtons?")]
+    float jumpForce = 300f;
+    [SerializeField]
+    [Tooltip("How strong should double jump be in newtons?")]
+    float doubleJumpForce = 250f;
 
     [Space]
     [SerializeField]
@@ -65,18 +69,37 @@ public class PlayerScript : MonoBehaviour
     [SerializeField]
     LayerMask groundLayerMask;
 
-    bool jump, isGrounded, canMoveInAir;
+    bool jump, isGrounded, isAirborne, canDoubleJump = true;
 
     void Jump()
     {
-        myRigidBody2D.AddForce(new Vector2(0, jumpForce));
+        //** Double jump limit when near ground??
+
+        myRigidBody2D.velocity = new Vector2(myRigidBody2D.velocity.x, 0);
+        myRigidBody2D.AddForce(new Vector2(0, canDoubleJump? doubleJumpForce : jumpForce));
     }
 
-    public void ToggleCanMoveInAir(bool toggle)
+    public void ToggleAirborne(bool toggle)
     {
-        canMoveInAir = toggle;
-    } 
+        isAirborne = toggle;
+    }
+
+    public void ToggleCanDoubleJump(bool toggle)
+    {
+        canDoubleJump = toggle;
+    }
     #endregion
+
+    [SerializeField]
+    [Tooltip("Force of dash action in newtons.")]
+    float dashForce = 200f;
+
+    bool dash;
+
+    void Dash()
+    {
+
+    }
 
     Animator myAnimator;
     Rigidbody2D myRigidBody2D;
@@ -92,11 +115,14 @@ public class PlayerScript : MonoBehaviour
         horizontal = Input.GetAxisRaw("Horizontal");
 
         jump = Input.GetButtonDown("Jump");
-        if (jump && isGrounded)
+        if (jump && ((isGrounded && !isAirborne) || (!isGrounded && canDoubleJump)))
         {
             myAnimator.SetTrigger("Jump");
             currentMoveSpeed = 0;
         }
+
+        dash = Input.GetButtonDown("Dash");
+        if (dash) myAnimator.SetTrigger("Dash");
 
         //print(isMoving + " && " + (Mathf.Abs(horizontal) > 0));
         //print(currentMoveSpeed);
@@ -110,7 +136,7 @@ public class PlayerScript : MonoBehaviour
         myAnimator.SetFloat("Horizontal", Mathf.Abs(horizontal) > 0 || (currentMoveSpeed > 0 && isMoving)? 
             Mathf.Lerp(minMoveAnimSpeed, maxMoveAnimSpeed, currentMoveSpeed / maxMoveSpeed) : 0);
 
-        currentMoveSpeed = (isMoving || canMoveInAir) && Mathf.Abs(horizontal) > 0 ? Mathf.Clamp(currentMoveSpeed + accelerationTime * Time.deltaTime, minMoveSpeed, maxMoveSpeed) : 
+        currentMoveSpeed = (isMoving || isAirborne) && Mathf.Abs(horizontal) > 0 ? Mathf.Clamp(currentMoveSpeed + accelerationTime * Time.deltaTime, minMoveSpeed, maxMoveSpeed) : 
             Mathf.Clamp(currentMoveSpeed - deceleration * Time.deltaTime, 0, maxMoveSpeed);
 
         myRigidBody2D.velocity = new Vector2(currentHorizontal * currentMoveSpeed, myRigidBody2D.velocity.y);

@@ -410,7 +410,7 @@ TextureImporter:
         width: 1920
         height: 1080
       alignment: 9
-      pivot: {x: 0.55436665, y: 0.4268187}
+      pivot: {x: 0.55436665, y: 0.38}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []

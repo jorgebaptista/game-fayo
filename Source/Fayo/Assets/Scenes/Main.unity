@@ -471,12 +471,14 @@ MonoBehaviour:
   deceleration: 11
   minMoveAnimSpeed: 0.6
   maxMoveAnimSpeed: 2
-  jumpForce: 350
+  jumpForce: 300
+  doubleJumpForce: 250
   groundCheck: {fileID: 2093922171}
   groundCheckRadius: 0.15
   groundLayerMask:
     serializedVersion: 2
     m_Bits: 256
+  dashForce: 200
 --- !u!1 &2047469197
 GameObject:
   m_ObjectHideFlags: 0
