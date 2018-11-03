@@ -26,6 +26,10 @@ TextureImporter:
     21300042: Fayo_Run_8
     21300044: Fayo_Run_9
     21300046: Fayo_Run_10
+    21300048: Fayo_Run_11
+    21300050: Fayo_Run_12
+    21300052: Fayo_Run_13
+    21300054: Fayo_Run_14
   externalObjects: {}
   serializedVersion: 7
   mipmaps:
@@ -65,7 +69,7 @@ TextureImporter:
   lightmap: 0
   compressionQuality: 50
   spriteMode: 2
-  spriteExtrude: 1
+  spriteExtrude: 0
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
@@ -149,13 +153,13 @@ TextureImporter:
         width: 1920
         height: 1080
       alignment: 9
-      pivot: {x: 0.672, y: 0.4}
+      pivot: {x: 0.667, y: 0.39}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 21b1eedf3d282db429427b7595db4fa9
+      spriteID: 881d860544b9b104fb6588816d342a65
       vertices: []
       indices: 
       edges: []
@@ -169,13 +173,13 @@ TextureImporter:
         width: 1920
         height: 1080
       alignment: 9
-      pivot: {x: 0.665, y: 0.4}
+      pivot: {x: 0.659, y: 0.39}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: db0bce9b7acb4054d8524be5016ee79c
+      spriteID: e0ffa2690b62de244a40c148243a4c56
       vertices: []
       indices: 
       edges: []
@@ -189,13 +193,13 @@ TextureImporter:
         width: 1920
         height: 1080
       alignment: 9
-      pivot: {x: 0.655, y: 0.4}
+      pivot: {x: 0.65, y: 0.39}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a115f72cfb3de4345b86b2f1fcab326e
+      spriteID: 3a18e8e3e61061c4b833840feb1309fb
       vertices: []
       indices: 
       edges: []
@@ -209,13 +213,13 @@ TextureImporter:
         width: 1920
         height: 1080
       alignment: 9
-      pivot: {x: 0.665, y: 0.4}
+      pivot: {x: 0.65, y: 0.39}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 40f2202f482dee34281543712cd840e8
+      spriteID: 8e9177ebc05d1c5428c7fcb8fa831005
       vertices: []
       indices: 
       edges: []
@@ -229,13 +233,13 @@ TextureImporter:
         width: 1920
         height: 1080
       alignment: 9
-      pivot: {x: 0.66, y: 0.4}
+      pivot: {x: 0.65, y: 0.39}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1ac7a6125104e234c8e0cf3a8f12be4a
+      spriteID: bc518e3701de32643b4580e8ba18b682
       vertices: []
       indices: 
       edges: []
@@ -244,18 +248,18 @@ TextureImporter:
       name: Fayo_Run_5
       rect:
         serializedVersion: 2
-        x: 1917
+        x: 1920
         y: 1080
         width: 1920
         height: 1080
       alignment: 9
-      pivot: {x: 0.665, y: 0.4}
+      pivot: {x: 0.655, y: 0.39}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2cf9f17965289f840a365674844a9e29
+      spriteID: bda6ab662305f6f4ea31ec55c8ca64b8
       vertices: []
       indices: 
       edges: []
@@ -269,13 +273,13 @@ TextureImporter:
         width: 1920
         height: 1080
       alignment: 9
-      pivot: {x: 0.672, y: 0.4}
+      pivot: {x: 0.659, y: 0.39}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1959f01db577ddb43b36ab63a403c494
+      spriteID: e17db3d12c76b0d4ca0b1eecadf88563
       vertices: []
       indices: 
       edges: []
@@ -289,13 +293,13 @@ TextureImporter:
         width: 1920
         height: 1080
       alignment: 9
-      pivot: {x: 0.667, y: 0.4}
+      pivot: {x: 0.65, y: 0.39}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8906784c35628204bb9c40ec5df7138f
+      spriteID: 7d839b334e14c54478ab3f840879cd64
       vertices: []
       indices: 
       edges: []
@@ -309,13 +313,13 @@ TextureImporter:
         width: 1920
         height: 1080
       alignment: 9
-      pivot: {x: 0.617, y: 0.4}
+      pivot: {x: 0.6, y: 0.39}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b78799386e7edf848a6c86c628ac10f6
+      spriteID: 5ef1209634ae5214c9cb4d232eea5477
       vertices: []
       indices: 
       edges: []
@@ -329,13 +333,13 @@ TextureImporter:
         width: 1920
         height: 1080
       alignment: 9
-      pivot: {x: 0.65, y: 0.4}
+      pivot: {x: 0.635, y: 0.39}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ce8763cb6b9c00d489b36aecaa7663f5
+      spriteID: aa95349c731e9314489e17f456911ec8
       vertices: []
       indices: 
       edges: []
@@ -349,13 +353,13 @@ TextureImporter:
         width: 1920
         height: 1080
       alignment: 9
-      pivot: {x: 0.672, y: 0.4}
+      pivot: {x: 0.659, y: 0.39}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b229dc997198b2344b205775cabbc6ca
+      spriteID: 791212da90ecb4a42ad782f354b6cce5
       vertices: []
       indices: 
       edges: []
