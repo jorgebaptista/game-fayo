@@ -13,7 +13,7 @@ public class CameraScript : MonoBehaviour
     [Header("Camera Scroll Properties")]
     [Space]
     [SerializeField]
-    private float speed = 0.2f;
+    private float delay = 0.2f;
 
     [Space]
     [SerializeField]
@@ -28,7 +28,7 @@ public class CameraScript : MonoBehaviour
     [Space]
     [SerializeField]
     [Tooltip("Limit camera movement? (ej. not allowing camera to go outside boundaries of map) " +
-        "Must set limits according to map size, use the purple line as a guiding.")]
+        "Must set limits according to map size, use the magenta rectangle in the editor as a guiding.")]
     private bool useLimits;
 
     [SerializeField]
@@ -78,9 +78,8 @@ public class CameraScript : MonoBehaviour
         SetupRealLimits(GetComponent<Camera>());
         offset = transform.position;
     }
-
-    //LateUpdate IF player is moving IN UPDATE???
-    private void FixedUpdate()
+    
+    private void LateUpdate()
     {
         if (!followPlayer)
         {
@@ -105,17 +104,38 @@ public class CameraScript : MonoBehaviour
         }
 
         transform.position = Vector3.SmoothDamp(transform.position,
-            targetPosition, ref velocity, speed);
+            targetPosition, ref velocity, delay);
     }
 
     #region Debug
 #if UNITY_EDITOR
-    private void OnDrawGizmosSelected()
+
+    [Header("Debug")]
+    [Space]
+    [SerializeField]
+    [Tooltip("Settings for the debug rectangle that guide camera limits")]
+    float dottedLinesDensity = 5f;
+
+    private void OnDrawGizmos()
     {
         if (useLimits)
         {
-            Gizmos.color = Color.magenta;
-            Gizmos.DrawLine(minLimit, maxLimit);
+            Vector3[] debugLimits = {
+                new Vector2(minLimit.x, minLimit.y),
+                new Vector2(minLimit.x, maxLimit.y),
+
+                new Vector2(maxLimit.x, maxLimit.y),
+                new Vector2(maxLimit.x, minLimit.y),
+
+                new Vector2(minLimit.x, minLimit.y),
+                new Vector2(maxLimit.x, minLimit.y),
+
+                new Vector2(maxLimit.x, maxLimit.y),
+                new Vector2(minLimit.x, maxLimit.y)
+            };
+
+            Handles.color = Color.magenta;
+            Handles.DrawDottedLines(debugLimits, dottedLinesDensity);
         }
     }
 #endif 

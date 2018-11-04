@@ -6,11 +6,15 @@ public class PlayerAttackBehaviour : StateMachineBehaviour
 {
     PlayerScript playerScript;
 
+    [SerializeField]
+    [Tooltip("Is this to enable collider?")]
+    bool canAttack;
+
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
         playerScript = playerScript ?? animator.GetComponent<PlayerScript>();
 
-        playerScript.ToggleAttack(true);
+        if (canAttack) playerScript.ToggleAttack(true);
     }
 
     override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)

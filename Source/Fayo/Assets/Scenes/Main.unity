@@ -128,7 +128,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4294967295
   m_IsActive: 1
 --- !u!212 &336928904
 SpriteRenderer:
@@ -250,12 +250,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07c178e9d319f9540b844e31501b71f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 0.2
+  delay: 0.3
   followPlayer: 1
   target: {fileID: 1334686391}
   useLimits: 1
   minLimit: {x: -9, y: -6}
   maxLimit: {x: 28, y: 6}
+  dottedLinesDensity: 4
 --- !u!20 &519420031
 Camera:
   m_ObjectHideFlags: 0
@@ -444,7 +445,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4294967295
   m_IsActive: 1
 --- !u!4 &1088490917
 Transform:
@@ -543,7 +544,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4294967295
   m_IsActive: 1
 --- !u!4 &1122815117
 Transform:
@@ -772,6 +773,7 @@ GameObject:
   - component: {fileID: 1334686390}
   - component: {fileID: 1334686389}
   - component: {fileID: 1334686392}
+  - component: {fileID: 1334686395}
   - component: {fileID: 1334686393}
   - component: {fileID: 1334686394}
   m_Layer: 9
@@ -880,21 +882,21 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!70 &1334686393
-CapsuleCollider2D:
+--- !u!58 &1334686393
+CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_GameObject: {fileID: 1334686388}
   m_Enabled: 1
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: a07df42f06c303b4f8ee32aed33ad145, type: 2}
+  m_Material: {fileID: 0}
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.05, y: 0.45}
-  m_Size: {x: 0.8, y: 1.5}
-  m_Direction: 0
+  m_Offset: {x: -0.05, y: 0.04}
+  serializedVersion: 2
+  m_Radius: 0.34
 --- !u!114 &1334686394
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -922,10 +924,25 @@ MonoBehaviour:
   groundLayerMask:
     serializedVersion: 2
     m_Bits: 256
-  dashForce: 1300
+  dashForce: 1
   dashTime: 0.12
   damage: 50
   attackTrigger: {fileID: 1174499698}
+--- !u!70 &1334686395
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_GameObject: {fileID: 1334686388}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 6200000, guid: a07df42f06c303b4f8ee32aed33ad145, type: 2}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: -0.05, y: 0.51}
+  m_Size: {x: 0.8, y: 1.5}
+  m_Direction: 0
 --- !u!1 &1863781775
 GameObject:
   m_ObjectHideFlags: 0
@@ -941,7 +958,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4294967295
   m_IsActive: 1
 --- !u!4 &1863781776
 Transform:
@@ -1042,7 +1059,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 4294967295
   m_IsActive: 1
 --- !u!4 &2047469198
 Transform:

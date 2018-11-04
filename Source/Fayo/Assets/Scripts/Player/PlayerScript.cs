@@ -64,7 +64,7 @@ public class PlayerScript : MonoBehaviour
 
         if (toggle)
         {
-            StopMovement(true);
+            StopMovement(stopAllVelocity: true);
             myRigidBody2D.AddForce(new Vector2(-hurtForce * transform.right.x, 0));
         }
     }
@@ -74,9 +74,6 @@ public class PlayerScript : MonoBehaviour
         isAlive = false;
 
         myAnimator.SetTrigger("Die");
-
-        //*********************************
-        myCollider2D.sharedMaterial = null;
 
         StopMovement(stopAllVelocity: true);
         myRigidBody2D.AddForce(new Vector2(-deathForce * transform.right.x, deathForce));
@@ -227,6 +224,9 @@ public class PlayerScript : MonoBehaviour
         {
             canHaveVelocity = false;
             StopMovement(true);
+
+            canMove = false;
+            isMoving = false;
         }
     }
     #endregion
@@ -240,8 +240,10 @@ public class PlayerScript : MonoBehaviour
     private void Awake()
     {
         myAnimator = GetComponent<Animator>();
-        myRigidBody2D = GetComponent<Rigidbody2D>();
         myCollider2D = GetComponent<Collider2D>();
+
+        myRigidBody2D = GetComponent<Rigidbody2D>();
+        myRigidBody2D.interpolation = RigidbodyInterpolation2D.Interpolate;
 
         cameraScript = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<CameraScript>();
     }
@@ -292,11 +294,6 @@ public class PlayerScript : MonoBehaviour
         if (isAlive)
         {
             #region Movement
-
-            //print(isMoving + " && " + (Mathf.Abs(horizontal) > 0));
-            //print(currentMoveSpeed);
-
-            //*** Animation bug on movement moving right after movespeed is 0
             myAnimator.SetFloat("Horizontal", Mathf.Abs(horizontal) > 0 || (currentMoveSpeed > 0 && isMoving) ?
                 Mathf.Lerp(minMoveAnimSpeed, maxMoveAnimSpeed, currentMoveSpeed / maxMoveSpeed) : 0);
 
@@ -309,12 +306,12 @@ public class PlayerScript : MonoBehaviour
             if (cameraScript.IsOutsideCamera(transform.position.x + transform.right.x + 0.5f)) currentMoveSpeed = 0;
 
             if (horizontal == 0 && currentMoveSpeed == 0) isMoving = false;
-            else if (currentMoveSpeed > 0 && canMove) isMoving = true;
+            else if (Mathf.Abs(horizontal) > 0 && canMove) isMoving = true;
 
             if (!dashing && canHaveVelocity)
             {
                 myRigidBody2D.velocity = new Vector2(currentHorizontal * currentMoveSpeed, myRigidBody2D.velocity.y);
-                if (horizontal > 0 && isFacingLeft || horizontal < 0 && !isFacingLeft) Flip();
+                if ((horizontal > 0 && isFacingLeft || horizontal < 0 && !isFacingLeft) && !isAttacking) Flip();
             }
             #endregion
 
