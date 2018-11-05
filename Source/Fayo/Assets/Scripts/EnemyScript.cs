@@ -4,31 +4,29 @@ using UnityEngine;
 
 public class EnemyScript : MonoBehaviour
 {
+    [Header("Life Properties")]
+    [Space]
     [SerializeField]
-    private GameObject projectilePrefab;
+    private float life = 50f;
 
     [SerializeField]
-    private Transform shootPoint;
+    private float damage = 20f;
+
+    private Animator myAnimator;
+
+    private void Awake()
+    {
+        myAnimator = GetComponent<Animator>();
+    }
 
     public void TakeDamage(float damage)
     {
-        gameObject.SetActive(false);
+        myAnimator.SetTrigger("Die");
     }
 
-    private IEnumerator Shoot()
+    private void Die()
     {
-        while (true)
-        {
-            GameObject projectile = Instantiate(projectilePrefab, shootPoint.transform);
 
-            projectile.GetComponent<Rigidbody2D>().velocity = new Vector2(200f * Time.deltaTime, 0);
-
-            yield return new WaitForSeconds(3f);
-        }
     }
 
-    private void Start()
-    {
-        StartCoroutine(Shoot());
-    }
 }
