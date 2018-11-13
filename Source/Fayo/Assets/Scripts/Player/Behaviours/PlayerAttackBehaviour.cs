@@ -4,11 +4,11 @@ using UnityEngine;
 
 public class PlayerAttackBehaviour : StateMachineBehaviour
 {
-    PlayerScript playerScript;
+    private PlayerScript playerScript;
 
     [SerializeField]
     [Tooltip("Is this to enable collider?")]
-    bool canAttack;
+    private bool canAttack;
 
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {

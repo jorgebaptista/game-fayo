@@ -67,8 +67,20 @@ public class CameraScript : MonoBehaviour
 
     public bool IsOutsideCamera(float positionX = 0, float positionY = 0)
     {
+
+
         if (positionX > 0) return Mathf.Abs(positionX - targetPosition.x) > horizontalExtent;
         else return (positionY - targetPosition.y) < -verticalExtent;
+    }
+
+    public bool IsOutsideCameraX(float positionX)
+    {
+        return positionX > maxLimit.x || positionX < minLimit.x;
+    }
+
+    public bool IsOutsideCameraY(float positionY)
+    {
+        return positionY < minLimit.y;
     }
 
     private void Awake()
@@ -77,6 +89,8 @@ public class CameraScript : MonoBehaviour
 
         SetupRealLimits(GetComponent<Camera>());
         offset = transform.position;
+
+
     }
     
     private void LateUpdate()

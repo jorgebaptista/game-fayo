@@ -6,9 +6,9 @@ public class PlayerAirbornBehaviour : StateMachineBehaviour
 {
     [SerializeField]
     [Tooltip("Is player airborne while this animation is playing?")]
-    bool airborne;
+    private bool airborne;
 
-    PlayerScript playerScript;
+    private PlayerScript playerScript;
 
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {

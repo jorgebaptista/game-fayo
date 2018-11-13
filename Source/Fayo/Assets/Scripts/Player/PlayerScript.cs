@@ -81,7 +81,7 @@ public class PlayerScript : MonoBehaviour
     #endregion
 
     #region Movement
-    [Header("Movement Settings")]
+    [Header("Movement Properties")]
     [Space]
     [SerializeField]
     private float minMoveSpeed = 1f;
@@ -133,7 +133,7 @@ public class PlayerScript : MonoBehaviour
     #endregion
 
     #region Jump
-    [Header("Jump Settings")]
+    [Header("Jump Properties")]
     [Space]
     [SerializeField]
     [Tooltip("How strong should jump be in newtons?")]
@@ -172,7 +172,7 @@ public class PlayerScript : MonoBehaviour
     #endregion
 
     #region Dash
-    [Header("Dash Settings")]
+    [Header("Dash Properties")]
     [Space]
     [SerializeField]
     [Tooltip("Force of dash action in newtons.")]
@@ -181,18 +181,21 @@ public class PlayerScript : MonoBehaviour
     [Tooltip("Time in seconds the dash action takes.")]
     private float dashTime = 0.5f;
 
-    private bool dashing;
+    private bool isDashing;
 
     private void Dash()
     {
-        myRigidBody2D.AddForce(new Vector2(dashForce * transform.right.x, 0));
-
-        Invoke("StopDash", dashTime);
+        StopAllCoroutines();
+        StartCoroutine(StartDash());
     }
 
-    private void StopDash()
+    private IEnumerator StartDash()
     {
-        dashing = false;
+        myRigidBody2D.AddForce(new Vector2(dashForce * transform.right.x, 0));
+
+        yield return new WaitForSeconds(dashTime);
+
+        isDashing = false;
     }
     #endregion
 
@@ -231,16 +234,93 @@ public class PlayerScript : MonoBehaviour
     }
     #endregion
 
+    #region Swing
+    [Header("Swing/Grab Properties")]
+    [Space]
+    [SerializeField]
+    [Tooltip("Force applied when player is swinging presses button to move")]
+    private float baseSwingForce = 10f;
+    [SerializeField]
+    [Tooltip("BASE Force applied when player leaves swing")]
+    private float swingJumpForce = 10f;
+    [SerializeField]
+    private float swingDrag = 3f;
+
+    [Space]
+    [SerializeField]
+    private GameObject scarf;
+    [SerializeField]
+    private Transform swingTarget;
+    [SerializeField]
+    private LayerMask branchLayerMask;
+
+    private bool isSwinging;
+
+    private bool onBranch;
+    public bool CanLeaveBranch { private get; set; }
+    public bool IsTargettingBranch { get; private set; }
+    public bool IsThrowingSwing { private get; set; }
+
+    public Collider2D BranchCollider { get; private set; }
+
+    private DistanceJoint2D myDistanceJoint2D;
+
+    private void ThrowScarf()
+    {
+        scarf.SetActive(true);
+    }
+
+    public void AttachToBranch(bool toggle = true)
+    {
+        if (toggle)
+        {
+            foreach (Collider2D collider in myColliders2D) collider.enabled = false;
+
+            myDistanceJoint2D.connectedBody = BranchCollider.attachedRigidbody;
+            myDistanceJoint2D.enabled = true;
+
+            myRigidBody2D.drag = swingDrag;
+
+            isSwinging = true;
+            onBranch = true;
+
+            myAnimator.SetTrigger("Swing");
+        }
+        else
+        {
+            foreach (Collider2D collider in myColliders2D) collider.enabled = true;
+
+            myDistanceJoint2D.enabled = false;
+            myDistanceJoint2D.connectedBody = null;
+
+            myRigidBody2D.drag = 0;
+
+            scarf.GetComponent<ScarfScript>().AttachToBranch(false);
+
+            isSwinging = false;
+
+            if (myRigidBody2D.velocity.x > 0 && myRigidBody2D.velocity.y > 0)
+            {
+                float totalVelocity = myRigidBody2D.velocity.x + myRigidBody2D.velocity.y;
+                myRigidBody2D.AddForce(new Vector2(swingJumpForce * totalVelocity, swingJumpForce * totalVelocity));
+            }
+
+            myAnimator.SetTrigger("Swing");
+        }
+    }
+    #endregion
+
     private Animator myAnimator;
     private Rigidbody2D myRigidBody2D;
-    private Collider2D myCollider2D;
+    private Collider2D[] myColliders2D;
 
     private CameraScript cameraScript;
 
     private void Awake()
     {
         myAnimator = GetComponent<Animator>();
-        myCollider2D = GetComponent<Collider2D>();
+        myColliders2D = GetComponents<Collider2D>();
+        myDistanceJoint2D = GetComponent<DistanceJoint2D>();
 
         myRigidBody2D = GetComponent<Rigidbody2D>();
         myRigidBody2D.interpolation = RigidbodyInterpolation2D.Interpolate;
@@ -262,30 +342,49 @@ public class PlayerScript : MonoBehaviour
             horizontal = Input.GetAxisRaw("Horizontal");
 
             jump = Input.GetButtonDown("Jump");
-            if (jump && ((isGrounded && !isAirborne) || (!isGrounded && canDoubleJump)))
-            {
-                myAnimator.SetTrigger("Jump");
-                StopMovement();
-            }
 
-            if (isGrounded && !dashing && !isAttacking)
+            if (!isSwinging)
             {
-                if (Input.GetButtonDown("Dash"))
+                if (jump && !isAttacking && ((isGrounded && !isAirborne) || (!isGrounded && canDoubleJump)))
                 {
-                    dashing = true;
-                    StopMovement(stopAllVelocity: true);
+                    myAnimator.SetTrigger("Jump");
+                    if (isGrounded) StopMovement();
                 }
-                else if (Input.GetButtonDown("Melee"))
+
+                if (isGrounded && !isDashing && !isAttacking && !jump && !IsThrowingSwing)
                 {
-                    myAnimator.SetTrigger("Melee");
-                    Attack();
+                    if (Input.GetButtonDown("Dash"))
+                    {
+                        isDashing = true;
+                        StopMovement(stopAllVelocity: true);
+                    }
+                    else if (Input.GetButtonDown("Melee"))
+                    {
+                        myAnimator.SetTrigger("Melee");
+                        Attack();
+                    }
+                    else if (Input.GetButtonDown("Ranged"))
+                    {
+                        myAnimator.SetTrigger("Ranged");
+                        Attack(true);
+                    }
+                    else if (Input.GetButtonDown("Grab"))
+                    {
+                        myAnimator.SetTrigger("ThrowSwing");
+
+                        myRigidBody2D.velocity = new Vector2(0, myRigidBody2D.velocity.y);
+
+                        isMoving = false;
+                        canMove = false;
+
+                        IsThrowingSwing = true;
+                    }
                 }
-                else if (Input.GetButtonDown("Ranged"))
-                {
-                    myAnimator.SetTrigger("Ranged");
-                    Attack(true);
-                }
-            } 
+            }
+            else if (!isDashing && !isAttacking)
+            {
+                if (Input.GetButtonDown("Grab") || jump) AttachToBranch(false);
+            }
         }
     }
 
@@ -294,35 +393,69 @@ public class PlayerScript : MonoBehaviour
         if (isAlive)
         {
             #region Movement
-            myAnimator.SetFloat("Horizontal", Mathf.Abs(horizontal) > 0 || (currentMoveSpeed > 0 && isMoving) ?
-                Mathf.Lerp(minMoveAnimSpeed, maxMoveAnimSpeed, currentMoveSpeed / maxMoveSpeed) : 0);
+            if (!isSwinging)
+            {
+                myAnimator.SetFloat("Horizontal", Mathf.Abs(horizontal) > 0 || (currentMoveSpeed > 0 && isMoving) ?
+            Mathf.Lerp(minMoveAnimSpeed, maxMoveAnimSpeed, currentMoveSpeed / maxMoveSpeed) : 0); 
+            }
 
             currentMoveSpeed = (canHaveVelocity && (isMoving || isAirborne) && Mathf.Abs(horizontal) > 0)
-                && !(cameraScript.IsOutsideCamera(transform.position.x + transform.right.x)) ?
+                && !(cameraScript.IsOutsideCameraX(transform.position.x + .2f * transform.right.x)) ?
                 Mathf.Clamp(currentMoveSpeed + accelerationTime * Time.deltaTime, minMoveSpeed, maxMoveSpeed) :
                 Mathf.Clamp(currentMoveSpeed - deceleration * Time.deltaTime, 0, maxMoveSpeed);
 
             //if decelaration isn't fast enough, stop immediately
-            if (cameraScript.IsOutsideCamera(transform.position.x + transform.right.x + 0.5f)) currentMoveSpeed = 0;
+            if (cameraScript.IsOutsideCameraX(transform.position.x + .5f * transform.right.x))
+            {
+                currentMoveSpeed = 0;
+                myRigidBody2D.velocity = new Vector2(0, myRigidBody2D.velocity.y);
+            }
 
             if (horizontal == 0 && currentMoveSpeed == 0) isMoving = false;
             else if (Mathf.Abs(horizontal) > 0 && canMove) isMoving = true;
 
-            if (!dashing && canHaveVelocity)
+            if (!isDashing && canHaveVelocity && !isSwinging && !onBranch)
             {
                 myRigidBody2D.velocity = new Vector2(currentHorizontal * currentMoveSpeed, myRigidBody2D.velocity.y);
                 if ((horizontal > 0 && isFacingLeft || horizontal < 0 && !isFacingLeft) && !isAttacking) Flip();
             }
             #endregion
 
-            if (cameraScript.IsOutsideCamera(positionY: transform.position.y - 0.25f)) Die();
+            if (cameraScript.IsOutsideCameraY(transform.position.y - .6f)) Die();
+
+            #region Jump
+            isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayerMask);
+            myAnimator.SetBool("Is Grounded", isGrounded);
+            myAnimator.SetFloat("Vertical", myRigidBody2D.velocity.y);
+            #endregion
+
+            #region Swinging
+            myAnimator.SetBool("Dashing", isDashing);
+
+            IsTargettingBranch = Physics2D.OverlapCircle(swingTarget.position, groundCheckRadius, branchLayerMask);
+
+            if (IsTargettingBranch && BranchCollider == null) BranchCollider = Physics2D.OverlapCircle(swingTarget.position, groundCheckRadius, branchLayerMask); 
+
+            if (isSwinging)
+            {
+                //if (myRigidBody2D.velocity.x > 0 && )
+
+                myRigidBody2D.AddForce(new Vector2(horizontal * baseSwingForce, 0));
+
+                if (myRigidBody2D.velocity.y < 0) myRigidBody2D.drag = 0;
+                else myRigidBody2D.drag = swingDrag;
+
+                myAnimator.SetFloat("Horizontal", myRigidBody2D.velocity.x);
+            }
+            else if (onBranch)
+            {
+                myRigidBody2D.AddForce(new Vector2(horizontal, 0));
+                if ((horizontal > 0 && isFacingLeft || horizontal < 0 && !isFacingLeft) && !isAttacking) Flip();
+
+                if (CanLeaveBranch && isGrounded) onBranch = false;
+            }
+            #endregion
         }
-
-        isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayerMask);
-        myAnimator.SetBool("Is Grounded", isGrounded);
-        myAnimator.SetFloat("Vertical", myRigidBody2D.velocity.y);
-
-        myAnimator.SetBool("Dashing", dashing);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -330,6 +463,15 @@ public class PlayerScript : MonoBehaviour
         if (collision.CompareTag("Enemy"))
         {
             if (collision.GetComponent<EnemyScript>() != null) collision.GetComponent<EnemyScript>().TakeDamage(damage);
+        }
+    }
+
+    private void OnBecameInvisible()
+    {
+        if (!isAlive)
+        {
+            GameManager.instance.GameOver();
+            Time.timeScale = 0;
         }
     }
 
