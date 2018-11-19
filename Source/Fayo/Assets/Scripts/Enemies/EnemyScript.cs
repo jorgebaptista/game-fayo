@@ -11,20 +11,25 @@ public class EnemyScript : MonoBehaviour
 {
     [Header("Life Properties")]
     [Space]
-    ////[SerializeField]
-    ////private float life = 50f;
+    [SerializeField]
+    private float life = 50f;
 
-    //[SerializeField]
-    //private float damage = 20f;
+    [SerializeField]
+    private float damage = 50f;
 
     [SerializeField]
     private float fadeSpeed = 2f;
+
+    [SerializeField]
+    private float attackDelay = 2f;
 
     private bool isAttacking;
 
     private bool facingRight;
 
     private bool isAlive;
+
+    private bool firstTime = true;
 
     [SerializeField]
     private float attackDashForce = 200f;
@@ -38,9 +43,7 @@ public class EnemyScript : MonoBehaviour
     private LayerMask playerLayerMask;
 
     [SerializeField]
-    private Transform groundCheck;
-    [SerializeField]
-    private LayerMask groundLayerMask;
+    private Collider2D attackTrigger;
 
     private SpriteRenderer mySpriteRenderer;
     private Animator myAnimator;
@@ -56,11 +59,23 @@ public class EnemyScript : MonoBehaviour
     private void Start()
     {
         isAlive = true;
+
+        attackTrigger.enabled = false;
     }
 
     public void TakeDamage(float damage)
     {
-        if (isAlive) Die();
+        if (isAlive)
+        {
+            life -= 25;
+
+            if (life > 0)
+            {
+                myAnimator.SetTrigger("Hurt");
+                EndAttack();
+            }
+            else Die();
+        }
     }
 
     private void Die()
@@ -94,22 +109,78 @@ public class EnemyScript : MonoBehaviour
 
     private void Attack()
     {
-        myRigidBody2D.velocity = new Vector2(-attackDashForce, 0);
+        myRigidBody2D.velocity = new Vector2(-attackDashForce * transform.right.x, 0);
+
+        attackTrigger.enabled = true;
     }
 
     private void EndAttack()
     {
         myRigidBody2D.velocity = Vector2.zero;
         isAttacking = false;
+
+        attackTrigger.enabled = false;
     }
 
     private void FixedUpdate()
     {
-        if (!isAttacking && Physics2D.Linecast(eyes.position, playerCheck.position, playerLayerMask))
+        if (isAlive)
         {
-            isAttacking = true;
-            myAnimator.SetTrigger("Attack");
+            if (!isAttacking && Physics2D.Linecast(eyes.position, playerCheck.position, playerLayerMask))
+            {
+                if (firstTime)
+                {
+                    firstTime = false;
+
+                    isAttacking = true;
+                    myAnimator.SetTrigger("Attack");
+                }
+
+                else
+                {
+                    StopAllCoroutines();
+                    StartCoroutine(DoAttack());
+                }
+            } 
         }
+    }
+
+    private IEnumerator DoAttack()
+    {
+        isAttacking = true;
+
+        yield return new WaitForSeconds(attackDelay);
+
+        myAnimator.SetTrigger("Attack");
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Player"))
+        {
+            collision.GetComponent<PlayerScript>().TakeDamage(damage, transform);
+
+            EndAttack();
+        }
+    }
+
+    private void GetHurt()
+    {
+        StartCoroutine(Hurt());
+    }
+
+    private IEnumerator Hurt()
+    {
+        Camera.main.GetComponent<CameraScript>().ShakeCamera(0.05f, .2f);
+        Time.timeScale = 0;
+
+        GetComponent<SpriteRenderer>().color = Color.red;
+
+        yield return new WaitForSecondsRealtime(0.1f);
+
+        GetComponent<SpriteRenderer>().color = Color.white;
+
+        Time.timeScale = 1;
     }
 
     #region Debug
@@ -118,9 +189,6 @@ public class EnemyScript : MonoBehaviour
     {
         Vector3[] guideLines =
         {
-            eyes.position,
-            groundCheck.position,
-
             eyes.position,
             playerCheck.position
         };

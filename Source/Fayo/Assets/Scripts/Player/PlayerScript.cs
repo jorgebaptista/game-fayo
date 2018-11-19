@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using XInputDotNetPure;
 #region Debug
 #if UNITY_EDITOR
 using UnityEditor;
@@ -13,7 +14,7 @@ public class PlayerScript : MonoBehaviour
     [Header("Life Properties")]
     [Space]
     [SerializeField]
-    private float life = 100f;
+    private float life = 150f;
 
     [Space]
     [SerializeField]
@@ -26,11 +27,15 @@ public class PlayerScript : MonoBehaviour
 
     private float currentLife;
 
-    public void TakeDamage(float damage, Transform damagerTransform = null)
+    private Transform damagerTransf;
+
+    public void TakeDamage(float damageReceived, Transform damagerTransform = null)
     {
         if (isAlive)
         {
-            currentLife -= damage;
+            damagerTransf = damagerTransform;
+
+            currentLife -= damageReceived;
 
             if (damagerTransform != null) FaceEnemy(damagerTransform);
 
@@ -65,7 +70,19 @@ public class PlayerScript : MonoBehaviour
         if (toggle)
         {
             StopMovement(stopAllVelocity: true);
-            myRigidBody2D.AddForce(new Vector2(-hurtForce * transform.right.x, 0));
+
+            if (damagerTransf.position.x > transform.position.x)
+            {
+                myRigidBody2D.AddForce(new Vector2(-hurtForce, 0));
+
+                if (isFacingLeft) Flip();
+            }
+            else
+            {
+                myRigidBody2D.AddForce(new Vector2(hurtForce, 0));
+
+                if (!isFacingLeft) Flip();
+            }
         }
     }
 
@@ -73,11 +90,22 @@ public class PlayerScript : MonoBehaviour
     {
         isAlive = false;
 
+        StartCoroutine(RumbleJoystick());
+
         myAnimator.SetTrigger("Die");
 
         StopMovement(stopAllVelocity: true);
         myRigidBody2D.AddForce(new Vector2(-deathForce * transform.right.x, deathForce));
     } 
+
+    private IEnumerator RumbleJoystick(float rumbleTime = .5f)
+    {
+        GamePad.SetVibration(PlayerIndex.One, 0, 1f);
+
+        yield return new WaitForSecondsRealtime(rumbleTime);
+
+        GamePad.SetVibration(PlayerIndex.One, 0, 0);
+    }
     #endregion
 
     #region Movement
@@ -183,19 +211,16 @@ public class PlayerScript : MonoBehaviour
 
     private bool isDashing;
 
+    public bool CanStopDash { private get; set; }
+
+    private float baseDashTime;
+
     private void Dash()
     {
-        StopAllCoroutines();
-        StartCoroutine(StartDash());
-    }
-
-    private IEnumerator StartDash()
-    {
+        baseDashTime = Time.time + dashTime;
         myRigidBody2D.AddForce(new Vector2(dashForce * transform.right.x, 0));
 
-        yield return new WaitForSeconds(dashTime);
-
-        isDashing = false;
+        CanStopDash = true;
     }
     #endregion
 
@@ -256,6 +281,10 @@ public class PlayerScript : MonoBehaviour
 
     private bool isSwinging;
 
+    private bool isPushing;
+
+    public bool IsOnLeverRoom { get; set; }
+
     private bool onBranch;
     public bool CanLeaveBranch { private get; set; }
     public bool IsTargettingBranch { get; private set; }
@@ -264,6 +293,10 @@ public class PlayerScript : MonoBehaviour
     public Collider2D BranchCollider { get; private set; }
 
     private DistanceJoint2D myDistanceJoint2D;
+
+    [Space]
+    [SerializeField]
+    private Collider2D pushTrigger;
 
     private void ThrowScarf()
     {
@@ -308,6 +341,17 @@ public class PlayerScript : MonoBehaviour
             myAnimator.SetTrigger("Swing");
         }
     }
+
+    private void Push()
+    {
+        pushTrigger.enabled = true;
+    }
+
+    private void StopPush()
+    {
+        pushTrigger.enabled = false;
+        isPushing = false;
+    }
     #endregion
 
     private Animator myAnimator;
@@ -348,10 +392,10 @@ public class PlayerScript : MonoBehaviour
                 if (jump && !isAttacking && ((isGrounded && !isAirborne) || (!isGrounded && canDoubleJump)))
                 {
                     myAnimator.SetTrigger("Jump");
-                    if (isGrounded) StopMovement();
+                    if (isGrounded && currentMoveSpeed > 0) currentMoveSpeed /= 2f; 
                 }
 
-                if (isGrounded && !isDashing && !isAttacking && !jump && !IsThrowingSwing)
+                if (isGrounded && !isDashing && !isAttacking && !jump && !IsThrowingSwing && !isPushing && !isAirborne)
                 {
                     if (Input.GetButtonDown("Dash"))
                     {
@@ -370,14 +414,27 @@ public class PlayerScript : MonoBehaviour
                     }
                     else if (Input.GetButtonDown("Grab"))
                     {
-                        myAnimator.SetTrigger("ThrowSwing");
+                        if (!IsOnLeverRoom)
+                        {
+                            myAnimator.SetTrigger("ThrowSwing");
 
-                        myRigidBody2D.velocity = new Vector2(0, myRigidBody2D.velocity.y);
+                            myRigidBody2D.velocity = new Vector2(0, myRigidBody2D.velocity.y);
 
-                        isMoving = false;
-                        canMove = false;
+                            isMoving = false;
+                            canMove = false;
 
-                        IsThrowingSwing = true;
+                            IsThrowingSwing = true;
+                        }
+                        else
+                        {
+                            myAnimator.SetTrigger("Push");
+                            isPushing = true;
+
+                            isMoving = false;
+                            canMove = false;
+
+                            myRigidBody2D.velocity = Vector2.zero;
+                        }
                     }
                 }
             }
@@ -393,7 +450,7 @@ public class PlayerScript : MonoBehaviour
         if (isAlive)
         {
             #region Movement
-            if (!isSwinging)
+            if (!isSwinging && !isPushing)
             {
                 myAnimator.SetFloat("Horizontal", Mathf.Abs(horizontal) > 0 || (currentMoveSpeed > 0 && isMoving) ?
             Mathf.Lerp(minMoveAnimSpeed, maxMoveAnimSpeed, currentMoveSpeed / maxMoveSpeed) : 0); 
@@ -429,9 +486,15 @@ public class PlayerScript : MonoBehaviour
             myAnimator.SetFloat("Vertical", myRigidBody2D.velocity.y);
             #endregion
 
-            #region Swinging
             myAnimator.SetBool("Dashing", isDashing);
 
+            if (CanStopDash && baseDashTime < Time.time)
+            {
+                isDashing = false;
+                CanStopDash = false;
+            }
+
+            #region Swinging
             IsTargettingBranch = Physics2D.OverlapCircle(swingTarget.position, groundCheckRadius, branchLayerMask);
 
             if (IsTargettingBranch && BranchCollider == null) BranchCollider = Physics2D.OverlapCircle(swingTarget.position, groundCheckRadius, branchLayerMask); 
@@ -470,9 +533,43 @@ public class PlayerScript : MonoBehaviour
     {
         if (!isAlive)
         {
+            myRigidBody2D.isKinematic = true;
+            myRigidBody2D.velocity = Vector2.zero;
             GameManager.instance.GameOver();
-            Time.timeScale = 0;
         }
+    }
+
+    private IEnumerator BeHurt()
+    {
+        //GetComponent<SpriteRenderer>().color = hurtFlashColor;
+
+        //yield return new WaitForSeconds(hurtFlashTime);
+
+        //GetComponent<SpriteRenderer>().color = Color.white;
+
+        StartCoroutine(RumbleJoystick(.1f));
+
+        GetComponent<SpriteRenderer>().color = Color.clear;
+
+        yield return new WaitForSeconds(.05f);
+
+        GetComponent<SpriteRenderer>().color = Color.white;
+
+        yield return new WaitForSeconds(.05f);
+
+        GetComponent<SpriteRenderer>().color = Color.clear;
+
+        yield return new WaitForSeconds(.05f);
+
+        GetComponent<SpriteRenderer>().color = Color.white;
+
+        yield return new WaitForSeconds(.05f);
+
+        GetComponent<SpriteRenderer>().color = Color.clear;
+
+        yield return new WaitForSeconds(.05f);
+
+        GetComponent<SpriteRenderer>().color = Color.white;
     }
 
     #region Debug

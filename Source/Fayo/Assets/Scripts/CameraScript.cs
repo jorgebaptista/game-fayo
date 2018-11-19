@@ -36,61 +36,59 @@ public class CameraScript : MonoBehaviour
     [SerializeField]
     private Vector2 maxLimit;
 
+    private Vector2 currentMaxLimit, currentMinLimit;
+
     private float minLimitX, maxLimitX, minLimitY, maxLimitY;
     private float horizontalExtent, verticalExtent;
 
     private Vector3 targetPosition, velocity, offset, lastOffsetPosition;
 
-    private void SetupRealLimits(Camera camera)
+    public void SetupRealLimits(Camera camera, Vector2 max, Vector2 min)
     {
+        currentMaxLimit = max;
+        currentMinLimit = min;
+
         if (camera.orthographic)
         {
             verticalExtent = camera.orthographicSize;
             horizontalExtent = verticalExtent * ((float)Screen.width / Screen.height);
 
-            minLimitX = minLimit.x + horizontalExtent;
-            maxLimitX = maxLimit.x - horizontalExtent;
+            minLimitX = min.x + horizontalExtent;
+            maxLimitX = max.x - horizontalExtent;
 
-            minLimitY = minLimit.y + verticalExtent;
-            maxLimitY = maxLimit.y - verticalExtent;
+            minLimitY = min.y + verticalExtent;
+            maxLimitY = max.y - verticalExtent;
             return;
         }
 
-        minLimitX = minLimit.x;
-        maxLimitX = maxLimit.x;
+        minLimitX = min.x;
+        maxLimitX = max.x;
 
-        minLimitY = minLimit.y;
-        maxLimitY = maxLimit.y;
+        minLimitY = min.y;
+        maxLimitY = max.y;
 
         Debug.LogWarning("You might want to change camera to Orthographic.");
     }
 
-    public bool IsOutsideCamera(float positionX = 0, float positionY = 0)
-    {
-
-
-        if (positionX > 0) return Mathf.Abs(positionX - targetPosition.x) > horizontalExtent;
-        else return (positionY - targetPosition.y) < -verticalExtent;
-    }
-
     public bool IsOutsideCameraX(float positionX)
     {
-        return positionX > maxLimit.x || positionX < minLimit.x;
+        return positionX > currentMaxLimit.x || positionX < currentMinLimit.x;
     }
 
     public bool IsOutsideCameraY(float positionY)
     {
-        return positionY < minLimit.y;
+        return positionY < currentMinLimit.y;
     }
 
     private void Awake()
     {
+        currentMaxLimit = maxLimit;
+        currentMinLimit = minLimit;
+
         playerTransform = GameObject.FindGameObjectWithTag("Player").GetComponent<Transform>();
 
-        SetupRealLimits(GetComponent<Camera>());
+        SetupRealLimits(GetComponent<Camera>(), maxLimit, minLimit);
         offset = transform.position;
-
-
     }
     
     private void LateUpdate()
@@ -121,6 +119,32 @@ public class CameraScript : MonoBehaviour
             targetPosition, ref velocity, delay);
     }
 
+    public void ShakeCamera(float duration = 0.5f, float range = 2)
+    {
+        StopAllCoroutines();
+        StartCoroutine(DoShake(duration, range));
+    }
+
+    private IEnumerator DoShake(float duration, float range)
+    {
+        while (duration > 0)
+        {
+            transform.localPosition -= lastOffsetPosition;
+
+            lastOffsetPosition = Random.insideUnitCircle * range;
+
+            transform.localPosition += lastOffsetPosition;
+
+            if (duration < 0.5f)
+            {
+                range *= 0.9f;
+            }
+
+            duration -= Time.deltaTime;
+            yield return null;
+        }
+    }
+
     #region Debug
 #if UNITY_EDITOR
 
@@ -130,7 +154,7 @@ public class CameraScript : MonoBehaviour
     [Tooltip("Settings for the debug rectangle that guide camera limits")]
     float dottedLinesDensity = 5f;
 
-    private void OnDrawGizmos()
+    private void OnDrawGizmosSelected()
     {
         if (useLimits)
         {

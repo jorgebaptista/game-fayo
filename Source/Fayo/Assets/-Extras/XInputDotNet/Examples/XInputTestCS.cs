@@ -37,6 +37,8 @@ public class XInputTestCS : MonoBehaviour
                     Debug.Log(string.Format("GamePad found {0}", testPlayerIndex));
                     playerIndex = testPlayerIndex;
                     playerIndexSet = true;
+
+                    print(playerIndex);
                 }
             }
         }

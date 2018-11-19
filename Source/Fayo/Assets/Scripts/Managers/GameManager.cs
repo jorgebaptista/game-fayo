@@ -11,6 +11,14 @@ public class GameManager : MonoBehaviour
     [Tooltip("Time until game restarts and plays trailer if no one is playing")]
     private float noPlayTimer = 60f;
 
+    [Space]
+    [SerializeField]
+    private GameObject pickUpController;
+
+    [Space]
+    [SerializeField]
+    private GameObject winGameScreen;
+
     private float baseTimer;
 
     private VideoPlayer videoPlayer;
@@ -40,30 +48,42 @@ public class GameManager : MonoBehaviour
         uIManager.ShowGameOverScreen();
     }
 
+    public void WinGame()
+    {
+        winGameScreen.SetActive(true);
+    }
+
     void Start()
     {
-        baseTimer = noPlayTimer;
+        baseTimer = Time.time + noPlayTimer;
 
         videoPlayer.isLooping = true;
-        videoPlayer.Play();
     }
 
     private void Update()
     {
-        if (Input.GetKey(KeyCode.LeftShift))
+        if (Input.GetKey(KeyCode.JoystickButton5))
         {
-            if (Input.GetKeyDown(KeyCode.R)) RestartScene();
-            else if (Input.GetKeyDown(KeyCode.T)) videoPlayer.Play();
+            if (Input.GetKeyDown(KeyCode.JoystickButton8)) RestartScene();
         }
-        else if (Input.anyKey)
+        else if (Input.GetKey(KeyCode.JoystickButton8))
         {
-            if (videoPlayer.isPlaying) videoPlayer.Stop();
-            else baseTimer = Time.time + noPlayTimer;
+            videoPlayer.Play();
+            pickUpController.SetActive(true);
+        }
+        else if (Input.anyKey || Input.GetAxisRaw("Horizontal") != 0)
+        {
+            if (videoPlayer.isPlaying)
+            {
+                videoPlayer.Stop();
+                pickUpController.SetActive(false);
+            }
+            baseTimer = Time.time + noPlayTimer;
         }
     }
 
     private void FixedUpdate()
     {
-        if (Time.time > baseTimer && !videoPlayer.isPlaying) RestartScene();
+        //if (Time.time > baseTimer && !videoPlayer.isPlaying) RestartScene();
     }
 }
