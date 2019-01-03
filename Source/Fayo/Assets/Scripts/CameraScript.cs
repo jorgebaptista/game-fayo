@@ -20,7 +20,7 @@ public class CameraScript : MonoBehaviour
     [Tooltip("Should Camera follow player? Most probably yes (by deffault)")]
     private bool followPlayer = true;
     [SerializeField]
-    [Tooltip("Target for camera to follow if 'followPlayer' is unchecked.")]
+    [Tooltip("Target for camera to follow if 'Follow Player' is unchecked.")]
     private Transform target;
     private Transform playerTransform;
 
@@ -28,7 +28,7 @@ public class CameraScript : MonoBehaviour
     [Space]
     [SerializeField]
     [Tooltip("Limit camera movement? (ej. not allowing camera to go outside boundaries of map) " +
-        "Must set limits according to map size, use the magenta rectangle in the editor as a guiding.")]
+        "Must set limits according to map size, use the colored rectangle in the editor as a guiding.")]
     private bool useLimits;
 
     [SerializeField]
@@ -43,43 +43,7 @@ public class CameraScript : MonoBehaviour
 
     private Vector3 targetPosition, velocity, offset, lastOffsetPosition;
 
-    public void SetupRealLimits(Camera camera, Vector2 max, Vector2 min)
-    {
-        currentMaxLimit = max;
-        currentMinLimit = min;
-
-        if (camera.orthographic)
-        {
-            verticalExtent = camera.orthographicSize;
-            horizontalExtent = verticalExtent * ((float)Screen.width / Screen.height);
-
-            minLimitX = min.x + horizontalExtent;
-            maxLimitX = max.x - horizontalExtent;
-
-            minLimitY = min.y + verticalExtent;
-            maxLimitY = max.y - verticalExtent;
-            return;
-        }
-
-        minLimitX = min.x;
-        maxLimitX = max.x;
-
-        minLimitY = min.y;
-        maxLimitY = max.y;
-
-        Debug.LogWarning("You might want to change camera to Orthographic.");
-    }
-
-    public bool IsOutsideCameraX(float positionX)
-    {
-        return positionX > currentMaxLimit.x || positionX < currentMinLimit.x;
-    }
-
-    public bool IsOutsideCameraY(float positionY)
-    {
-        return positionY < currentMinLimit.y;
-    }
-
+    #region Main
     private void Awake()
     {
         currentMaxLimit = maxLimit;
@@ -90,7 +54,7 @@ public class CameraScript : MonoBehaviour
         SetupRealLimits(GetComponent<Camera>(), maxLimit, minLimit);
         offset = transform.position;
     }
-    
+
     private void LateUpdate()
     {
         if (!followPlayer)
@@ -118,7 +82,42 @@ public class CameraScript : MonoBehaviour
         transform.position = Vector3.SmoothDamp(transform.position,
             targetPosition, ref velocity, delay);
     }
+    #endregion
 
+    #region Limits
+    public void SetupRealLimits(Camera camera, Vector2 max, Vector2 min)
+    {
+        currentMaxLimit = max;
+        currentMinLimit = min;
+
+        if (camera.orthographic)
+        {
+            verticalExtent = camera.orthographicSize;
+            horizontalExtent = verticalExtent * ((float)Screen.width / Screen.height);
+
+            minLimitX = min.x + horizontalExtent;
+            maxLimitX = max.x - horizontalExtent;
+
+            minLimitY = min.y + verticalExtent;
+            maxLimitY = max.y - verticalExtent;
+            return;
+        }
+
+        Debug.LogError("Camera must be Orthographic.");
+    }
+
+    public bool IsOutsideCameraX(float positionX)
+    {
+        return positionX > currentMaxLimit.x || positionX < currentMinLimit.x;
+    }
+
+    public bool IsOutsideCameraY(float positionY)
+    {
+        return positionY < currentMinLimit.y;
+    } 
+    #endregion
+
+    #region Shake
     public void ShakeCamera(float duration = 0.5f, float range = 2)
     {
         StopAllCoroutines();
@@ -143,7 +142,8 @@ public class CameraScript : MonoBehaviour
             duration -= Time.deltaTime;
             yield return null;
         }
-    }
+    } 
+    #endregion
 
     #region Debug
 #if UNITY_EDITOR

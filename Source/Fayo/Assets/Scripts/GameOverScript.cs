@@ -33,11 +33,11 @@ public class GameOverScript : MonoBehaviour
 
     private void Update()
     {
-        if (Input.anyKey && canRestart) GameManager.instance.RestartScene();
+        //if (Input.anyKey && canRestart) GameManager.instance.RestartScene();
     }
 
     private void FixedUpdate()
     {
-        if (canRestart && baseTimer < Time.unscaledTime) GameManager.instance.RestartScene();
+        //if (canRestart && baseTimer < Time.unscaledTime) GameManager.instance.RestartScene();
     }
 }

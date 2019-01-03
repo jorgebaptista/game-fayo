@@ -7,6 +7,8 @@ public class ParallaxScript : MonoBehaviour
     [System.Serializable]
     private struct ParallaxBG
     {
+        [SerializeField]
+        private string name;
         public Transform backgroundTransform;
         public float parallaxScale;
     }

@@ -8,7 +8,7 @@ public class EndTriggerScript : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            GameManager.instance.WinGame();
+            //GameManager.instance.WinGame();
 
             gameObject.SetActive(false);
         }
