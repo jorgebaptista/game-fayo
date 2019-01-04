@@ -24409,14 +24409,14 @@ AudioSource:
   m_Pitch: 1
   Loop: 1
   Mute: 0
-  Spatialize: 0
+  Spatialize: 1
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
+  MinDistance: 2.61501
+  MaxDistance: 12.8
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 1
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -24505,7 +24505,21 @@ MonoBehaviour:
   sFXAudioSource: {fileID: 0}
   playerAudioSource: {fileID: 0}
   enemiesAudioSource: {fileID: 0}
-  sounds: []
+  sounds:
+  - name: 
+    soundFile: []
+    type: 0
+    spatialize: 0
+    overrideAudioSource: 0
+    minDistance: 3
+    maxDistance: 10
+    rolloffMode: 0
+    randomizeVol: 0
+    volume: 0
+    minVolume: 0
+    randomizePitch: 0
+    pitch: 0
+    minPitch: 0
 --- !u!1 &2145999165
 GameObject:
   m_ObjectHideFlags: 0

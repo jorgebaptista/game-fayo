@@ -22,11 +22,22 @@ public class Sound
     private AudioSource audioSource;
 
     [Space]
+    [Tooltip("Spatialize sound? If sound is centered on camera leave off. (Eg. Use for enemies or objects not always inside camera.)")]
+    public bool spatialize = false;
+    [Tooltip("Override object prefab Audio Source settings?")]
+    public bool overrideAudioSource = false;
+    [Tooltip("If Spatialize AND Override is ON")]
+    public float minDistance = 3f, maxDistance = 10f;
+    [Tooltip("For more control on the graph edit the prefab of the object itself.")]
+    public AudioRolloffMode rolloffMode = AudioRolloffMode.Linear;
+
+    [Space]
     [Tooltip("Randomize volume? If unchecked Min Volume variable will be ignored.")]
     public bool randomizeVol;
     [Range(0, 1)]
     public float volume = 0.7f;
     [Range(0.4f, 1)]
+    [Tooltip("Will randomize between Min Volume and Volume IF Randomize Vol is ON")]
     public float minVolume = 0.5f;
 
     [Space]
@@ -35,6 +46,7 @@ public class Sound
     [Range(0.5f, 1.5f)]
     public float pitch = 1;
     [Range(0.5f, 1.5f)]
+    [Tooltip("Will randomize between Min Volume and Volume IF Randomize Vol is ON")]
     public float minPitch = 0.5f;
 
     public void SetAudioSource(AudioSource _audioSource)
@@ -42,8 +54,27 @@ public class Sound
         audioSource = _audioSource;
     }
 
-    public void Play(AudioSource source = null)
+    public void Play(GameObject author, AudioSource source = null)
     {
+        if (spatialize)
+        {
+            if (!source)
+            {
+                if (!author.GetComponent<AudioSource>())
+                {
+                    source = author.AddComponent<AudioSource>();
+                    source.minDistance = minDistance;
+                    source.maxDistance = maxDistance;
+                    source.rolloffMode = rolloffMode;
+                }
+                else 
+                {
+
+                }
+            }
+        }
+
+
         float _volume = randomizeVol ? Random.Range(minVolume, volume) : volume;
         if (!source) audioSource.pitch = randomizePitch ? Random.Range(minPitch, pitch) : pitch;
         else source.pitch = randomizePitch ? Random.Range(minPitch, pitch) : pitch;
@@ -97,20 +128,13 @@ public class AudioManagerScript : MonoBehaviour
         }
     }
 
-    //private void Update()
-    //{
-
-
-    //    GetComponent<AudioSource>().outputAudioMixerGroup.audioMixer.SetFloat("sfxVolume", -50);
-    //}
-
     public void PlaySound(string soundName, string requestAuthor)
     {
         foreach (Sound sound in sounds)
         {
             if (sound.name == soundName)
             {
-                sound.Play();
+                //sound.Play();
                 return;
             }
         }
@@ -122,7 +146,7 @@ public class AudioManagerScript : MonoBehaviour
         {
             if (sound.name == soundName)
             {
-                sound.Play(source);
+                //sound.Play(source);
                 return;
             }
         }

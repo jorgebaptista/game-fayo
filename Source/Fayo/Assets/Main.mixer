@@ -132,7 +132,7 @@ AudioMixerGroupController:
   m_Pitch: cc002552f86acb447afe098d775740b9
   m_Effects:
   - {fileID: 244026803142022228}
-  m_UserColorIndex: 0
+  m_UserColorIndex: 8
   m_Mute: 0
   m_Solo: 0
   m_BypassEffects: 0
