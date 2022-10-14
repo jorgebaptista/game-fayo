@@ -1,33 +1,81 @@
 fileFormatVersion: 2
 guid: 73b7263a9d0bfdd4baeb1481f190f63a
 TextureImporter:
-  fileIDToRecycleName:
-    21300000: sheet melee_0
-    21300002: sheet melee_1
-    21300004: sheet melee_2
-    21300006: sheet melee_3
-    21300008: sheet melee_4
-    21300010: sheet melee_5
-    21300012: sheet melee_6
-    21300014: sheet melee_7
-    21300016: sheet melee_8
-    21300018: sheet melee_9
-    21300020: sheet melee_10
-    21300022: sheet melee_11
-    21300024: Fayo_Melee_0
-    21300026: Fayo_Melee_1
-    21300028: Fayo_Melee_2
-    21300030: Fayo_Melee_3
-    21300032: Fayo_Melee_4
-    21300034: Fayo_Melee_5
-    21300036: Fayo_Melee_6
-    21300038: Fayo_Melee_7
-    21300040: Fayo_Melee_8
-    21300042: Fayo_Melee_9
-    21300044: Fayo_Melee_10
-    21300046: Fayo_Melee_11
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: sheet melee_0
+  - first:
+      213: 21300002
+    second: sheet melee_1
+  - first:
+      213: 21300004
+    second: sheet melee_2
+  - first:
+      213: 21300006
+    second: sheet melee_3
+  - first:
+      213: 21300008
+    second: sheet melee_4
+  - first:
+      213: 21300010
+    second: sheet melee_5
+  - first:
+      213: 21300012
+    second: sheet melee_6
+  - first:
+      213: 21300014
+    second: sheet melee_7
+  - first:
+      213: 21300016
+    second: sheet melee_8
+  - first:
+      213: 21300018
+    second: sheet melee_9
+  - first:
+      213: 21300020
+    second: sheet melee_10
+  - first:
+      213: 21300022
+    second: sheet melee_11
+  - first:
+      213: 21300024
+    second: Fayo_Melee_0
+  - first:
+      213: 21300026
+    second: Fayo_Melee_1
+  - first:
+      213: 21300028
+    second: Fayo_Melee_2
+  - first:
+      213: 21300030
+    second: Fayo_Melee_3
+  - first:
+      213: 21300032
+    second: Fayo_Melee_4
+  - first:
+      213: 21300034
+    second: Fayo_Melee_5
+  - first:
+      213: 21300036
+    second: Fayo_Melee_6
+  - first:
+      213: 21300038
+    second: Fayo_Melee_7
+  - first:
+      213: 21300040
+    second: Fayo_Melee_8
+  - first:
+      213: 21300042
+    second: Fayo_Melee_9
+  - first:
+      213: 21300044
+    second: Fayo_Melee_10
+  - first:
+      213: 21300046
+    second: Fayo_Melee_11
   externalObjects: {}
-  serializedVersion: 7
+  serializedVersion: 12
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -47,6 +95,8 @@ TextureImporter:
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -55,9 +105,9 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: -1
-    aniso: -1
-    mipBias: -100
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -78,11 +128,16 @@ TextureImporter:
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 1
+  cookieLightType: 1
   platformSettings:
-  - serializedVersion: 2
+  - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 4096
     resizeAlgorithm: 0
@@ -93,7 +148,8 @@ TextureImporter:
     allowsAlphaSplitting: 0
     overridden: 0
     androidETC2FallbackOverride: 0
-  - serializedVersion: 2
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
     buildTarget: Standalone
     maxTextureSize: 4096
     resizeAlgorithm: 0
@@ -104,9 +160,10 @@ TextureImporter:
     allowsAlphaSplitting: 0
     overridden: 0
     androidETC2FallbackOverride: 0
-  - serializedVersion: 2
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
     buildTarget: iPhone
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -115,9 +172,10 @@ TextureImporter:
     allowsAlphaSplitting: 0
     overridden: 0
     androidETC2FallbackOverride: 0
-  - serializedVersion: 2
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
     buildTarget: Android
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -126,7 +184,8 @@ TextureImporter:
     allowsAlphaSplitting: 0
     overridden: 0
     androidETC2FallbackOverride: 0
-  - serializedVersion: 2
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
     buildTarget: WebGL
     maxTextureSize: 4096
     resizeAlgorithm: 0
@@ -137,6 +196,19 @@ TextureImporter:
     allowsAlphaSplitting: 0
     overridden: 0
     androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
+    buildTarget: Server
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -156,6 +228,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 65dca3d6229c9ef46b61b029de5e0b41
+      internalID: 21300024
       vertices: []
       indices: 
       edges: []
@@ -176,6 +249,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: c07a31b09f364b04cbf2361f27dc6980
+      internalID: 21300026
       vertices: []
       indices: 
       edges: []
@@ -196,6 +270,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 34f525f14565de3499824af5c10cd5b3
+      internalID: 21300028
       vertices: []
       indices: 
       edges: []
@@ -216,6 +291,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 44ba7cb707315274aa32ee44092ec806
+      internalID: 21300030
       vertices: []
       indices: 
       edges: []
@@ -236,6 +312,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 280af6c0244cad44ead72a3fc2639adc
+      internalID: 21300032
       vertices: []
       indices: 
       edges: []
@@ -256,6 +333,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: efb73d8242428f940acfb55955cd6822
+      internalID: 21300034
       vertices: []
       indices: 
       edges: []
@@ -276,6 +354,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 936750bbeb93f1d44b1640483f8fba3c
+      internalID: 21300036
       vertices: []
       indices: 
       edges: []
@@ -296,6 +375,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: d979ffc8a4c48f446aaf97cf5cda4e51
+      internalID: 21300038
       vertices: []
       indices: 
       edges: []
@@ -316,6 +396,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 0f6dcdbbffe20dd4da03823bb6980536
+      internalID: 21300040
       vertices: []
       indices: 
       edges: []
@@ -336,6 +417,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 89853e9bc6cd4fc46af79e7bc7adb0e4
+      internalID: 21300042
       vertices: []
       indices: 
       edges: []
@@ -356,6 +438,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: ca4e8abcaaf5ea14485124be0e8c66d8
+      internalID: 21300044
       vertices: []
       indices: 
       edges: []
@@ -376,6 +459,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 09194aeb6f1993e4b8f94c637a560c7f
+      internalID: 21300046
       vertices: []
       indices: 
       edges: []
@@ -384,10 +468,25 @@ TextureImporter:
     physicsShape: []
     bones: []
     spriteID: 35d116ba7d2e2f046a1b2505529bc720
+    internalID: 0
     vertices: []
     indices: 
     edges: []
     weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Fayo_Melee_4: 21300032
+      Fayo_Melee_8: 21300040
+      Fayo_Melee_11: 21300046
+      Fayo_Melee_1: 21300026
+      Fayo_Melee_9: 21300042
+      Fayo_Melee_7: 21300038
+      Fayo_Melee_3: 21300030
+      Fayo_Melee_2: 21300028
+      Fayo_Melee_10: 21300044
+      Fayo_Melee_6: 21300036
+      Fayo_Melee_0: 21300024
+      Fayo_Melee_5: 21300034
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0

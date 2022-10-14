@@ -1,48 +1,126 @@
 fileFormatVersion: 2
 guid: ed66a5457d546084cb03e5942d52c668
 TextureImporter:
-  fileIDToRecycleName:
-    21300000: crystal idle_0
-    21300002: crystal idle_1
-    21300004: crystal idle_2
-    21300006: crystal idle_3
-    21300008: crystal idle_4
-    21300010: crystal idle_5
-    21300012: crystal idle_6
-    21300014: crystal idle_7
-    21300016: crystal idle_8
-    21300018: crystal idle_9
-    21300020: crystal idle_10
-    21300022: crystal idle_11
-    21300024: crystal idle_12
-    21300026: Enemy_Crystal_Idle_0
-    21300028: Enemy_Crystal_Idle_1
-    21300030: Enemy_Crystal_Idle_2
-    21300032: Enemy_Crystal_Idle_3
-    21300034: Enemy_Crystal_Idle_4
-    21300036: Enemy_Crystal_Idle_5
-    21300038: Enemy_Crystal_Idle_6
-    21300040: Enemy_Crystal_Idle_7
-    21300042: Enemy_Crystal_Idle_8
-    21300044: Enemy_Crystal_Idle_9
-    21300046: Enemy_Crystal_Idle_10
-    21300048: Enemy_Crystal_Idle_11
-    21300050: Enemy_Crystal_Idle_12
-    21300052: Crystal_Critter_Idle_0
-    21300054: Crystal_Critter_Idle_1
-    21300056: Crystal_Critter_Idle_2
-    21300058: Crystal_Critter_Idle_3
-    21300060: Crystal_Critter_Idle_4
-    21300062: Crystal_Critter_Idle_5
-    21300064: Crystal_Critter_Idle_6
-    21300066: Crystal_Critter_Idle_7
-    21300068: Crystal_Critter_Idle_8
-    21300070: Crystal_Critter_Idle_9
-    21300072: Crystal_Critter_Idle_10
-    21300074: Crystal_Critter_Idle_11
-    21300076: Crystal_Critter_Idle_12
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: crystal idle_0
+  - first:
+      213: 21300002
+    second: crystal idle_1
+  - first:
+      213: 21300004
+    second: crystal idle_2
+  - first:
+      213: 21300006
+    second: crystal idle_3
+  - first:
+      213: 21300008
+    second: crystal idle_4
+  - first:
+      213: 21300010
+    second: crystal idle_5
+  - first:
+      213: 21300012
+    second: crystal idle_6
+  - first:
+      213: 21300014
+    second: crystal idle_7
+  - first:
+      213: 21300016
+    second: crystal idle_8
+  - first:
+      213: 21300018
+    second: crystal idle_9
+  - first:
+      213: 21300020
+    second: crystal idle_10
+  - first:
+      213: 21300022
+    second: crystal idle_11
+  - first:
+      213: 21300024
+    second: crystal idle_12
+  - first:
+      213: 21300026
+    second: Enemy_Crystal_Idle_0
+  - first:
+      213: 21300028
+    second: Enemy_Crystal_Idle_1
+  - first:
+      213: 21300030
+    second: Enemy_Crystal_Idle_2
+  - first:
+      213: 21300032
+    second: Enemy_Crystal_Idle_3
+  - first:
+      213: 21300034
+    second: Enemy_Crystal_Idle_4
+  - first:
+      213: 21300036
+    second: Enemy_Crystal_Idle_5
+  - first:
+      213: 21300038
+    second: Enemy_Crystal_Idle_6
+  - first:
+      213: 21300040
+    second: Enemy_Crystal_Idle_7
+  - first:
+      213: 21300042
+    second: Enemy_Crystal_Idle_8
+  - first:
+      213: 21300044
+    second: Enemy_Crystal_Idle_9
+  - first:
+      213: 21300046
+    second: Enemy_Crystal_Idle_10
+  - first:
+      213: 21300048
+    second: Enemy_Crystal_Idle_11
+  - first:
+      213: 21300050
+    second: Enemy_Crystal_Idle_12
+  - first:
+      213: 21300052
+    second: Crystal_Critter_Idle_0
+  - first:
+      213: 21300054
+    second: Crystal_Critter_Idle_1
+  - first:
+      213: 21300056
+    second: Crystal_Critter_Idle_2
+  - first:
+      213: 21300058
+    second: Crystal_Critter_Idle_3
+  - first:
+      213: 21300060
+    second: Crystal_Critter_Idle_4
+  - first:
+      213: 21300062
+    second: Crystal_Critter_Idle_5
+  - first:
+      213: 21300064
+    second: Crystal_Critter_Idle_6
+  - first:
+      213: 21300066
+    second: Crystal_Critter_Idle_7
+  - first:
+      213: 21300068
+    second: Crystal_Critter_Idle_8
+  - first:
+      213: 21300070
+    second: Crystal_Critter_Idle_9
+  - first:
+      213: 21300072
+    second: Crystal_Critter_Idle_10
+  - first:
+      213: 21300074
+    second: Crystal_Critter_Idle_11
+  - first:
+      213: 21300076
+    second: Crystal_Critter_Idle_12
   externalObjects: {}
-  serializedVersion: 7
+  serializedVersion: 12
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -62,6 +140,8 @@ TextureImporter:
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -70,9 +150,9 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: -1
-    aniso: -1
-    mipBias: -100
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -93,11 +173,16 @@ TextureImporter:
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 1
+  cookieLightType: 1
   platformSettings:
-  - serializedVersion: 2
+  - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 4096
     resizeAlgorithm: 0
@@ -108,7 +193,8 @@ TextureImporter:
     allowsAlphaSplitting: 0
     overridden: 0
     androidETC2FallbackOverride: 0
-  - serializedVersion: 2
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
     buildTarget: Standalone
     maxTextureSize: 4096
     resizeAlgorithm: 0
@@ -119,7 +205,8 @@ TextureImporter:
     allowsAlphaSplitting: 0
     overridden: 0
     androidETC2FallbackOverride: 0
-  - serializedVersion: 2
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
     buildTarget: WebGL
     maxTextureSize: 4096
     resizeAlgorithm: 0
@@ -130,6 +217,19 @@ TextureImporter:
     allowsAlphaSplitting: 0
     overridden: 0
     androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
+    buildTarget: Server
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -149,6 +249,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 6fa8fdccecfce9740b5ee2d7428512c5
+      internalID: 21300052
       vertices: []
       indices: 
       edges: []
@@ -169,6 +270,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: c1849c9412d812942bfdbe91f1ec7501
+      internalID: 21300054
       vertices: []
       indices: 
       edges: []
@@ -189,6 +291,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 0f8b88f032e6f6b44beffcfdeaf4e8db
+      internalID: 21300056
       vertices: []
       indices: 
       edges: []
@@ -209,6 +312,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 87aa72b7f7474ac49b4d6a800f31a2f4
+      internalID: 21300058
       vertices: []
       indices: 
       edges: []
@@ -229,6 +333,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 73261482bbca799498e8369c3acbfc11
+      internalID: 21300060
       vertices: []
       indices: 
       edges: []
@@ -249,6 +354,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: e72af455d5d5b1a439990c64f2fd47b3
+      internalID: 21300062
       vertices: []
       indices: 
       edges: []
@@ -269,6 +375,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 0fe165d4d4d59d04b8096bdd1be2a3f6
+      internalID: 21300064
       vertices: []
       indices: 
       edges: []
@@ -289,6 +396,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 62d35f296445d78459baa53c0e8b63d2
+      internalID: 21300066
       vertices: []
       indices: 
       edges: []
@@ -309,6 +417,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: ddd14780c820c2b42ae1ac854f3e3a25
+      internalID: 21300068
       vertices: []
       indices: 
       edges: []
@@ -329,6 +438,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 28acff3c7f842264e8222fc2f272e22c
+      internalID: 21300070
       vertices: []
       indices: 
       edges: []
@@ -349,6 +459,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: d2ac930a5ca06e14d8cc8912ee2f14bd
+      internalID: 21300072
       vertices: []
       indices: 
       edges: []
@@ -369,6 +480,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: e1bf5c3bb2da933408e4379a00488ff4
+      internalID: 21300074
       vertices: []
       indices: 
       edges: []
@@ -389,6 +501,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 1b1d20e4ac9a1d34091baee2206998b7
+      internalID: 21300076
       vertices: []
       indices: 
       edges: []
@@ -397,10 +510,26 @@ TextureImporter:
     physicsShape: []
     bones: []
     spriteID: 6c10c19df7580024f90fb301d39a180b
+    internalID: 0
     vertices: []
     indices: 
     edges: []
     weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Crystal_Critter_Idle_1: 21300054
+      Crystal_Critter_Idle_2: 21300056
+      Crystal_Critter_Idle_0: 21300052
+      Crystal_Critter_Idle_12: 21300076
+      Crystal_Critter_Idle_5: 21300062
+      Crystal_Critter_Idle_6: 21300064
+      Crystal_Critter_Idle_8: 21300068
+      Crystal_Critter_Idle_10: 21300072
+      Crystal_Critter_Idle_7: 21300066
+      Crystal_Critter_Idle_3: 21300058
+      Crystal_Critter_Idle_4: 21300060
+      Crystal_Critter_Idle_11: 21300074
+      Crystal_Critter_Idle_9: 21300070
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0

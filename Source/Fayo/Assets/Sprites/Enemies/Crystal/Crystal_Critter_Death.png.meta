@@ -1,39 +1,99 @@
 fileFormatVersion: 2
 guid: 9ec56386a3eddc44ab3d9bba58921689
 TextureImporter:
-  fileIDToRecycleName:
-    21300000: Enemy_Crystal_Death_0
-    21300002: Enemy_Crystal_Death_1
-    21300004: Enemy_Crystal_Death_2
-    21300006: Enemy_Crystal_Death_3
-    21300008: Enemy_Crystal_Death_4
-    21300010: Enemy_Crystal_Death_5
-    21300012: Enemy_Crystal_Death_6
-    21300014: Enemy_Crystal_Death_7
-    21300016: Enemy_Crystal_Death_8
-    21300018: Enemy_Crystal_Death_9
-    21300020: Enemy_Crystal_Death_10
-    21300022: Enemy_Crystal_Death_11
-    21300024: Enemy_Crystal_Death_12
-    21300026: Enemy_Crystal_Death_13
-    21300028: Enemy_Crystal_Death_14
-    21300030: Crystal_Critter_Death_0
-    21300032: Crystal_Critter_Death_1
-    21300034: Crystal_Critter_Death_2
-    21300036: Crystal_Critter_Death_3
-    21300038: Crystal_Critter_Death_4
-    21300040: Crystal_Critter_Death_5
-    21300042: Crystal_Critter_Death_6
-    21300044: Crystal_Critter_Death_7
-    21300046: Crystal_Critter_Death_8
-    21300048: Crystal_Critter_Death_9
-    21300050: Crystal_Critter_Death_10
-    21300052: Crystal_Critter_Death_11
-    21300054: Crystal_Critter_Death_12
-    21300056: Crystal_Critter_Death_13
-    21300058: Crystal_Critter_Death_14
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: Enemy_Crystal_Death_0
+  - first:
+      213: 21300002
+    second: Enemy_Crystal_Death_1
+  - first:
+      213: 21300004
+    second: Enemy_Crystal_Death_2
+  - first:
+      213: 21300006
+    second: Enemy_Crystal_Death_3
+  - first:
+      213: 21300008
+    second: Enemy_Crystal_Death_4
+  - first:
+      213: 21300010
+    second: Enemy_Crystal_Death_5
+  - first:
+      213: 21300012
+    second: Enemy_Crystal_Death_6
+  - first:
+      213: 21300014
+    second: Enemy_Crystal_Death_7
+  - first:
+      213: 21300016
+    second: Enemy_Crystal_Death_8
+  - first:
+      213: 21300018
+    second: Enemy_Crystal_Death_9
+  - first:
+      213: 21300020
+    second: Enemy_Crystal_Death_10
+  - first:
+      213: 21300022
+    second: Enemy_Crystal_Death_11
+  - first:
+      213: 21300024
+    second: Enemy_Crystal_Death_12
+  - first:
+      213: 21300026
+    second: Enemy_Crystal_Death_13
+  - first:
+      213: 21300028
+    second: Enemy_Crystal_Death_14
+  - first:
+      213: 21300030
+    second: Crystal_Critter_Death_0
+  - first:
+      213: 21300032
+    second: Crystal_Critter_Death_1
+  - first:
+      213: 21300034
+    second: Crystal_Critter_Death_2
+  - first:
+      213: 21300036
+    second: Crystal_Critter_Death_3
+  - first:
+      213: 21300038
+    second: Crystal_Critter_Death_4
+  - first:
+      213: 21300040
+    second: Crystal_Critter_Death_5
+  - first:
+      213: 21300042
+    second: Crystal_Critter_Death_6
+  - first:
+      213: 21300044
+    second: Crystal_Critter_Death_7
+  - first:
+      213: 21300046
+    second: Crystal_Critter_Death_8
+  - first:
+      213: 21300048
+    second: Crystal_Critter_Death_9
+  - first:
+      213: 21300050
+    second: Crystal_Critter_Death_10
+  - first:
+      213: 21300052
+    second: Crystal_Critter_Death_11
+  - first:
+      213: 21300054
+    second: Crystal_Critter_Death_12
+  - first:
+      213: 21300056
+    second: Crystal_Critter_Death_13
+  - first:
+      213: 21300058
+    second: Crystal_Critter_Death_14
   externalObjects: {}
-  serializedVersion: 7
+  serializedVersion: 12
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -53,6 +113,8 @@ TextureImporter:
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -61,9 +123,9 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: -1
-    aniso: -1
-    mipBias: -100
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -84,11 +146,16 @@ TextureImporter:
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 1
+  cookieLightType: 1
   platformSettings:
-  - serializedVersion: 2
+  - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 4096
     resizeAlgorithm: 0
@@ -99,7 +166,8 @@ TextureImporter:
     allowsAlphaSplitting: 0
     overridden: 0
     androidETC2FallbackOverride: 0
-  - serializedVersion: 2
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
     buildTarget: Standalone
     maxTextureSize: 4096
     resizeAlgorithm: 0
@@ -110,7 +178,8 @@ TextureImporter:
     allowsAlphaSplitting: 0
     overridden: 0
     androidETC2FallbackOverride: 0
-  - serializedVersion: 2
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
     buildTarget: WebGL
     maxTextureSize: 4096
     resizeAlgorithm: 0
@@ -121,6 +190,19 @@ TextureImporter:
     allowsAlphaSplitting: 0
     overridden: 0
     androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
+    buildTarget: Server
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -140,6 +222,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 6428282edb614c64b8a038e2a9ef2849
+      internalID: 21300030
       vertices: []
       indices: 
       edges: []
@@ -160,6 +243,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: c8278f02d276d5f41ad003086eb75849
+      internalID: 21300032
       vertices: []
       indices: 
       edges: []
@@ -180,6 +264,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 6b0571af52218014a96792442e8660e6
+      internalID: 21300034
       vertices: []
       indices: 
       edges: []
@@ -200,6 +285,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 5eedd4a27b002d141a302c34042d3be5
+      internalID: 21300036
       vertices: []
       indices: 
       edges: []
@@ -220,6 +306,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: e76a7e6837b6b944bbf5bfab01297518
+      internalID: 21300038
       vertices: []
       indices: 
       edges: []
@@ -240,6 +327,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 9402b7eb3ae73384fb4e511ecd67845a
+      internalID: 21300040
       vertices: []
       indices: 
       edges: []
@@ -260,6 +348,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 47f1acf9ad76b2b449d3582fba3fad35
+      internalID: 21300042
       vertices: []
       indices: 
       edges: []
@@ -280,6 +369,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: cb7cf1f4ac230744c8cf7d980c747c64
+      internalID: 21300044
       vertices: []
       indices: 
       edges: []
@@ -300,6 +390,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 6e4ff0a9dfd514f46b8097da038508f5
+      internalID: 21300046
       vertices: []
       indices: 
       edges: []
@@ -320,6 +411,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: b27a1ff186e4e8f4999fbb257da634a0
+      internalID: 21300048
       vertices: []
       indices: 
       edges: []
@@ -340,6 +432,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 142a4aa1401d11c49b4ca6f2f49784d8
+      internalID: 21300050
       vertices: []
       indices: 
       edges: []
@@ -360,6 +453,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: ca54181320c01d34d8201d5299c90cae
+      internalID: 21300052
       vertices: []
       indices: 
       edges: []
@@ -380,6 +474,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: d7e83611dbe13ee4b92a09c47fcae99c
+      internalID: 21300054
       vertices: []
       indices: 
       edges: []
@@ -400,6 +495,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 2e07fa972d966a347a4d7b618f8f2863
+      internalID: 21300056
       vertices: []
       indices: 
       edges: []
@@ -408,10 +504,27 @@ TextureImporter:
     physicsShape: []
     bones: []
     spriteID: 43bde389c834d8446aa17c153d64b8fe
+    internalID: 0
     vertices: []
     indices: 
     edges: []
     weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Crystal_Critter_Death_5: 21300040
+      Crystal_Critter_Death_1: 21300032
+      Crystal_Critter_Death_0: 21300030
+      Crystal_Critter_Death_9: 21300048
+      Crystal_Critter_Death_7: 21300044
+      Crystal_Critter_Death_8: 21300046
+      Crystal_Critter_Death_13: 21300056
+      Crystal_Critter_Death_4: 21300038
+      Crystal_Critter_Death_6: 21300042
+      Crystal_Critter_Death_12: 21300054
+      Crystal_Critter_Death_11: 21300052
+      Crystal_Critter_Death_2: 21300034
+      Crystal_Critter_Death_3: 21300036
+      Crystal_Critter_Death_10: 21300050
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0

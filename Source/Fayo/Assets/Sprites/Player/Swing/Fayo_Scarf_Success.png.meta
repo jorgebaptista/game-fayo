@@ -1,21 +1,45 @@
 fileFormatVersion: 2
 guid: 7ca067febbd0c5d42a44f8a4ef8adf2d
 TextureImporter:
-  fileIDToRecycleName:
-    21300000: scarf swing ranged_0
-    21300002: scarf swing ranged_1
-    21300004: scarf swing ranged_2
-    21300006: scarf swing ranged_3
-    21300008: scarf swing ranged_4
-    21300010: scarf swing ranged_5
-    21300012: Fayo_Scarf_Success_0
-    21300014: Fayo_Scarf_Success_1
-    21300016: Fayo_Scarf_Success_2
-    21300018: Fayo_Scarf_Success_3
-    21300020: Fayo_Scarf_Success_4
-    21300022: Fayo_Scarf_Success_5
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: scarf swing ranged_0
+  - first:
+      213: 21300002
+    second: scarf swing ranged_1
+  - first:
+      213: 21300004
+    second: scarf swing ranged_2
+  - first:
+      213: 21300006
+    second: scarf swing ranged_3
+  - first:
+      213: 21300008
+    second: scarf swing ranged_4
+  - first:
+      213: 21300010
+    second: scarf swing ranged_5
+  - first:
+      213: 21300012
+    second: Fayo_Scarf_Success_0
+  - first:
+      213: 21300014
+    second: Fayo_Scarf_Success_1
+  - first:
+      213: 21300016
+    second: Fayo_Scarf_Success_2
+  - first:
+      213: 21300018
+    second: Fayo_Scarf_Success_3
+  - first:
+      213: 21300020
+    second: Fayo_Scarf_Success_4
+  - first:
+      213: 21300022
+    second: Fayo_Scarf_Success_5
   externalObjects: {}
-  serializedVersion: 7
+  serializedVersion: 12
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -35,6 +59,8 @@ TextureImporter:
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -43,9 +69,9 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: -1
-    aniso: -1
-    mipBias: -100
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -66,11 +92,16 @@ TextureImporter:
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 1
+  cookieLightType: 1
   platformSettings:
-  - serializedVersion: 2
+  - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 4096
     resizeAlgorithm: 0
@@ -81,7 +112,8 @@ TextureImporter:
     allowsAlphaSplitting: 0
     overridden: 0
     androidETC2FallbackOverride: 0
-  - serializedVersion: 2
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
     buildTarget: Standalone
     maxTextureSize: 4096
     resizeAlgorithm: 0
@@ -92,7 +124,8 @@ TextureImporter:
     allowsAlphaSplitting: 0
     overridden: 0
     androidETC2FallbackOverride: 0
-  - serializedVersion: 2
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
     buildTarget: WebGL
     maxTextureSize: 4096
     resizeAlgorithm: 0
@@ -103,6 +136,19 @@ TextureImporter:
     allowsAlphaSplitting: 0
     overridden: 0
     androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
+    buildTarget: Server
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -122,6 +168,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: bda1e9ef378473d4db40a92be4bccd54
+      internalID: 21300012
       vertices: []
       indices: 
       edges: []
@@ -142,6 +189,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 40e380772a3d9f24cac424c2a56eb929
+      internalID: 21300014
       vertices: []
       indices: 
       edges: []
@@ -162,6 +210,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: bcc2a58f44f29fc4fbc8934aefd7c09b
+      internalID: 21300016
       vertices: []
       indices: 
       edges: []
@@ -182,6 +231,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 5283d8d708948ea488ad1b47a25215ca
+      internalID: 21300018
       vertices: []
       indices: 
       edges: []
@@ -202,6 +252,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: cfbe084141811cb428fe37b36884d430
+      internalID: 21300020
       vertices: []
       indices: 
       edges: []
@@ -222,6 +273,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 01d0b92d5fc20c344a074c05c3b51135
+      internalID: 21300022
       vertices: []
       indices: 
       edges: []
@@ -230,10 +282,19 @@ TextureImporter:
     physicsShape: []
     bones: []
     spriteID: 146a04a3bed9cfc46ac4a033f68d101e
+    internalID: 0
     vertices: []
     indices: 
     edges: []
     weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Fayo_Scarf_Success_2: 21300016
+      Fayo_Scarf_Success_4: 21300020
+      Fayo_Scarf_Success_5: 21300022
+      Fayo_Scarf_Success_1: 21300014
+      Fayo_Scarf_Success_3: 21300018
+      Fayo_Scarf_Success_0: 21300012
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0

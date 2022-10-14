@@ -1,63 +1,171 @@
 fileFormatVersion: 2
 guid: 1aac6f338309f0b4581bc3ec728e62c0
 TextureImporter:
-  fileIDToRecycleName:
-    21300000: Fayo_Swing_2_0
-    21300002: Fayo_Swing_2_1
-    21300004: Fayo_Swing_2_2
-    21300006: Fayo_Swing_2_3
-    21300008: Fayo_Swing_2_4
-    21300010: Fayo_Swing_2_5
-    21300012: Fayo_Swing_2_6
-    21300014: Fayo_Swing_2_7
-    21300016: Fayo_Swing_2_8
-    21300018: Fayo_Swing_2_9
-    21300020: Fayo_Swing_2_10
-    21300022: Fayo_Swing_2_11
-    21300024: Fayo_Swing_2_12
-    21300026: Fayo_Swing_2_13
-    21300028: Fayo_Swing_2_14
-    21300030: Fayo_Swing_2_15
-    21300032: Fayo_Swing_2_16
-    21300034: Fayo_Swing_2_17
-    21300036: Fayo_Swing_2_18
-    21300038: Fayo_Swing_2_19
-    21300040: Fayo_Swing_2_20
-    21300042: Fayo_Swing_2_21
-    21300044: Fayo_Swing_2_22
-    21300046: Fayo_Swing_2_23
-    21300048: Fayo_Swing_2_24
-    21300050: Fayo_Swing_2_25
-    21300052: Fayo_Swing_2_26
-    21300054: Fayo_Swing_0
-    21300056: Fayo_Swing_1
-    21300058: Fayo_Swing_2
-    21300060: Fayo_Swing_3
-    21300062: Fayo_Swing_4
-    21300064: Fayo_Swing_5
-    21300066: Fayo_Swing_6
-    21300068: Fayo_Swing_7
-    21300070: Fayo_Swing_8
-    21300072: Fayo_Swing_9
-    21300074: Fayo_Swing_10
-    21300076: Fayo_Swing_11
-    21300078: Fayo_Swing_12
-    21300080: Fayo_Swing_13
-    21300082: Fayo_Swing_14
-    21300084: Fayo_Swing_15
-    21300086: Fayo_Swing_16
-    21300088: Fayo_Swing_17
-    21300090: Fayo_Swing_18
-    21300092: Fayo_Swing_19
-    21300094: Fayo_Swing_20
-    21300096: Fayo_Swing_21
-    21300098: Fayo_Swing_22
-    21300100: Fayo_Swing_23
-    21300102: Fayo_Swing_24
-    21300104: Fayo_Swing_25
-    21300106: Fayo_Swing_26
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: Fayo_Swing_2_0
+  - first:
+      213: 21300002
+    second: Fayo_Swing_2_1
+  - first:
+      213: 21300004
+    second: Fayo_Swing_2_2
+  - first:
+      213: 21300006
+    second: Fayo_Swing_2_3
+  - first:
+      213: 21300008
+    second: Fayo_Swing_2_4
+  - first:
+      213: 21300010
+    second: Fayo_Swing_2_5
+  - first:
+      213: 21300012
+    second: Fayo_Swing_2_6
+  - first:
+      213: 21300014
+    second: Fayo_Swing_2_7
+  - first:
+      213: 21300016
+    second: Fayo_Swing_2_8
+  - first:
+      213: 21300018
+    second: Fayo_Swing_2_9
+  - first:
+      213: 21300020
+    second: Fayo_Swing_2_10
+  - first:
+      213: 21300022
+    second: Fayo_Swing_2_11
+  - first:
+      213: 21300024
+    second: Fayo_Swing_2_12
+  - first:
+      213: 21300026
+    second: Fayo_Swing_2_13
+  - first:
+      213: 21300028
+    second: Fayo_Swing_2_14
+  - first:
+      213: 21300030
+    second: Fayo_Swing_2_15
+  - first:
+      213: 21300032
+    second: Fayo_Swing_2_16
+  - first:
+      213: 21300034
+    second: Fayo_Swing_2_17
+  - first:
+      213: 21300036
+    second: Fayo_Swing_2_18
+  - first:
+      213: 21300038
+    second: Fayo_Swing_2_19
+  - first:
+      213: 21300040
+    second: Fayo_Swing_2_20
+  - first:
+      213: 21300042
+    second: Fayo_Swing_2_21
+  - first:
+      213: 21300044
+    second: Fayo_Swing_2_22
+  - first:
+      213: 21300046
+    second: Fayo_Swing_2_23
+  - first:
+      213: 21300048
+    second: Fayo_Swing_2_24
+  - first:
+      213: 21300050
+    second: Fayo_Swing_2_25
+  - first:
+      213: 21300052
+    second: Fayo_Swing_2_26
+  - first:
+      213: 21300054
+    second: Fayo_Swing_0
+  - first:
+      213: 21300056
+    second: Fayo_Swing_1
+  - first:
+      213: 21300058
+    second: Fayo_Swing_2
+  - first:
+      213: 21300060
+    second: Fayo_Swing_3
+  - first:
+      213: 21300062
+    second: Fayo_Swing_4
+  - first:
+      213: 21300064
+    second: Fayo_Swing_5
+  - first:
+      213: 21300066
+    second: Fayo_Swing_6
+  - first:
+      213: 21300068
+    second: Fayo_Swing_7
+  - first:
+      213: 21300070
+    second: Fayo_Swing_8
+  - first:
+      213: 21300072
+    second: Fayo_Swing_9
+  - first:
+      213: 21300074
+    second: Fayo_Swing_10
+  - first:
+      213: 21300076
+    second: Fayo_Swing_11
+  - first:
+      213: 21300078
+    second: Fayo_Swing_12
+  - first:
+      213: 21300080
+    second: Fayo_Swing_13
+  - first:
+      213: 21300082
+    second: Fayo_Swing_14
+  - first:
+      213: 21300084
+    second: Fayo_Swing_15
+  - first:
+      213: 21300086
+    second: Fayo_Swing_16
+  - first:
+      213: 21300088
+    second: Fayo_Swing_17
+  - first:
+      213: 21300090
+    second: Fayo_Swing_18
+  - first:
+      213: 21300092
+    second: Fayo_Swing_19
+  - first:
+      213: 21300094
+    second: Fayo_Swing_20
+  - first:
+      213: 21300096
+    second: Fayo_Swing_21
+  - first:
+      213: 21300098
+    second: Fayo_Swing_22
+  - first:
+      213: 21300100
+    second: Fayo_Swing_23
+  - first:
+      213: 21300102
+    second: Fayo_Swing_24
+  - first:
+      213: 21300104
+    second: Fayo_Swing_25
+  - first:
+      213: 21300106
+    second: Fayo_Swing_26
   externalObjects: {}
-  serializedVersion: 7
+  serializedVersion: 12
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -77,6 +185,8 @@ TextureImporter:
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -85,9 +195,9 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: -1
-    aniso: -1
-    mipBias: -100
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -108,11 +218,16 @@ TextureImporter:
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 1
+  cookieLightType: 1
   platformSettings:
-  - serializedVersion: 2
+  - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 8192
     resizeAlgorithm: 0
@@ -123,7 +238,8 @@ TextureImporter:
     allowsAlphaSplitting: 0
     overridden: 0
     androidETC2FallbackOverride: 0
-  - serializedVersion: 2
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
     buildTarget: Standalone
     maxTextureSize: 8192
     resizeAlgorithm: 0
@@ -134,7 +250,8 @@ TextureImporter:
     allowsAlphaSplitting: 0
     overridden: 0
     androidETC2FallbackOverride: 0
-  - serializedVersion: 2
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
     buildTarget: WebGL
     maxTextureSize: 8192
     resizeAlgorithm: 0
@@ -145,6 +262,19 @@ TextureImporter:
     allowsAlphaSplitting: 0
     overridden: 0
     androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
+    buildTarget: Server
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -164,6 +294,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 43974cecfb5b03c4bacd86c652522a4e
+      internalID: 21300054
       vertices: []
       indices: 
       edges: []
@@ -184,6 +315,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 4d681bcfbf72c574bb7a5fa955acf1c9
+      internalID: 21300056
       vertices: []
       indices: 
       edges: []
@@ -204,6 +336,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 4e4b3d9101f7b24428c978ca9343dbd3
+      internalID: 21300058
       vertices: []
       indices: 
       edges: []
@@ -224,6 +357,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: a26c3721235cc164eafb3443260a68da
+      internalID: 21300060
       vertices: []
       indices: 
       edges: []
@@ -244,6 +378,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: d0300dd2da7ab714b8366b3aa9018dac
+      internalID: 21300062
       vertices: []
       indices: 
       edges: []
@@ -264,6 +399,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 9e6984e0d1dc8c442847a81da14fb44f
+      internalID: 21300064
       vertices: []
       indices: 
       edges: []
@@ -284,6 +420,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 2446a7f70fee87c44aecfd21cd6acd78
+      internalID: 21300066
       vertices: []
       indices: 
       edges: []
@@ -304,6 +441,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 16c57090c74f4f04880acfbf5056254f
+      internalID: 21300068
       vertices: []
       indices: 
       edges: []
@@ -324,6 +462,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 32c016385cccbb9438e8de2e640cb887
+      internalID: 21300070
       vertices: []
       indices: 
       edges: []
@@ -344,6 +483,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: c7a4ace8d0fb2324cbd57f225986c891
+      internalID: 21300072
       vertices: []
       indices: 
       edges: []
@@ -364,6 +504,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 78767bb104335254da551caff25295f9
+      internalID: 21300074
       vertices: []
       indices: 
       edges: []
@@ -384,6 +525,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 131a225f79ecfb44ab805c613c643e5a
+      internalID: 21300076
       vertices: []
       indices: 
       edges: []
@@ -404,6 +546,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 3239d7df4bd62e146ae72e96aecfa68b
+      internalID: 21300078
       vertices: []
       indices: 
       edges: []
@@ -424,6 +567,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 2f93e2475e5c0df4f8687324973a7929
+      internalID: 21300080
       vertices: []
       indices: 
       edges: []
@@ -444,6 +588,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 725e78462df27ec4b9cc13d1f21720bf
+      internalID: 21300082
       vertices: []
       indices: 
       edges: []
@@ -464,6 +609,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 45fc09c36f1466743842968c6d00b40d
+      internalID: 21300084
       vertices: []
       indices: 
       edges: []
@@ -484,6 +630,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 884614669dd009647802bfee1aa90935
+      internalID: 21300086
       vertices: []
       indices: 
       edges: []
@@ -504,6 +651,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: beeb47e9dfd1360428756169926ab105
+      internalID: 21300088
       vertices: []
       indices: 
       edges: []
@@ -524,6 +672,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 33e258788de36aa4aa8294e9bb13a44e
+      internalID: 21300090
       vertices: []
       indices: 
       edges: []
@@ -544,6 +693,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: fe9339ba8992d9445b4257539fe0d509
+      internalID: 21300092
       vertices: []
       indices: 
       edges: []
@@ -564,6 +714,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: af9ce0867b52c9043ba43d7f1c795af6
+      internalID: 21300094
       vertices: []
       indices: 
       edges: []
@@ -584,6 +735,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 2409c1eff371b9348890aa36cc00dcb7
+      internalID: 21300096
       vertices: []
       indices: 
       edges: []
@@ -604,6 +756,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 718b999d759150640b3259785f348d47
+      internalID: 21300098
       vertices: []
       indices: 
       edges: []
@@ -624,6 +777,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: b30a66ca5a1f14649b2a4937bb15607f
+      internalID: 21300100
       vertices: []
       indices: 
       edges: []
@@ -644,6 +798,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: b6b52b7e8c70f0d42b08df3fad5475ad
+      internalID: 21300102
       vertices: []
       indices: 
       edges: []
@@ -664,6 +819,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 27097940918c09b448c8671ad4f71837
+      internalID: 21300104
       vertices: []
       indices: 
       edges: []
@@ -684,6 +840,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: bf9da81fbee32e84d9b1715d11135ae7
+      internalID: 21300106
       vertices: []
       indices: 
       edges: []
@@ -692,10 +849,40 @@ TextureImporter:
     physicsShape: []
     bones: []
     spriteID: d3b435d0730b9ca4e849c424851fff2c
+    internalID: 0
     vertices: []
     indices: 
     edges: []
     weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Fayo_Swing_12: 21300078
+      Fayo_Swing_13: 21300080
+      Fayo_Swing_4: 21300062
+      Fayo_Swing_15: 21300084
+      Fayo_Swing_10: 21300074
+      Fayo_Swing_11: 21300076
+      Fayo_Swing_14: 21300082
+      Fayo_Swing_23: 21300100
+      Fayo_Swing_8: 21300070
+      Fayo_Swing_25: 21300104
+      Fayo_Swing_16: 21300086
+      Fayo_Swing_2: 21300058
+      Fayo_Swing_22: 21300098
+      Fayo_Swing_24: 21300102
+      Fayo_Swing_1: 21300056
+      Fayo_Swing_17: 21300088
+      Fayo_Swing_21: 21300096
+      Fayo_Swing_3: 21300060
+      Fayo_Swing_7: 21300068
+      Fayo_Swing_9: 21300072
+      Fayo_Swing_5: 21300064
+      Fayo_Swing_26: 21300106
+      Fayo_Swing_0: 21300054
+      Fayo_Swing_6: 21300066
+      Fayo_Swing_20: 21300094
+      Fayo_Swing_19: 21300092
+      Fayo_Swing_18: 21300090
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0

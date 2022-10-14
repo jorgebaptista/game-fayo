@@ -392,7 +392,7 @@ public class PlayerScript : MonoBehaviour
                 if (jump && !isAttacking && ((isGrounded && !isAirborne) || (!isGrounded && canDoubleJump)))
                 {
                     myAnimator.SetTrigger("Jump");
-                    if (isGrounded && currentMoveSpeed > 0) currentMoveSpeed /= 2f; 
+                    if (isGrounded && currentMoveSpeed > 0) currentMoveSpeed /= 2f;
                 }
 
                 if (isGrounded && !isDashing && !isAttacking && !jump && !IsThrowingSwing && !isPushing && !isAirborne)
