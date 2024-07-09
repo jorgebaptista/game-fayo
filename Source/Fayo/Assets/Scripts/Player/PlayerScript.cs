@@ -112,15 +112,15 @@ public class PlayerScript : MonoBehaviour
     [Header("Movement Properties")]
     [Space]
     [SerializeField]
-    private float minMoveSpeed = 1f;
+    private float minMoveSpeed = 2f;
     [SerializeField]
     private float maxMoveSpeed = 5f;
     [SerializeField]
     [Tooltip("Time until movement reaches Max Movement Speed value.")]
-    private float accelerationTime = 2f;
+    private float accelerationTime = 0.5f;
     [SerializeField]
     [Tooltip("Time until movement reaches 0 Speed value.")]
-    private float deceleration = 9f;
+    private float deceleration = 3f;
 
     [Space]
     [SerializeField]
