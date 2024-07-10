@@ -450,16 +450,12 @@ public class PlayerScript : MonoBehaviour
         if (isAlive)
         {
             #region Movement
-            if (!isSwinging && !isPushing)
+            if (isGrounded)
             {
-                myAnimator.SetFloat("Horizontal", Mathf.Abs(horizontal) > 0 || (currentMoveSpeed > 0 && isMoving) ?
-            Mathf.Lerp(minMoveAnimSpeed, maxMoveAnimSpeed, currentMoveSpeed / maxMoveSpeed) : 0); 
+                myAnimator.SetFloat("Horizontal", Mathf.Abs(horizontal * 1.5f)); 
             }
 
-            currentMoveSpeed = (canHaveVelocity && (isMoving || isAirborne) && Mathf.Abs(horizontal) > 0)
-                && !(cameraScript.IsOutsideCameraX(transform.position.x + .2f * transform.right.x)) ?
-                Mathf.Clamp(currentMoveSpeed + accelerationTime * Time.deltaTime, minMoveSpeed, maxMoveSpeed) :
-                Mathf.Clamp(currentMoveSpeed - deceleration * Time.deltaTime, 0, maxMoveSpeed);
+            currentMoveSpeed = maxMoveSpeed * horizontal;
 
             //if decelaration isn't fast enough, stop immediately
             if (cameraScript.IsOutsideCameraX(transform.position.x + .5f * transform.right.x))
@@ -468,12 +464,12 @@ public class PlayerScript : MonoBehaviour
                 myRigidBody2D.velocity = new Vector2(0, myRigidBody2D.velocity.y);
             }
 
-            if (horizontal == 0 && currentMoveSpeed == 0) isMoving = false;
+            if (horizontal == 0) isMoving = false;
             else if (Mathf.Abs(horizontal) > 0 && canMove) isMoving = true;
 
-            if (!isDashing && canHaveVelocity && !isSwinging && !onBranch)
+            if (!isDashing && !isSwinging && !onBranch)
             {
-                myRigidBody2D.velocity = new Vector2(currentHorizontal * currentMoveSpeed, myRigidBody2D.velocity.y);
+                myRigidBody2D.velocity = new Vector2(currentMoveSpeed, myRigidBody2D.velocity.y);
                 if ((horizontal > 0 && isFacingLeft || horizontal < 0 && !isFacingLeft) && !isAttacking) Flip();
             }
             #endregion
