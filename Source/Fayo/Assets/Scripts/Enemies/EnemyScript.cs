@@ -109,14 +109,14 @@ public class EnemyScript : MonoBehaviour
 
     private void Attack()
     {
-        myRigidBody2D.velocity = new Vector2(-attackDashForce * transform.right.x, 0);
+        myRigidBody2D.linearVelocity = new Vector2(-attackDashForce * transform.right.x, 0);
 
         attackTrigger.enabled = true;
     }
 
     private void EndAttack()
     {
-        myRigidBody2D.velocity = Vector2.zero;
+        myRigidBody2D.linearVelocity = Vector2.zero;
         isAttacking = false;
 
         attackTrigger.enabled = false;
