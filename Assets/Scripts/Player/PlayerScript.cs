@@ -155,8 +155,8 @@ public class PlayerScript : MonoBehaviour
     public void StopMovement(bool stopXVelocity = false, bool stopAllVelocity = false)
     {
         currentMoveSpeed = 0;
-        if (stopXVelocity) myRigidBody2D.velocity = new Vector2(0, myRigidBody2D.velocity.y);
-        else if (stopAllVelocity) myRigidBody2D.velocity = Vector2.zero;
+        if (stopXVelocity) myRigidBody2D.linearVelocity = new Vector2(0, myRigidBody2D.linearVelocity.y);
+        else if (stopAllVelocity) myRigidBody2D.linearVelocity = Vector2.zero;
     }
     #endregion
 
@@ -184,7 +184,7 @@ public class PlayerScript : MonoBehaviour
     {
         //** Double jump limit when near ground??
 
-        myRigidBody2D.velocity = new Vector2(myRigidBody2D.velocity.x, 0);
+        myRigidBody2D.linearVelocity = new Vector2(myRigidBody2D.linearVelocity.x, 0);
         myRigidBody2D.AddForce(new Vector2(0, canDoubleJump? doubleJumpForce : jumpForce));
     }
 
@@ -312,7 +312,7 @@ public class PlayerScript : MonoBehaviour
             myDistanceJoint2D.connectedBody = BranchCollider.attachedRigidbody;
             myDistanceJoint2D.enabled = true;
 
-            myRigidBody2D.drag = swingDrag;
+            myRigidBody2D.linearDamping = swingDrag;
 
             isSwinging = true;
             onBranch = true;
@@ -326,15 +326,15 @@ public class PlayerScript : MonoBehaviour
             myDistanceJoint2D.enabled = false;
             myDistanceJoint2D.connectedBody = null;
 
-            myRigidBody2D.drag = 0;
+            myRigidBody2D.linearDamping = 0;
 
             scarf.GetComponent<ScarfScript>().AttachToBranch(false);
 
             isSwinging = false;
 
-            if (myRigidBody2D.velocity.x > 0 && myRigidBody2D.velocity.y > 0)
+            if (myRigidBody2D.linearVelocity.x > 0 && myRigidBody2D.linearVelocity.y > 0)
             {
-                float totalVelocity = myRigidBody2D.velocity.x + myRigidBody2D.velocity.y;
+                float totalVelocity = myRigidBody2D.linearVelocity.x + myRigidBody2D.linearVelocity.y;
                 myRigidBody2D.AddForce(new Vector2(swingJumpForce * totalVelocity, swingJumpForce * totalVelocity));
             }
 
@@ -418,7 +418,7 @@ public class PlayerScript : MonoBehaviour
                         {
                             myAnimator.SetTrigger("ThrowSwing");
 
-                            myRigidBody2D.velocity = new Vector2(0, myRigidBody2D.velocity.y);
+                            myRigidBody2D.linearVelocity = new Vector2(0, myRigidBody2D.linearVelocity.y);
 
                             isMoving = false;
                             canMove = false;
@@ -433,7 +433,7 @@ public class PlayerScript : MonoBehaviour
                             isMoving = false;
                             canMove = false;
 
-                            myRigidBody2D.velocity = Vector2.zero;
+                            myRigidBody2D.linearVelocity = Vector2.zero;
                         }
                     }
                 }
@@ -450,30 +450,26 @@ public class PlayerScript : MonoBehaviour
         if (isAlive)
         {
             #region Movement
-            if (!isSwinging && !isPushing)
+            if (isGrounded)
             {
-                myAnimator.SetFloat("Horizontal", Mathf.Abs(horizontal) > 0 || (currentMoveSpeed > 0 && isMoving) ?
-            Mathf.Lerp(minMoveAnimSpeed, maxMoveAnimSpeed, currentMoveSpeed / maxMoveSpeed) : 0); 
+                myAnimator.SetFloat("Horizontal", Mathf.Abs(horizontal * 1.5f)); 
             }
 
-            currentMoveSpeed = (canHaveVelocity && (isMoving || isAirborne) && Mathf.Abs(horizontal) > 0)
-                && !(cameraScript.IsOutsideCameraX(transform.position.x + .2f * transform.right.x)) ?
-                Mathf.Clamp(currentMoveSpeed + accelerationTime * Time.deltaTime, minMoveSpeed, maxMoveSpeed) :
-                Mathf.Clamp(currentMoveSpeed - deceleration * Time.deltaTime, 0, maxMoveSpeed);
+            currentMoveSpeed = maxMoveSpeed * horizontal;
 
             //if decelaration isn't fast enough, stop immediately
             if (cameraScript.IsOutsideCameraX(transform.position.x + .5f * transform.right.x))
             {
                 currentMoveSpeed = 0;
-                myRigidBody2D.velocity = new Vector2(0, myRigidBody2D.velocity.y);
+                myRigidBody2D.linearVelocity = new Vector2(0, myRigidBody2D.linearVelocity.y);
             }
 
-            if (horizontal == 0 && currentMoveSpeed == 0) isMoving = false;
+            if (horizontal == 0) isMoving = false;
             else if (Mathf.Abs(horizontal) > 0 && canMove) isMoving = true;
 
-            if (!isDashing && canHaveVelocity && !isSwinging && !onBranch)
+            if (!isDashing && !isSwinging && !onBranch)
             {
-                myRigidBody2D.velocity = new Vector2(currentHorizontal * currentMoveSpeed, myRigidBody2D.velocity.y);
+                myRigidBody2D.linearVelocity = new Vector2(currentMoveSpeed, myRigidBody2D.linearVelocity.y);
                 if ((horizontal > 0 && isFacingLeft || horizontal < 0 && !isFacingLeft) && !isAttacking) Flip();
             }
             #endregion
@@ -483,7 +479,7 @@ public class PlayerScript : MonoBehaviour
             #region Jump
             isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayerMask);
             myAnimator.SetBool("Is Grounded", isGrounded);
-            myAnimator.SetFloat("Vertical", myRigidBody2D.velocity.y);
+            myAnimator.SetFloat("Vertical", myRigidBody2D.linearVelocity.y);
             #endregion
 
             myAnimator.SetBool("Dashing", isDashing);
@@ -505,10 +501,10 @@ public class PlayerScript : MonoBehaviour
 
                 myRigidBody2D.AddForce(new Vector2(horizontal * baseSwingForce, 0));
 
-                if (myRigidBody2D.velocity.y < 0) myRigidBody2D.drag = 0;
-                else myRigidBody2D.drag = swingDrag;
+                if (myRigidBody2D.linearVelocity.y < 0) myRigidBody2D.linearDamping = 0;
+                else myRigidBody2D.linearDamping = swingDrag;
 
-                myAnimator.SetFloat("Horizontal", myRigidBody2D.velocity.x);
+                myAnimator.SetFloat("Horizontal", myRigidBody2D.linearVelocity.x);
             }
             else if (onBranch)
             {
@@ -534,7 +530,7 @@ public class PlayerScript : MonoBehaviour
         if (!isAlive)
         {
             myRigidBody2D.isKinematic = true;
-            myRigidBody2D.velocity = Vector2.zero;
+            myRigidBody2D.linearVelocity = Vector2.zero;
             GameManager.instance.GameOver();
         }
     }
