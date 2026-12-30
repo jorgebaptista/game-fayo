@@ -169,6 +169,9 @@ public class PlayerScript : MonoBehaviour
     [SerializeField]
     [Tooltip("How strong should double jump be in newtons?")]
     private float doubleJumpForce = 300f;
+    [SerializeField, Min(1f)]
+    [Tooltip("Gravity multiplier on descent only. Leaves the jump apex and swing unchanged.")]
+    private float fallMultiplier = 1.28f;
 
     [Space]
     [SerializeField]
@@ -204,12 +207,13 @@ public class PlayerScript : MonoBehaviour
     [Header("Dash Properties")]
     [Space]
     [SerializeField]
-    [Min(0f)] private float dashSpeed = 14f;
+    [Min(0f)] private float dashDistance = 2.66f;
     [SerializeField, Min(0.01f)] private float dashTime = 0.14f;
     [SerializeField, Min(0f)] private float dashCooldown = 0.3f;
 
-    private int dashTicks;
+    private int dashTicks, totalDashTicks;
     private float dashVelocity, nextDashTime;
+    private DashTrail dashTrail;
     private bool isDashing => dashTicks > 0;
 
     private void Dash()
@@ -217,8 +221,10 @@ public class PlayerScript : MonoBehaviour
         if (Time.time < nextDashTime) return;
         // Lock the direction at the press, before the next physics step turns the sprite.
         if (horizontal != 0f && (horizontal < 0f) != isFacingLeft) Flip();
-        dashVelocity = isFacingLeft ? -dashSpeed : dashSpeed;
-        dashTicks = Mathf.Max(1, Mathf.RoundToInt(dashTime / Time.fixedDeltaTime));
+        totalDashTicks = Mathf.Max(1, Mathf.RoundToInt(dashTime / Time.fixedDeltaTime));
+        dashTicks = totalDashTicks;
+        dashVelocity = (isFacingLeft ? -dashDistance : dashDistance) / (totalDashTicks * Time.fixedDeltaTime);
+        dashTrail.Begin();
         nextDashTime = Time.time + dashCooldown;
         myAnimator.SetBool("Dashing", true);
     }
@@ -228,6 +234,19 @@ public class PlayerScript : MonoBehaviour
     {
         dashTicks = 0;
         myAnimator.SetBool("Dashing", false);
+    }
+
+    private float DashSpeed()
+    {
+        // The symmetric ramp averages to one, so tuning the burst preserves range.
+        if (totalDashTicks == 1) return dashVelocity;
+        float remaining = (dashTicks - 1f) / (totalDashTicks - 1f);
+        return dashVelocity * Mathf.Lerp(0.45f, 1.55f, remaining);
+    }
+
+    private void LateUpdate()
+    {
+        dashTrail.Tick(isAlive && isDashing);
     }
     #endregion
 
@@ -400,6 +419,7 @@ public class PlayerScript : MonoBehaviour
     {
         audioManager = FindFirstObjectByType<AudioManagerScript>();
         myAnimator = GetComponent<Animator>();
+        dashTrail = new DashTrail(GetComponent<SpriteRenderer>());
         myColliders2D = GetComponents<Collider2D>();
         myDistanceJoint2D = GetComponent<DistanceJoint2D>();
 
@@ -494,7 +514,7 @@ public class PlayerScript : MonoBehaviour
                 myAnimator.SetFloat("Horizontal", Mathf.Abs(horizontal * 1.5f)); 
             }
 
-            currentMoveSpeed = isDashing ? dashVelocity : maxMoveSpeed * horizontal;
+            currentMoveSpeed = isDashing ? DashSpeed() : maxMoveSpeed * horizontal;
             if (currentMoveSpeed != 0f && cameraScript.IsOutsideCameraX(
                 myRigidBody2D.position.x + .5f * Mathf.Sign(currentMoveSpeed) + currentMoveSpeed * Time.fixedDeltaTime))
             {
@@ -517,6 +537,12 @@ public class PlayerScript : MonoBehaviour
 
             #region Jump
             UpdateGrounded();
+            if (isAlive && !isGrounded && !isSwinging && !onBranch && !IsThrowingSwing &&
+                myRigidBody2D.linearVelocity.y < 0f)
+            {
+                float extraGravity = myRigidBody2D.gravityScale * (fallMultiplier - 1f);
+                myRigidBody2D.AddForce(Physics2D.gravity * (myRigidBody2D.mass * extraGravity));
+            }
             myAnimator.SetFloat("Vertical", myRigidBody2D.linearVelocity.y);
             #endregion
 
