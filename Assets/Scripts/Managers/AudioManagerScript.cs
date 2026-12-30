@@ -62,7 +62,7 @@ public class Sound
         audioSource = _audioSource;
     }
 
-    public void Play(GameObject author, AudioSource source = null)
+    public void Play(GameObject author, AudioSource source = null, float gain = 1f)
     {
         if (variations == null || variations.Length == 0)
         {
@@ -94,7 +94,7 @@ public class Sound
 
         float level = randomizeVol ? Random.Range(minVolume, volume) : volume;
         source.pitch = randomizePitch ? Random.Range(minPitch, pitch) : pitch;
-        source.PlayOneShot(variation.clip, level * variation.gain);
+        source.PlayOneShot(variation.clip, level * variation.gain * gain);
     }
 
     public void Stop()
@@ -116,6 +116,30 @@ public class AudioManagerScript : MonoBehaviour
     [Space]
     [SerializeField]
     private Sound[] sounds;
+
+    [Tooltip("World X where the first tones fade in and where they reach full volume.")]
+    [SerializeField] private Vector2 melodicMovementRange = new Vector2(16f, 176f);
+    public float MovementProgress { get; private set; }
+
+#if UNITY_EDITOR || FAYO_AUDIO_PREVIEW
+    // Preview the same scene at different mixes without advancing level progress.
+    private float? previewMix;
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.F1)) previewMix = 0f;
+        if (Input.GetKeyDown(KeyCode.F2)) previewMix = 0.5f;
+        if (Input.GetKeyDown(KeyCode.F3)) previewMix = 1f;
+        if (Input.GetKeyDown(KeyCode.F4)) previewMix = null;
+    }
+
+    private void OnGUI()
+    {
+        if (!previewMix.HasValue) return;
+        string mix = previewMix == 0f ? "Grass" : previewMix == 1f ? "Cave" : "Midway";
+        GUI.Box(new Rect(12, 12, 250, 28), $"Movement audio   /   {mix}    ·    F4 Auto");
+    }
+#endif
 
     private void Awake()
     {
@@ -142,13 +166,26 @@ public class AudioManagerScript : MonoBehaviour
         }
     }
 
-    public void PlaySound(string soundName, GameObject author, AudioSource source = null)
+    public void PlayMovement(string natural, string melodic, GameObject player)
+    {
+        // Keep the furthest mix when backtracking. The scene reload resets it.
+        float progress = Mathf.InverseLerp(melodicMovementRange.x, melodicMovementRange.y, player.transform.position.x);
+        MovementProgress = Mathf.Max(MovementProgress, progress);
+        float mix = MovementProgress;
+#if UNITY_EDITOR || FAYO_AUDIO_PREVIEW
+        mix = previewMix ?? mix;
+#endif
+        PlaySound(natural, player, gain: Mathf.Lerp(1f, 0.45f, mix));
+        if (mix > 0f) PlaySound(melodic, player, gain: mix);
+    }
+
+    public void PlaySound(string soundName, GameObject author, AudioSource source = null, float gain = 1f)
     {
         foreach (Sound sound in sounds)
         {
             if (sound.name == soundName)
             {
-                sound.Play(author, source);
+                sound.Play(author, source, gain);
                 return;
             }
         }

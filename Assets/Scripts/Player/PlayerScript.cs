@@ -182,7 +182,7 @@ public class PlayerScript : MonoBehaviour
 
     private void Jump()
     {
-        PlayEffect("Jump");
+        PlayMovement("Jump", "MelodicJump");
         //** Double jump limit when near ground??
 
         myRigidBody2D.linearVelocity = new Vector2(myRigidBody2D.linearVelocity.x, 0);
@@ -364,14 +364,25 @@ public class PlayerScript : MonoBehaviour
     private AudioManagerScript audioManager;
 
     // Animation events keep footfalls aligned when the run speed changes.
+    private void PlayFirstFootstep(AnimationEvent step)
+    {
+        // The stopping states reuse the startup clip in reverse.
+        if (step.animatorStateInfo.speed > 0f) PlayFootstep();
+    }
+
     private void PlayFootstep()
     {
-        if (isGrounded && !isDashing) PlayEffect("Footstep");
+        if (isGrounded && !isDashing) PlayMovement("Footstep", "MelodicFootstep");
     }
 
     private void PlayLanding()
     {
-        PlayEffect("Landing");
+        PlayMovement("Landing", "MelodicLanding");
+    }
+
+    private void PlayMovement(string natural, string melodic)
+    {
+        if (isAlive && audioManager) audioManager.PlayMovement(natural, melodic, gameObject);
     }
 
     private void PlayEffect(string soundName)
