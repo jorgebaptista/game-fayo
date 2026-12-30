@@ -15,8 +15,16 @@ public class Sound
 {
     [Tooltip("Name of the sound file that will be called from other gameobjects. Must be written correctly.")]
     public string name;
-    [Tooltip("Drag and drop sounds here. If more than one sound is added the audio source will choose one randomly when called.")]
-    public AudioClip[] soundFile;
+    [System.Serializable]
+    public class Variation
+    {
+        public AudioClip clip;
+        [Range(0f, 4f)] public float gain = 1f;
+    }
+
+    [Tooltip("Rotate through these clips on successive plays. Gain balances the original recordings.")]
+    public Variation[] variations;
+    private int nextVariation;
     public AudioType type;
 
     private AudioSource audioSource;
@@ -41,12 +49,12 @@ public class Sound
     public float minVolume = 0.5f;
 
     [Space]
-    [Tooltip("Randomize volume? If unchecked Min Volume variable will be ignored.")]
+    [Tooltip("Randomize pitch? If unchecked Min Pitch will be ignored.")]
     public bool randomizePitch;
     [Range(0.5f, 1.5f)]
     public float pitch = 1;
     [Range(0.5f, 1.5f)]
-    [Tooltip("Will randomize between Min Volume and Volume IF Randomize Vol is ON")]
+    [Tooltip("Will randomize between Min Pitch and Pitch if Randomize Pitch is on.")]
     public float minPitch = 0.5f;
 
     public void SetAudioSource(AudioSource _audioSource)
@@ -56,36 +64,42 @@ public class Sound
 
     public void Play(GameObject author, AudioSource source = null)
     {
-        if (spatialize)
+        if (variations == null || variations.Length == 0)
         {
-            if (!source)
-            {
-                if (!author.GetComponent<AudioSource>())
-                {
-                    source = author.AddComponent<AudioSource>();
-                    source.minDistance = minDistance;
-                    source.maxDistance = maxDistance;
-                    source.rolloffMode = rolloffMode;
-                }
-                else 
-                {
+            Debug.LogWarning($"No clips configured for {name}.", author);
+            return;
+        }
 
-                }
+        if (spatialize && !source)
+        {
+            bool existing = author.TryGetComponent(out source);
+            if (!existing) source = author.AddComponent<AudioSource>();
+            if (!existing || overrideAudioSource)
+            {
+                source.spatialBlend = 1f;
+                source.minDistance = minDistance;
+                source.maxDistance = maxDistance;
+                source.rolloffMode = rolloffMode;
             }
         }
 
+        if (!source) source = audioSource;
+        var variation = variations[nextVariation];
+        nextVariation = (nextVariation + 1) % variations.Length;
+        if (!source || variation == null || !variation.clip)
+        {
+            Debug.LogWarning($"Missing audio source or clip for {name}.", author);
+            return;
+        }
 
-        float _volume = randomizeVol ? Random.Range(minVolume, volume) : volume;
-        if (!source) audioSource.pitch = randomizePitch ? Random.Range(minPitch, pitch) : pitch;
-        else source.pitch = randomizePitch ? Random.Range(minPitch, pitch) : pitch;
-
-        if (!source) audioSource.PlayOneShot(soundFile[Random.Range(0, soundFile.Length)], _volume);
-        else source.PlayOneShot(soundFile[Random.Range(0, soundFile.Length)], _volume);
+        float level = randomizeVol ? Random.Range(minVolume, volume) : volume;
+        source.pitch = randomizePitch ? Random.Range(minPitch, pitch) : pitch;
+        source.PlayOneShot(variation.clip, level * variation.gain);
     }
 
     public void Stop()
     {
-        audioSource.Stop();
+        if (audioSource) audioSource.Stop();
     }
 }
 
@@ -128,29 +142,17 @@ public class AudioManagerScript : MonoBehaviour
         }
     }
 
-    public void PlaySound(string soundName, string requestAuthor)
+    public void PlaySound(string soundName, GameObject author, AudioSource source = null)
     {
         foreach (Sound sound in sounds)
         {
             if (sound.name == soundName)
             {
-                //sound.Play();
+                sound.Play(author, source);
                 return;
             }
         }
-        Debug.LogError(soundName + " not found, please name the sounds correctly. Source: " + requestAuthor + ".");
-    }
-    public void PlaySound(string soundName, string requestAuthor, AudioSource source)
-    {
-        foreach (Sound sound in sounds)
-        {
-            if (sound.name == soundName)
-            {
-                //sound.Play(source);
-                return;
-            }
-        }
-        Debug.LogError(soundName + " not found, please name the sounds correctly. Source: " + requestAuthor + ".");
+        Debug.LogError($"Unknown sound: {soundName}.", author);
     }
 
     public void StopSound(string soundName)
@@ -168,9 +170,9 @@ public class AudioManagerScript : MonoBehaviour
 
     public void StopAllSounds()
     {
-        musicAudioSource.Stop();
-        sFXAudioSource.Stop();
-        playerAudioSource.Stop();
-        enemiesAudioSource.Stop();
+        if (musicAudioSource) musicAudioSource.Stop();
+        if (sFXAudioSource) sFXAudioSource.Stop();
+        if (playerAudioSource) playerAudioSource.Stop();
+        if (enemiesAudioSource) enemiesAudioSource.Stop();
     }
 }
