@@ -182,6 +182,7 @@ public class PlayerScript : MonoBehaviour
 
     private void Jump()
     {
+        PlayEffect("Jump");
         //** Double jump limit when near ground??
 
         myRigidBody2D.linearVelocity = new Vector2(myRigidBody2D.linearVelocity.x, 0);
@@ -245,6 +246,7 @@ public class PlayerScript : MonoBehaviour
 
     private void Attack(bool disableVelocity = false)
     {
+        PlayEffect("Attack");
         isAttacking = true;
         StopMovement();
 
@@ -359,9 +361,27 @@ public class PlayerScript : MonoBehaviour
     private Collider2D[] myColliders2D;
 
     private CameraScript cameraScript;
+    private AudioManagerScript audioManager;
+
+    // Animation events keep footfalls aligned when the run speed changes.
+    private void PlayFootstep()
+    {
+        if (isGrounded && !isDashing) PlayEffect("Footstep");
+    }
+
+    private void PlayLanding()
+    {
+        PlayEffect("Landing");
+    }
+
+    private void PlayEffect(string soundName)
+    {
+        if (isAlive && audioManager) audioManager.PlaySound(soundName, gameObject);
+    }
 
     private void Awake()
     {
+        audioManager = FindFirstObjectByType<AudioManagerScript>();
         myAnimator = GetComponent<Animator>();
         myColliders2D = GetComponents<Collider2D>();
         myDistanceJoint2D = GetComponent<DistanceJoint2D>();
