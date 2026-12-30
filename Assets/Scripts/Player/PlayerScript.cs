@@ -477,8 +477,7 @@ public class PlayerScript : MonoBehaviour
             if (cameraScript.IsOutsideCameraY(transform.position.y - .6f)) Die();
 
             #region Jump
-            isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayerMask);
-            myAnimator.SetBool("Is Grounded", isGrounded);
+            UpdateGrounded();
             myAnimator.SetFloat("Vertical", myRigidBody2D.linearVelocity.y);
             #endregion
 
@@ -515,6 +514,17 @@ public class PlayerScript : MonoBehaviour
             }
             #endregion
         }
+        else if (!isGrounded)
+        {
+            // An airborne death needs the landing transition to finish the death animation.
+            UpdateGrounded();
+        }
+    }
+
+    private void UpdateGrounded()
+    {
+        isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayerMask);
+        myAnimator.SetBool("Is Grounded", isGrounded);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

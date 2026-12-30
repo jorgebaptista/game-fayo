@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class GameOverScript : MonoBehaviour
 {
@@ -13,31 +11,23 @@ public class GameOverScript : MonoBehaviour
     [SerializeField]
     private GameObject text;
 
-    private bool canRestart;
+    private float shownAt;
 
-    private float baseTimer;
-
-    private void Start()
+    private void OnEnable()
     {
-        Invoke("CanRestart", mandatoryDelay);
-    }
-
-    private void CanRestart()
-    {
-        text.SetActive(true);
-
-        baseTimer = totalDelay - mandatoryDelay + Time.unscaledTime;
-
-        canRestart = true;
+        shownAt = Time.unscaledTime;
+        text.SetActive(false);
     }
 
     private void Update()
     {
-        //if (Input.anyKey && canRestart) GameManager.instance.RestartScene();
-    }
+        float elapsed = Time.unscaledTime - shownAt;
+        if (elapsed < mandatoryDelay) return;
 
-    private void FixedUpdate()
-    {
-        //if (canRestart && baseTimer < Time.unscaledTime) GameManager.instance.RestartScene();
+        if (!text.activeSelf) text.SetActive(true);
+        if (!Input.anyKeyDown && elapsed < totalDelay) return;
+
+        enabled = false;
+        GameManager.instance.RestartScene();
     }
 }
