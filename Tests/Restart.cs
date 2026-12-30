@@ -25,4 +25,28 @@ for (int cycle = 0; cycle < 2; cycle++)
     if (Time.timeScale != 1f || UnityEngine.Object.FindFirstObjectByType<GameOverScript>() != null)
         throw new System.Exception("Restart left the game paused or the game-over screen visible.");
 }
-return "Two consecutive restarts passed.";
+// Reload during the death animation, before it can show the game-over screen.
+await Wait.Until(() => Time.timeSinceLevelLoad > 3f, timeoutMs: 6000);
+var dying = UnityEngine.Object.FindFirstObjectByType<PlayerScript>();
+var previous = GameManager.instance;
+bool failed = false;
+Application.LogCallback check = (message, stack, type) =>
+{
+    if (type == LogType.Exception && stack.Contains("GameOver")) failed = true;
+};
+Application.logMessageReceived += check;
+try
+{
+    dying.TakeDamage(float.MaxValue);
+    await System.Threading.Tasks.Task.Delay(100);
+    previous.RestartScene();
+    await Wait.Until(() => !dying && GameManager.instance && GameManager.instance != previous,
+        timeoutMs: 6000);
+    if (failed || UnityEngine.Object.FindFirstObjectByType<GameOverScript>() != null)
+        throw new System.Exception("Game over fired during a scene restart.");
+}
+finally
+{
+    Application.logMessageReceived -= check;
+}
+return "Two consecutive restarts and a reload during death passed.";

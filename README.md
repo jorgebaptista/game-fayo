@@ -1,6 +1,14 @@
 # game-fayo
 Fayo game
 
+## Movement controls
+
+Move with **A/D** or the arrow keys. Press **Space** to jump and press it again in the air for a stronger second jump. Both takeoffs use the first frame of the animation. Fayo falls faster after the apex. The extra gravity only applies on the way down and leaves swinging unchanged.
+
+Press **Left Shift** on the ground to dash in the held direction, or in the direction Fayo faces if no direction is held. The dash starts fast and slows over 0.14 seconds, covering about 2.65 units on open ground. Jump to interrupt it. The next dash is available 0.3 seconds after the last one started.
+
+For a regression check, start Main in Play Mode with Unity Pipeline installed and run `unity command script eval --file Tests/Movement.cs` from the project root. Leave the controls idle. The test checks takeoff timing, jump heights, descent time, jumping again on landing, dash speed and range in both directions, and the fading trail.
+
 ## Movement audio in Main
 
 Fayo starts with grass sounds for steps, takeoffs and landings. The Audio Manager's **Melodic Movement Range** fades in the original tonal effects from world X = 16 to X = 176 near the cave lever. Grass stays at 45% of its opening level at the end. Movement cues share the furthest mix reached. Backtracking keeps it and a restart clears it.
