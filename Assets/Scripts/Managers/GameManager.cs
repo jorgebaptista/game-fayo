@@ -1,12 +1,9 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.Video;
 
 public class GameManager : MonoBehaviour
 {
-    private float baseTimer;
+    private bool gameOver;
 
     private UIManagerScript uIManager;
 
@@ -24,6 +21,15 @@ public class GameManager : MonoBehaviour
 
     public void GameOver()
     {
+        // The death animation and OnBecameInvisible can both report the same death.
+        if (gameOver) return;
+        gameOver = true;
         uIManager.ShowGameOverScreen();
+    }
+
+    public void RestartScene()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }
