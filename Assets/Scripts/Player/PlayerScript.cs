@@ -364,9 +364,16 @@ public class PlayerScript : MonoBehaviour
     private AudioManagerScript audioManager;
 
     // Animation events keep footfalls aligned when the run speed changes.
+    private void PlayFirstFootstep(AnimationEvent step)
+    {
+        // The stopping states reuse the startup clip in reverse.
+        if (step.animatorStateInfo.speed > 0f) PlayFootstep();
+    }
+
     private void PlayFootstep()
     {
-        if (isGrounded && !isDashing) PlayEffect("Footstep");
+        if (isAlive && isGrounded && !isDashing && audioManager)
+            audioManager.PlayFootstep(gameObject);
     }
 
     private void PlayLanding()

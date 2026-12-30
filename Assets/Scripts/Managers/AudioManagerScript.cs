@@ -62,7 +62,7 @@ public class Sound
         audioSource = _audioSource;
     }
 
-    public void Play(GameObject author, AudioSource source = null)
+    public void Play(GameObject author, AudioSource source = null, float gain = 1f)
     {
         if (variations == null || variations.Length == 0)
         {
@@ -94,7 +94,7 @@ public class Sound
 
         float level = randomizeVol ? Random.Range(minVolume, volume) : volume;
         source.pitch = randomizePitch ? Random.Range(minPitch, pitch) : pitch;
-        source.PlayOneShot(variation.clip, level * variation.gain);
+        source.PlayOneShot(variation.clip, level * variation.gain * gain);
     }
 
     public void Stop()
@@ -116,6 +116,10 @@ public class AudioManagerScript : MonoBehaviour
     [Space]
     [SerializeField]
     private Sound[] sounds;
+
+    [Tooltip("World X where the first tones fade in and where they reach full volume.")]
+    [SerializeField] private Vector2 melodicStepRange = new Vector2(16f, 176f);
+    public float FootstepProgress { get; private set; }
 
     private void Awake()
     {
@@ -142,13 +146,23 @@ public class AudioManagerScript : MonoBehaviour
         }
     }
 
-    public void PlaySound(string soundName, GameObject author, AudioSource source = null)
+    public void PlayFootstep(GameObject player)
+    {
+        // Keep the furthest mix when backtracking. The scene reload resets it.
+        float progress = Mathf.InverseLerp(melodicStepRange.x, melodicStepRange.y, player.transform.position.x);
+        FootstepProgress = Mathf.Max(FootstepProgress, progress);
+        PlaySound("Footstep", player, gain: Mathf.Lerp(1f, 0.45f, FootstepProgress));
+        if (FootstepProgress > 0f)
+            PlaySound("MelodicFootstep", player, gain: FootstepProgress);
+    }
+
+    public void PlaySound(string soundName, GameObject author, AudioSource source = null, float gain = 1f)
     {
         foreach (Sound sound in sounds)
         {
             if (sound.name == soundName)
             {
-                sound.Play(author, source);
+                sound.Play(author, source, gain);
                 return;
             }
         }

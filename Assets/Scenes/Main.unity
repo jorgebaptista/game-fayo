@@ -27006,6 +27006,7 @@ MonoBehaviour:
   sFXAudioSource: {fileID: 0}
   playerAudioSource: {fileID: 2145483223}
   enemiesAudioSource: {fileID: 0}
+  melodicStepRange: {x: 16, y: 176}
   sounds:
   - name: Footstep
     variations:
@@ -27023,6 +27024,32 @@ MonoBehaviour:
     rolloffMode: 1
     randomizeVol: 0
     volume: 0.65
+    minVolume: 0.5
+    randomizePitch: 0
+    pitch: 1
+    minPitch: 0.5
+  - name: MelodicFootstep
+    variations:
+    - clip: {fileID: 8300000, guid: 988ee1573e0263f41b765ce50dd44dab, type: 3}
+      gain: 0.82
+    - clip: {fileID: 8300000, guid: c7e55b29ddc9b104198f16b186bb52c4, type: 3}
+      gain: 1.52
+    - clip: {fileID: 8300000, guid: e88b60caef4b6a64d9f95bd3df28e2ca, type: 3}
+      gain: 1.68
+    - clip: {fileID: 8300000, guid: a4278eef2e46026438c8fffed35f383b, type: 3}
+      gain: 1.65
+    - clip: {fileID: 8300000, guid: af032f20a5633c348869baa30b1468bf, type: 3}
+      gain: 1.14
+    - clip: {fileID: 8300000, guid: 3cfb2b8a1db755444937f4d2c6158a05, type: 3}
+      gain: 1.42
+    type: 2
+    spatialize: 0
+    overrideAudioSource: 0
+    minDistance: 3
+    maxDistance: 10
+    rolloffMode: 1
+    randomizeVol: 0
+    volume: 1
     minVolume: 0.5
     randomizePitch: 0
     pitch: 1
