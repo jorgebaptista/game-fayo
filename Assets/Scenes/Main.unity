@@ -15498,15 +15498,16 @@ MonoBehaviour:
   deceleration: 20
   minMoveAnimSpeed: 0.55
   maxMoveAnimSpeed: 2.2
-  jumpForce: 300
-  doubleJumpForce: 250
+  jumpForce: 250
+  doubleJumpForce: 300
   groundCheck: {fileID: 2093922171}
   groundCheckRadius: 0.15
   groundLayerMask:
     serializedVersion: 2
     m_Bits: 256
-  dashForce: 700
-  dashTime: 0.12
+  dashSpeed: 14
+  dashTime: 0.14
+  dashCooldown: 0.3
   damage: 50
   attackTrigger: {fileID: 1174499698}
   baseSwingForce: 10

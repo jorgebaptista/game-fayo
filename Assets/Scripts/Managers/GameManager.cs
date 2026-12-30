@@ -29,6 +29,8 @@ public class GameManager : MonoBehaviour
 
     public void RestartScene()
     {
+        // Unloading can hide the dying player after the outgoing UI was destroyed.
+        gameOver = true;
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }

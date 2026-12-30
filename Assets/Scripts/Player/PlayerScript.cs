@@ -165,10 +165,10 @@ public class PlayerScript : MonoBehaviour
     [Space]
     [SerializeField]
     [Tooltip("How strong should jump be in newtons?")]
-    private float jumpForce = 300f;
+    private float jumpForce = 250f;
     [SerializeField]
     [Tooltip("How strong should double jump be in newtons?")]
-    private float doubleJumpForce = 250f;
+    private float doubleJumpForce = 300f;
 
     [Space]
     [SerializeField]
@@ -180,13 +180,13 @@ public class PlayerScript : MonoBehaviour
 
     private bool jump, isGrounded, isAirborne, canDoubleJump = true;
 
-    private void Jump()
+    private void Jump(int jumpIndex)
     {
         PlayMovement("Jump", "MelodicJump");
-        //** Double jump limit when near ground??
-
+        // Frame-zero events can fire before the animator changes double-jump eligibility.
+        float force = jumpIndex == 1 ? doubleJumpForce : jumpForce;
         myRigidBody2D.linearVelocity = new Vector2(myRigidBody2D.linearVelocity.x, 0);
-        myRigidBody2D.AddForce(new Vector2(0, canDoubleJump? doubleJumpForce : jumpForce));
+        myRigidBody2D.AddForce(Vector2.up * force);
     }
 
     public void ToggleAirborne(bool toggle)
@@ -204,24 +204,30 @@ public class PlayerScript : MonoBehaviour
     [Header("Dash Properties")]
     [Space]
     [SerializeField]
-    [Tooltip("Force of dash action in newtons.")]
-    private float dashForce = 300f;
-    [SerializeField]
-    [Tooltip("Time in seconds the dash action takes.")]
-    private float dashTime = 0.5f;
+    [Min(0f)] private float dashSpeed = 14f;
+    [SerializeField, Min(0.01f)] private float dashTime = 0.14f;
+    [SerializeField, Min(0f)] private float dashCooldown = 0.3f;
 
-    private bool isDashing;
-
-    public bool CanStopDash { private get; set; }
-
-    private float baseDashTime;
+    private int dashTicks;
+    private float dashVelocity, nextDashTime;
+    private bool isDashing => dashTicks > 0;
 
     private void Dash()
     {
-        baseDashTime = Time.time + dashTime;
-        myRigidBody2D.AddForce(new Vector2(dashForce * transform.right.x, 0));
+        if (Time.time < nextDashTime) return;
+        // Lock the direction at the press, before the next physics step turns the sprite.
+        if (horizontal != 0f && (horizontal < 0f) != isFacingLeft) Flip();
+        dashVelocity = isFacingLeft ? -dashSpeed : dashSpeed;
+        dashTicks = Mathf.Max(1, Mathf.RoundToInt(dashTime / Time.fixedDeltaTime));
+        nextDashTime = Time.time + dashCooldown;
+        myAnimator.SetBool("Dashing", true);
+    }
 
-        CanStopDash = true;
+    /// <summary>End the burst when a jump or another state interrupts it.</summary>
+    public void CancelDash()
+    {
+        dashTicks = 0;
+        myAnimator.SetBool("Dashing", false);
     }
     #endregion
 
@@ -420,18 +426,20 @@ public class PlayerScript : MonoBehaviour
 
             if (!isSwinging)
             {
-                if (jump && !isAttacking && ((isGrounded && !isAirborne) || (!isGrounded && canDoubleJump)))
+                // The ground probe still overlaps the floor during the first takeoff ticks.
+                bool rising = isAirborne && myRigidBody2D.linearVelocity.y > 0f;
+                if (jump && !isAttacking && !IsThrowingSwing && !isPushing &&
+                    ((isGrounded && !isAirborne) || (canDoubleJump && (!isGrounded || rising))))
                 {
+                    if (isDashing) CancelDash();
                     myAnimator.SetTrigger("Jump");
-                    if (isGrounded && currentMoveSpeed > 0) currentMoveSpeed /= 2f;
                 }
 
                 if (isGrounded && !isDashing && !isAttacking && !jump && !IsThrowingSwing && !isPushing && !isAirborne)
                 {
                     if (Input.GetButtonDown("Dash"))
                     {
-                        isDashing = true;
-                        StopMovement(stopAllVelocity: true);
+                        Dash();
                     }
                     else if (Input.GetButtonDown("Melee"))
                     {
@@ -486,22 +494,22 @@ public class PlayerScript : MonoBehaviour
                 myAnimator.SetFloat("Horizontal", Mathf.Abs(horizontal * 1.5f)); 
             }
 
-            currentMoveSpeed = maxMoveSpeed * horizontal;
-
-            //if decelaration isn't fast enough, stop immediately
-            if (cameraScript.IsOutsideCameraX(transform.position.x + .5f * transform.right.x))
+            currentMoveSpeed = isDashing ? dashVelocity : maxMoveSpeed * horizontal;
+            if (currentMoveSpeed != 0f && cameraScript.IsOutsideCameraX(
+                myRigidBody2D.position.x + .5f * Mathf.Sign(currentMoveSpeed) + currentMoveSpeed * Time.fixedDeltaTime))
             {
                 currentMoveSpeed = 0;
-                myRigidBody2D.linearVelocity = new Vector2(0, myRigidBody2D.linearVelocity.y);
+                if (isDashing) CancelDash();
             }
 
             if (horizontal == 0) isMoving = false;
             else if (Mathf.Abs(horizontal) > 0 && canMove) isMoving = true;
 
-            if (!isDashing && !isSwinging && !onBranch)
+            if (!isSwinging && !onBranch)
             {
                 myRigidBody2D.linearVelocity = new Vector2(currentMoveSpeed, myRigidBody2D.linearVelocity.y);
-                if ((horizontal > 0 && isFacingLeft || horizontal < 0 && !isFacingLeft) && !isAttacking) Flip();
+                if (isDashing) dashTicks--;
+                else if (horizontal != 0f && (horizontal < 0f) != isFacingLeft && !isAttacking) Flip();
             }
             #endregion
 
@@ -513,12 +521,6 @@ public class PlayerScript : MonoBehaviour
             #endregion
 
             myAnimator.SetBool("Dashing", isDashing);
-
-            if (CanStopDash && baseDashTime < Time.time)
-            {
-                isDashing = false;
-                CanStopDash = false;
-            }
 
             #region Swinging
             IsTargettingBranch = Physics2D.OverlapCircle(swingTarget.position, groundCheckRadius, branchLayerMask);
