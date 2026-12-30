@@ -118,8 +118,28 @@ public class AudioManagerScript : MonoBehaviour
     private Sound[] sounds;
 
     [Tooltip("World X where the first tones fade in and where they reach full volume.")]
-    [SerializeField] private Vector2 melodicStepRange = new Vector2(16f, 176f);
-    public float FootstepProgress { get; private set; }
+    [SerializeField] private Vector2 melodicMovementRange = new Vector2(16f, 176f);
+    public float MovementProgress { get; private set; }
+
+#if UNITY_EDITOR || FAYO_AUDIO_PREVIEW
+    // Preview the same scene at different mixes without advancing level progress.
+    private float? previewMix;
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.F1)) previewMix = 0f;
+        if (Input.GetKeyDown(KeyCode.F2)) previewMix = 0.5f;
+        if (Input.GetKeyDown(KeyCode.F3)) previewMix = 1f;
+        if (Input.GetKeyDown(KeyCode.F4)) previewMix = null;
+    }
+
+    private void OnGUI()
+    {
+        if (!previewMix.HasValue) return;
+        string mix = previewMix == 0f ? "Grass" : previewMix == 1f ? "Cave" : "Midway";
+        GUI.Box(new Rect(12, 12, 250, 28), $"Movement audio   /   {mix}    ·    F4 Auto");
+    }
+#endif
 
     private void Awake()
     {
@@ -146,14 +166,17 @@ public class AudioManagerScript : MonoBehaviour
         }
     }
 
-    public void PlayFootstep(GameObject player)
+    public void PlayMovement(string natural, string melodic, GameObject player)
     {
         // Keep the furthest mix when backtracking. The scene reload resets it.
-        float progress = Mathf.InverseLerp(melodicStepRange.x, melodicStepRange.y, player.transform.position.x);
-        FootstepProgress = Mathf.Max(FootstepProgress, progress);
-        PlaySound("Footstep", player, gain: Mathf.Lerp(1f, 0.45f, FootstepProgress));
-        if (FootstepProgress > 0f)
-            PlaySound("MelodicFootstep", player, gain: FootstepProgress);
+        float progress = Mathf.InverseLerp(melodicMovementRange.x, melodicMovementRange.y, player.transform.position.x);
+        MovementProgress = Mathf.Max(MovementProgress, progress);
+        float mix = MovementProgress;
+#if UNITY_EDITOR || FAYO_AUDIO_PREVIEW
+        mix = previewMix ?? mix;
+#endif
+        PlaySound(natural, player, gain: Mathf.Lerp(1f, 0.45f, mix));
+        if (mix > 0f) PlaySound(melodic, player, gain: mix);
     }
 
     public void PlaySound(string soundName, GameObject author, AudioSource source = null, float gain = 1f)

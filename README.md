@@ -1,10 +1,14 @@
 # game-fayo
 Fayo game
 
-## Footsteps in Main
+## Movement audio in Main
 
-Fayo starts with grass footsteps. The Audio Manager's **Melodic Step Range** controls the fade by world X position. After X = 16, six original melodic effects rotate over the three grass sounds. By X = 176 near the cave lever, the tones reach full gain and grass stays at 45% of its opening level. Only grounded footfalls advance the mix. It holds when Fayo turns back and resets on scene reload.
+Fayo starts with grass sounds for steps, takeoffs and landings. The Audio Manager's **Melodic Movement Range** fades in the original tonal effects from world X = 16 to X = 176 near the cave lever. Grass stays at 45% of its opening level at the end. Movement cues share the furthest mix reached. Backtracking keeps it and a restart clears it.
 
-The start and stop animations share a clip. Its first footstep should play only in the forward direction. From idle, hold **D** for a second, release, then repeat with **A**. Listen for an immediate step, two contacts per run loop and no extra step on release.
+### One movement playtest
 
-With Unity Pipeline installed, enter Play Mode in Main and run `unity command script eval --file Tests/PlayerAudio.cs` from the project root without touching the controls. The test checks the sounds, samples the mix at several positions and restarts the scene.
+Run from idle, stop, reverse, jump, double jump, drop onto a platform and restart. The first step plays only on forward playback of the shared start and stop clip. Listen for two contacts per running loop and no extra step on release. The fall itself is silent until landing.
+
+In the Editor or a player built with the `FAYO_AUDIO_PREVIEW` scripting define, **F1** selects grass, **F2** the midpoint, **F3** the cave, and **F4** returns to automatic progression. Overrides change the next cue without teleporting the player. A scene restart restores automatic progression. Normal builds omit the shortcuts.
+
+With Unity Pipeline installed, enter Play Mode in Main and run `unity command script eval --file Tests/PlayerAudio.cs` from the project root without touching the controls. This checks the cues at several positions and restarts the scene.
