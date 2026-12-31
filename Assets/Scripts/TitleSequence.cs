@@ -1,77 +1,122 @@
 using UnityEngine;
+using Menu = UIManagerScript.Menu;
 
-// Draw the recovered cels on an unscaled clock while Main is frozen.
+// The level stays stopped while the opening or ending plays on the real-time clock.
 internal sealed class TitleSequence
 {
-    private const float Cut = .36f;
-    private const float Turn = Cut + 9f / 12;
-    private const float Black = Turn + 18f / 14;
-    private const float Duration = Black + .36f;
-
-    private readonly Texture2D forest = Resources.Load<Texture2D>("FayoMenu/Forest");
-    private readonly Texture2D entrance = Resources.Load<Texture2D>("FayoMenu/Entrance");
-    private readonly Texture2D face = Resources.Load<Texture2D>("FayoMenu/Face");
-    private readonly Texture2D scarf = Resources.Load<Texture2D>("FayoMenu/Scarf");
-    private readonly Texture2D sweep = Resources.Load<Texture2D>("FayoMenu/Sweep");
-    private readonly float opened = Time.unscaledTime;
+    private const float WalkStart = .22f;
+    private const float PanStart = 1.94f;
+    private const float End = 2.8f;
+    private const float StudioTime = 1.65f;
+    private const float StrikeTime = 18f / 15;
+    private readonly Texture2D forest, entrance, face, studio, scarf, sweep;
+    private readonly float opened;
     private float started;
     private float Elapsed => Time.unscaledTime - started;
 
-    public bool Finished => Elapsed >= Duration;
-    public bool ShowSkip => Elapsed > Cut && Elapsed < Black - .32f;
-    public void Start() => started = Time.unscaledTime;
+    public TitleSequence(Menu menu)
+    {
+        if (menu == Menu.Strike)
+        {
+            scarf = Resources.Load<Texture2D>("FayoMenu/Scarf");
+            sweep = Resources.Load<Texture2D>("FayoMenu/Sweep");
+        }
+        else
+        {
+            if (menu == Menu.Studio) studio = Resources.Load<Texture2D>("FayoMenu/BlueDeer");
+            forest = Resources.Load<Texture2D>("FayoMenu/Forest");
+            entrance = Resources.Load<Texture2D>("FayoMenu/Entrance");
+            face = Resources.Load<Texture2D>("FayoMenu/Face");
+        }
+        opened = started = Time.unscaledTime;
+    }
+
+    public void StartWalk() => started = Time.unscaledTime;
+    public bool Finished(Menu menu) => Elapsed >= (menu == Menu.Studio ? StudioTime :
+        menu == Menu.Strike ? StrikeTime : End);
+    public bool ShowSkip => Elapsed > WalkStart && Elapsed < PanStart;
 
     public void Release()
     {
-        // These sheets belong only to the opening. Retries never load them.
-        Resources.UnloadAsset(forest);
-        Resources.UnloadAsset(entrance);
-        Resources.UnloadAsset(face);
-        Resources.UnloadAsset(scarf);
-        Resources.UnloadAsset(sweep);
+        // Only these sequences use the sheets. Release them before resuming the game.
+        if (forest) Resources.UnloadAsset(forest);
+        if (entrance) Resources.UnloadAsset(entrance);
+        if (face) Resources.UnloadAsset(face);
+        if (studio) Resources.UnloadAsset(studio);
+        if (scarf) Resources.UnloadAsset(scarf);
+        if (sweep) Resources.UnloadAsset(sweep);
     }
 
-    // Return the opacity of the logo and menu over the animation.
-    public float Draw(Rect screen, bool playingIntro)
+    // The returned opacity controls the title lettering and options.
+    public float Draw(Rect screen, Menu menu, Texture2D tree)
     {
-        float age = Time.unscaledTime - opened;
-        float t = playingIntro ? Elapsed : 0f;
-        float width = Mathf.Max(screen.width, screen.height * 16f / 9f);
-        float height = width * 9f / 16f;
         GUI.color = Color.white;
-
-        if (t >= Black)
+        if (menu == Menu.Studio)
         {
-            Shade(screen, Mathf.SmoothStep(1, 0, (t - Black) / (Duration - Black)), Color.black);
+            Shade(screen, 1, new Color(.035f, .045f, .09f));
+            float fade = Mathf.SmoothStep(0, 1, Elapsed / .28f) *
+                Mathf.SmoothStep(0, 1, (StudioTime - Elapsed) / .32f);
+            GUI.color = new Color(1, 1, 1, fade);
+            float h = Mathf.Min(.49f * screen.height, screen.width * .52f);
+            GUI.DrawTexture(new Rect(0, (screen.height - h) / 2, screen.width, h), studio, ScaleMode.ScaleToFit);
             return 0;
         }
-
-        if (t < Cut)
+        if (menu == Menu.Strike)
         {
-            float zoom = Mathf.SmoothStep(1, 1.24f, t / Cut);
-            float scale = width * zoom / 1920f;
-            // Anchor the crop to the lower left so narrow displays keep Fayo in frame.
-            GUI.DrawTexture(new Rect(0, screen.height - 1080 * scale, 1920 * scale, 1080 * scale), forest);
-            int step = Mathf.FloorToInt(age * 12);
-            int frame = step < 17 ? 17 - step : (int)Mathf.PingPong(step - 17, 4);
-            var corner = new Rect(32 * scale, screen.height - 360 * scale, 672 * scale, 360 * scale);
-            DrawCell(corner, entrance, frame, 6);
-            float opacity = Mathf.SmoothStep(1, 0, t / .25f);
-            Shade(screen, .52f * opacity, new Color(.105f, .045f, .15f));
-            return opacity;
+            Shade(screen, .68f, new Color(.105f, .045f, .15f));
+            GUI.color = Color.white;
+            int frame = Mathf.Min(17, (int)(Elapsed * 15));
+            float h = screen.height;
+            float w = h * 16f / 9;
+            DrawCell(new Rect((screen.width - w) / 2, 0, w, h), frame < 9 ? scarf : sweep, frame % 9, 3);
+            return 0;
+        }
+        float t = menu == Menu.Intro ? Elapsed : 0f;
+        float width = Mathf.Max(screen.width, screen.height * 16f / 9f);
+        if (t < WalkStart)
+        {
+            // Frame Fayo on the right, with the original title and buttons on the left.
+            float backdrop = 1.8f * width;
+            GUI.DrawTexture(new Rect((screen.width - backdrop) / 2, -.06f * backdrop,
+                backdrop, backdrop * 9 / 16), forest);
+            Shade(screen, .52f, new Color(.07f, .04f, .15f));
+            GUI.color = Color.white;
+            float h = Mathf.Min(screen.height * .91f, screen.width * .525f);
+            float w = h * 16 / 9;
+            var portrait = new Rect(screen.width * .76f - w * .44f, screen.height - h, w, h);
+            int beat = (int)((Time.unscaledTime - opened) * 10) % 32;
+            // Return along the open-eyed poses, reserving the blink for one pass.
+            int pose = beat <= 8 ? beat : 8 - (int)Mathf.PingPong(beat - 8, 2);
+            DrawCell(portrait, face, pose, 3);
+            float fade = Mathf.SmoothStep(1, 0, t / WalkStart);
+            Shade(screen, 1 - fade, Color.black);
+            return fade;
         }
 
-        // The reverse angle uses the upper canopy, clear of the distant Fayo.
-        GUI.DrawTexture(new Rect((screen.width - 1.8f * width) / 2, -.12f * height,
-            1.8f * width, 1.8f * height), forest);
-        Shade(screen, .46f, new Color(.07f, .04f, .15f));
-        GUI.color = Color.white;
-        var closeup = new Rect((screen.width - width) / 2, screen.height - height, width, height);
-        if (t < Turn) DrawCell(closeup, face, (int)((t - Cut) * 12), 3);
-        else
+        // Export 17 is Layer 1. In the trailer Fayo walks up into the clearing, then
+        // the camera tracks right past a foreground trunk into the playable forest.
+        float pan = Mathf.SmoothStep(0, 1, (t - PanStart) / (End - PanStart));
+        float treeWidth = screen.height * .85f;
+        float edge = Mathf.Lerp(screen.width + treeWidth / 2, -treeWidth / 2, pan);
+        if (edge > 0)
         {
-            int frame = Mathf.Min(17, (int)((t - Turn) * 14));
-            DrawCell(closeup, frame < 9 ? scarf : sweep, frame % 9, 3);
+            GUI.BeginGroup(new Rect(0, 0, Mathf.Min(edge, screen.width), screen.height));
+            float scale = width / 1920f;
+            // Pan only as far as the tree has covered, including on 16:9 displays.
+            float x = -.4f * Mathf.Max(0, screen.width - edge);
+            GUI.DrawTexture(new Rect(x, screen.height - 1080 * scale, width, 1080 * scale), forest);
+            int step = (int)((t - WalkStart) * 13);
+            int frame = step < 17 ? 17 - step : (int)Mathf.PingPong(step - 17, 4);
+            var corner = new Rect(x + 32 * scale, screen.height - 360 * scale, 672 * scale, 360 * scale);
+            DrawCell(corner, entrance, frame, 6);
+            Shade(screen, Mathf.SmoothStep(1, 0, (t - WalkStart) / .18f), Color.black);
+            GUI.EndGroup();
+        }
+        if (pan > 0 && tree)
+        {
+            GUI.color = new Color(.045f, .025f, .09f);
+            GUI.DrawTexture(new Rect(edge - treeWidth / 2, -.15f * screen.height,
+                treeWidth, 1.4f * screen.height), tree);
         }
         return 0;
     }

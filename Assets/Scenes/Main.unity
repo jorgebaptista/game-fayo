@@ -4220,9 +4220,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32ffc4fc7766e6f41b63d90068c84c86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  totalDelay: 10
-  mandatoryDelay: 1.5
-  text: {fileID: 1824748247}
+  foregroundTree: {fileID: 2800000, guid: 86833a5770940b54db5d947033d7689f, type: 3}
 --- !u!1 &341037066
 GameObject:
   m_ObjectHideFlags: 0

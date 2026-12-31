@@ -10,6 +10,13 @@ var ui = UnityEngine.Object.FindFirstObjectByType<UIManagerScript>();
 if (ui.Current != Menu.Playing || Time.timeScale != 1f)
     throw new System.Exception("Editor should enter gameplay.");
 
+// Exercise the standalone startup in the Editor without changing its fast path.
+ui.SendMessage("Show", Menu.Studio);
+if (Time.timeScale != 0f || ui.Current != Menu.Studio) throw new System.Exception("Missing studio card.");
+await Wait.Until(() => ui.Current == Menu.Title, timeoutMs: 3500);
+ui.Confirm();
+ui.Confirm();
+await Wait.Until(() => !GameManager.instance.BlocksInput, timeoutMs: 2000);
 var opener = UnityEngine.Object.FindFirstObjectByType<PlayerScript>();
 var rumble = typeof(PlayerScript).GetField("rumbleUntil",
     System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
@@ -65,7 +72,9 @@ Camera.main.GetComponent<CameraScript>().SetupRealLimits(Camera.main,
 var body = player.GetComponent<Rigidbody2D>();
 body.position = (Vector2)key.GetComponent<Collider2D>().bounds.center - Vector2.up * 0.5f;
 body.WakeUp();
-await Wait.Until(() => ui.Current == Menu.Victory, timeoutMs: 2000);
+await Wait.Until(() => ui.Current == Menu.Strike, timeoutMs: 2000);
+if (Time.timeScale != 0f || key.activeSelf) throw new System.Exception("Key did not start the ending.");
+await Wait.Until(() => ui.Current == Menu.Victory, timeoutMs: 3000);
 GameManager.instance.GameOver();
 ui.TogglePause();
 if (key.activeSelf || ui.Current != Menu.Victory || Time.timeScale != 0f || !GameManager.instance.BlocksInput)
