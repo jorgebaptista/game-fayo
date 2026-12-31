@@ -1,7 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using XInputDotNetPure;
 
 public class FallTriggerScript : MonoBehaviour
 {
@@ -9,18 +6,9 @@ public class FallTriggerScript : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            GamePad.SetVibration(PlayerIndex.One, 0, 1);
-
+            collision.GetComponentInParent<PlayerScript>().Rumble(.2f);
             Camera.main.GetComponent<CameraScript>().ShakeCamera(0.3f, 1.5f);
-
-            Invoke("Vibrate", 0.2f);
+            gameObject.SetActive(false);
         }
-    }
-
-    private void Vibrate()
-    {
-        GamePad.SetVibration(PlayerIndex.One, 0, 0);
-
-        gameObject.SetActive(false);
     }
 }
