@@ -10,6 +10,29 @@ var ui = UnityEngine.Object.FindFirstObjectByType<UIManagerScript>();
 if (ui.Current != Menu.Playing || Time.timeScale != 1f)
     throw new System.Exception("Editor should enter gameplay.");
 
+// Exercise the standalone startup in the Editor without changing its fast path.
+var portrait = typeof(UIManagerScript).Assembly.GetType("TitleSequence").GetMethod("PortraitPose",
+    System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+if (portrait == null) throw new System.Exception("Missing portrait timing.");
+int Pose(float t, bool play) => (int)portrait.Invoke(null, new object[] { t, play });
+int blinks = 0;
+bool closed = false;
+for (int i = 0; i < 1200; ++i)
+{
+    int pose = Pose(i / 100f, false);
+    if (pose < 0 || pose > 5) throw new System.Exception("Nod during idle.");
+    bool blink = pose == 3 || pose == 4;
+    if (blink && !closed) ++blinks;
+    closed = blink;
+}
+if (blinks != 3 || Pose(0, true) != 6 || Pose(.10f, true) != 7 || Pose(.20f, true) != 8)
+    throw new System.Exception("Expected occasional blinks and a single nod on Play.");
+ui.SendMessage("Show", Menu.Studio);
+if (Time.timeScale != 0f || ui.Current != Menu.Studio) throw new System.Exception("Missing studio card.");
+await Wait.Until(() => ui.Current == Menu.Title, timeoutMs: 3500);
+ui.Confirm();
+ui.Confirm();
+await Wait.Until(() => !GameManager.instance.BlocksInput, timeoutMs: 2000);
 var opener = UnityEngine.Object.FindFirstObjectByType<PlayerScript>();
 var rumble = typeof(PlayerScript).GetField("rumbleUntil",
     System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
@@ -65,7 +88,9 @@ Camera.main.GetComponent<CameraScript>().SetupRealLimits(Camera.main,
 var body = player.GetComponent<Rigidbody2D>();
 body.position = (Vector2)key.GetComponent<Collider2D>().bounds.center - Vector2.up * 0.5f;
 body.WakeUp();
-await Wait.Until(() => ui.Current == Menu.Victory, timeoutMs: 2000);
+await Wait.Until(() => ui.Current == Menu.Strike, timeoutMs: 2000);
+if (Time.timeScale != 0f || key.activeSelf) throw new System.Exception("Key did not start the ending.");
+await Wait.Until(() => ui.Current == Menu.Victory, timeoutMs: 3000);
 GameManager.instance.GameOver();
 ui.TogglePause();
 if (key.activeSelf || ui.Current != Menu.Victory || Time.timeScale != 0f || !GameManager.instance.BlocksInput)

@@ -28,4 +28,9 @@ ui.Confirm();
 await Wait.Until(() => !ui && Time.timeSinceLevelLoad > .1f, timeoutMs: 5000);
 if (UnityEngine.Object.FindFirstObjectByType<UIManagerScript>().DisplayedHealth != 1f)
     throw new System.Exception("Retry did not bind the HUD to a fresh player.");
-return "Full, partial, paused, resumed, depleted, defeat and retry health states passed.";
+// Falling out of the camera calls Die directly, without dealing damage.
+player = UnityEngine.Object.FindFirstObjectByType<PlayerScript>();
+player.SendMessage("Die");
+if (UnityEngine.Object.FindFirstObjectByType<UIManagerScript>().DisplayedHealth != 0f)
+    throw new System.Exception("Fatal fall left health on the HUD.");
+return "Full, partial, paused, resumed, depleted, defeat, retry and fall health states passed.";
