@@ -15,6 +15,7 @@ public class UIManagerScript : MonoBehaviour
     [SerializeField] private GameObject gameOverScreen;
     private GameOverScript view;
     private PlayerScript player;
+    private readonly HealthHud healthHud = new HealthHud();
     private TitleSequence title;
     private Choice[] options;
     private int selected;
@@ -177,7 +178,7 @@ public class UIManagerScript : MonoBehaviour
     {
         if (Event.current.type != EventType.Repaint) return;
         if (DisplayedHealth is float health)
-            HealthHud.Draw(health);
+            healthHud.Draw(health);
         else if (Current != Menu.Playing)
             view.Draw(Current, options, selected, title);
     }
