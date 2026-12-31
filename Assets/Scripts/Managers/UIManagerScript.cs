@@ -14,6 +14,7 @@ public class UIManagerScript : MonoBehaviour
 
     [SerializeField] private GameObject gameOverScreen;
     private GameOverScript view;
+    private PlayerScript player;
     private TitleSequence title;
     private Choice[] options;
     private int selected;
@@ -22,6 +23,8 @@ public class UIManagerScript : MonoBehaviour
     private Vector2 lastMouse;
 
     public Menu Current { get; private set; }
+    /// <summary>Fraction of life shown in gameplay, or null while the HUD is hidden.</summary>
+    public float? DisplayedHealth => Current == Menu.Playing && player ? player.HealthFraction : (float?)null;
     public bool BlocksInput => Current != Menu.Playing || changedFrame == Time.frameCount;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -30,6 +33,7 @@ public class UIManagerScript : MonoBehaviour
     private void Awake()
     {
         view = gameOverScreen.GetComponent<GameOverScript>();
+        player = FindFirstObjectByType<PlayerScript>();
         if (launchPending) Show(Menu.Title);
         launchPending = false;
     }
@@ -171,7 +175,10 @@ public class UIManagerScript : MonoBehaviour
 
     private void OnGUI()
     {
-        if (Current != Menu.Playing && Event.current.type == EventType.Repaint)
+        if (Event.current.type != EventType.Repaint) return;
+        if (DisplayedHealth is float health)
+            HealthHud.Draw(health);
+        else if (Current != Menu.Playing)
             view.Draw(Current, options, selected, title);
     }
 }

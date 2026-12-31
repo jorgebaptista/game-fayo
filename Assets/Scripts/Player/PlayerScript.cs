@@ -27,6 +27,8 @@ public class PlayerScript : MonoBehaviour
 
     private float currentLife;
 
+    internal float HealthFraction => life > 0f ? Mathf.Clamp01(currentLife / life) : 0f;
+
     private Transform damagerTransf;
 
     public void TakeDamage(float damageReceived, Transform damagerTransform = null)
