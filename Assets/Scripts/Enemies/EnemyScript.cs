@@ -29,7 +29,12 @@ public class EnemyScript : MonoBehaviour
 
     private bool isAlive;
 
-    private bool firstTime = true;
+    private float nextAttack;
+    private float resumePose;
+    private Color normalTint;
+    private Vector2 recoil;
+    private HitBurst burst;
+    private Transform player;
 
     [SerializeField]
     private float attackDashForce = 200f;
@@ -54,6 +59,9 @@ public class EnemyScript : MonoBehaviour
         mySpriteRenderer = GetComponent<SpriteRenderer>();
         myAnimator = GetComponent<Animator>();
         myRigidBody2D = GetComponent<Rigidbody2D>();
+        normalTint = mySpriteRenderer.color;
+        var hero = FindFirstObjectByType<PlayerScript>();
+        if (hero) player = hero.transform;
     }
 
     private void Start()
@@ -69,6 +77,7 @@ public class EnemyScript : MonoBehaviour
         {
             life -= 25;
             EndAttack();
+            ShowImpact(life <= 0f);
 
             if (life > 0)
             {
@@ -119,6 +128,7 @@ public class EnemyScript : MonoBehaviour
 
     private void EndAttack()
     {
+        nextAttack = Time.time + attackDelay;
         myRigidBody2D.linearVelocity = Vector2.zero;
         isAttacking = false;
 
@@ -129,32 +139,21 @@ public class EnemyScript : MonoBehaviour
     {
         if (isAlive)
         {
-            if (!isAttacking && Physics2D.Linecast(eyes.position, playerCheck.position, playerLayerMask))
+            if (resumePose > 0) return;
+            if (recoil.sqrMagnitude > 0)
             {
-                if (firstTime)
-                {
-                    firstTime = false;
-
-                    isAttacking = true;
-                    myAnimator.SetTrigger("Attack");
-                }
-
-                else
-                {
-                    StopAllCoroutines();
-                    StartCoroutine(DoAttack());
-                }
-            } 
+                Vector2 step = Vector2.ClampMagnitude(recoil, 2.8f * Time.fixedDeltaTime);
+                myRigidBody2D.MovePosition(myRigidBody2D.position + step);
+                recoil -= step;
+                return;
+            }
+            if (!isAttacking && Time.time >= nextAttack &&
+                Physics2D.Linecast(eyes.position, playerCheck.position, playerLayerMask))
+            {
+                isAttacking = true;
+                myAnimator.SetTrigger("Attack");
+            }
         }
-    }
-
-    private IEnumerator DoAttack()
-    {
-        isAttacking = true;
-
-        yield return new WaitForSeconds(attackDelay);
-
-        myAnimator.SetTrigger("Attack");
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -167,23 +166,26 @@ public class EnemyScript : MonoBehaviour
         }
     }
 
-    private void GetHurt()
+    // Hold the struck pose locally. The player, other enemies and pause menu keep their clocks.
+    private void ShowImpact(bool finishing)
     {
-        StartCoroutine(Hurt());
+        myAnimator.ResetTrigger("Attack");
+        myAnimator.speed = 0f;
+        resumePose = Time.time + (finishing ? .072f : .045f);
+        mySpriteRenderer.color = new Color(1f, .52f, .34f);
+        float side = player && player.position.x > transform.position.x ? -1f : 1f;
+        recoil = finishing ? Vector2.zero : new Vector2(.20f * side, 0f);
+        burst ??= new HitBurst(mySpriteRenderer);
+        burst.Play(side, finishing);
     }
 
-    private IEnumerator Hurt()
+    private void Update()
     {
-        Camera.main.GetComponent<CameraScript>().ShakeCamera(0.05f, .2f);
-        Time.timeScale = 0;
-
-        GetComponent<SpriteRenderer>().color = Color.red;
-
-        yield return new WaitForSecondsRealtime(0.1f);
-
-        GetComponent<SpriteRenderer>().color = Color.white;
-
-        Time.timeScale = 1;
+        burst?.Tick();
+        if (resumePose == 0f || Time.time < resumePose) return;
+        resumePose = 0f;
+        myAnimator.speed = 1f;
+        mySpriteRenderer.color = normalTint;
     }
 
     #region Debug
