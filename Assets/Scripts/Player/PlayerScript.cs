@@ -34,6 +34,9 @@ public class PlayerScript : MonoBehaviour
         if (isAlive)
         {
             damagerTransf = damagerTransform;
+            queuedStrike = false;
+            if (isAttacking) ToggleAttack(false);
+            takingHit = true;
 
             currentLife -= damageReceived;
 
@@ -65,12 +68,14 @@ public class PlayerScript : MonoBehaviour
 
     public void Hurt(bool toggle = true)
     {
+        takingHit = toggle;
         canHaveVelocity = !toggle;
 
         if (toggle)
         {
             StopMovement(stopAllVelocity: true);
 
+            if (!damagerTransf) return;
             if (damagerTransf.position.x > transform.position.x)
             {
                 myRigidBody2D.AddForce(new Vector2(-hurtForce, 0));
@@ -260,31 +265,96 @@ public class PlayerScript : MonoBehaviour
     BoxCollider2D attackTrigger;
 
     private bool isAttacking;
+    private bool takingHit, airStrikeUsed, queuedStrike, queuedLong, runningStrike;
+    private float queueExpires, queuedDirection, chainUntil;
+    private readonly HashSet<EnemyScript> struck = new HashSet<EnemyScript>();
+
+    // Keep one intent, never a backlog of attacks after the button is released.
+    private void QueueStrike(bool longStrike)
+    {
+        queuedStrike = true;
+        queuedLong = longStrike;
+        queuedDirection = horizontal;
+        queueExpires = Time.time + .19f;
+    }
+
+    private void UpdateStrikes()
+    {
+#if UNITY_EDITOR || FAYO_COMBAT_PREVIEW
+        if (Input.GetKeyDown(KeyCode.F7)) SpawnPracticeCritter();
+#endif
+        if (isGrounded && myRigidBody2D.linearVelocity.y <= .1f)
+        {
+            if (airStrikeUsed && !isAttacking && isAirborne && !takingHit)
+                myAnimator.Play("Base Layer.Jump.Land", 0, 0f);
+            if (!isAttacking) airStrikeUsed = false;
+        }
+        if (takingHit || isSwinging || isPushing || scarf.activeSelf || jump ||
+            Input.GetButtonDown("Grab") || Input.GetButtonDown("Dash"))
+        {
+            queuedStrike = false;
+            return;
+        }
+
+        if (Input.GetButtonDown("Melee")) QueueStrike(false);
+        else if (Input.GetButtonDown("Ranged")) QueueStrike(true);
+        if (!queuedStrike) return;
+        if (Time.time > queueExpires) { queuedStrike = false; return; }
+        if (!isAttacking && !isDashing && !isGrounded && !queuedLong && !airStrikeUsed)
+            StartQueuedStrike();
+    }
+
+    private void StartQueuedStrike()
+    {
+        queuedStrike = false;
+        if (horizontal == 0f && queuedDirection != 0f && (queuedDirection < 0f) != isFacingLeft) Flip();
+        Attack(queuedLong);
+    }
+
+#if UNITY_EDITOR || FAYO_COMBAT_PREVIEW
+    private EnemyScript practiceCritter;
+
+    private void SpawnPracticeCritter()
+    {
+        var spot = myRigidBody2D.position + new Vector2(isFacingLeft ? -4.4f : 4.4f, 1f);
+        var floor = Physics2D.Raycast(spot, Vector2.down, 10f, groundLayerMask);
+        if (!floor || isSwinging) return;
+        var source = System.Array.Find(FindObjectsByType<EnemyScript>(FindObjectsSortMode.None),
+            enemy => enemy != practiceCritter);
+        if (!source) return;
+        if (practiceCritter) Destroy(practiceCritter.gameObject);
+        practiceCritter = Instantiate(source, floor.point + .98f * Vector2.up,
+            Quaternion.Euler(0, isFacingLeft ? 180 : 0, 0));
+    }
+#endif
 
     public void ToggleAttack(bool toggle)
     {
+        if (toggle && (!isAlive || takingHit)) return;
         attackTrigger.enabled = toggle;
         isAttacking = toggle;
 
         if (!toggle) canHaveVelocity = true;
     }
 
-    private void Attack(bool disableVelocity = false)
+    private void Attack(bool longStrike = false)
     {
+        if (takingHit || !isAlive) return;
         // A turn and strike can arrive together before FixedUpdate locks facing during the attack.
         if (horizontal != 0f && (horizontal < 0f) != isFacingLeft) Flip();
+        // Enter the authored attack directly, including from turn, landing and jump states.
+        // The running clip already branches back to falling when there is no ground.
+        bool airborne = !isGrounded || isAirborne;
+        if (airborne) airStrikeUsed = true;
+        runningStrike = airborne || (Time.time < chainUntil ? !runningStrike : horizontal != 0f);
+        chainUntil = longStrike ? 0f : Time.time + .48f;
+        myAnimator.ResetTrigger("Melee");
+        myAnimator.ResetTrigger("Ranged");
+        myAnimator.Play(longStrike ? "Base Layer.Attack.Ranged.Start" :
+            runningStrike ? "Base Layer.Attack.Melee.Run Start" : "Base Layer.Attack.Melee.Idle Start", 0, 0f);
+        struck.Clear();
         PlayEffect("Attack");
         isAttacking = true;
-        StopMovement();
-
-        if (disableVelocity)
-        {
-            canHaveVelocity = false;
-            StopMovement(true);
-
-            canMove = false;
-            isMoving = false;
-        }
     }
     #endregion
 
@@ -445,6 +515,7 @@ public class PlayerScript : MonoBehaviour
             horizontal = Input.GetAxisRaw("Horizontal");
 
             jump = Input.GetButtonDown("Jump");
+            UpdateStrikes();
 
             if (!isSwinging)
             {
@@ -463,15 +534,9 @@ public class PlayerScript : MonoBehaviour
                     {
                         Dash();
                     }
-                    else if (Input.GetButtonDown("Melee"))
+                    else if (queuedStrike)
                     {
-                        myAnimator.SetTrigger("Melee");
-                        Attack();
-                    }
-                    else if (Input.GetButtonDown("Ranged"))
-                    {
-                        myAnimator.SetTrigger("Ranged");
-                        Attack(true);
+                        StartQueuedStrike();
                     }
                     else if (Input.GetButtonDown("Grab"))
                     {
@@ -592,7 +657,9 @@ public class PlayerScript : MonoBehaviour
     {
         if (collision.CompareTag("Enemy"))
         {
-            if (collision.GetComponent<EnemyScript>() != null) collision.GetComponent<EnemyScript>().TakeDamage(damage);
+            if (attackTrigger.enabled && collision.TryGetComponent<EnemyScript>(out var enemy) &&
+                attackTrigger.IsTouching(collision) && struck.Add(enemy))
+                enemy.TakeDamage(damage);
         }
     }
 
