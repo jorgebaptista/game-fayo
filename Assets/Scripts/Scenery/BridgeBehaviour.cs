@@ -8,10 +8,10 @@ public class BridgeBehaviour : StateMachineBehaviour
 
     override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        if (!done && stateInfo.normalizedTime > .98f)
+        if (!done && stateInfo.normalizedTime >= 1f)
         {
             done = true;
-            Camera.main.GetComponent<CameraScript>().ShakeCamera();
+            Camera.main.GetComponent<CameraScript>().ShakeCamera(.14f, .12f);
         }
     }
 }
