@@ -43,7 +43,6 @@ public class PlayerScript : MonoBehaviour
 
             if (currentLife <= 0)
             {
-                currentLife = 0;
                 Die();
             }
             else
@@ -90,6 +89,7 @@ public class PlayerScript : MonoBehaviour
 
     private void Die()
     {
+        currentLife = 0;
         isAlive = false;
 
         Rumble(.5f);
