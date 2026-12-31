@@ -267,6 +267,8 @@ public class PlayerScript : MonoBehaviour
     private bool isAttacking;
     private bool takingHit, airStrikeUsed, queuedStrike, queuedLong, runningStrike;
     private float queueExpires, queuedDirection, chainUntil;
+    private int lightChain;
+    private float attackMoveScale = 1f;
     private readonly HashSet<EnemyScript> struck = new HashSet<EnemyScript>();
 
     // Keep one intent, never a backlog of attacks after the button is released.
@@ -346,8 +348,14 @@ public class PlayerScript : MonoBehaviour
         // The running clip already branches back to falling when there is no ground.
         bool airborne = !isGrounded || isAirborne;
         if (airborne) airStrikeUsed = true;
-        runningStrike = airborne || (Time.time < chainUntil ? !runningStrike : horizontal != 0f);
-        chainUntil = longStrike ? 0f : Time.time + .48f;
+        bool chaining = Time.time < chainUntil;
+        runningStrike = airborne || (chaining ? !runningStrike : horizontal != 0f);
+        bool groundLight = !longStrike && !airborne;
+        lightChain = groundLight ? (chaining ? Mathf.Min(3, lightChain + 1) : 1) : 0;
+        chainUntil = groundLight ? Time.time + .48f : 0f;
+        // Keep a single swipe mobile. Repeated swings trade ground speed for pressure.
+        attackMoveScale = longStrike ? 0f : lightChain == 3 ? .65f : lightChain == 2 ? .8f : 1f;
+        if (longStrike) StopMovement(stopXVelocity: true);
         myAnimator.ResetTrigger("Melee");
         myAnimator.ResetTrigger("Ranged");
         myAnimator.Play(longStrike ? "Base Layer.Attack.Ranged.Start" :
@@ -581,7 +589,10 @@ public class PlayerScript : MonoBehaviour
                 myAnimator.SetFloat("Horizontal", Mathf.Abs(horizontal * 1.5f)); 
             }
 
-            currentMoveSpeed = isDashing ? DashSpeed() : maxMoveSpeed * horizontal;
+            // Physics may run between the hitbox closing and Update consuming a follow-up.
+            bool nextHeavy = queuedStrike && queuedLong && isGrounded && Time.time <= queueExpires;
+            float moveScale = isAttacking ? attackMoveScale : nextHeavy ? 0f : 1f;
+            currentMoveSpeed = isDashing ? DashSpeed() : maxMoveSpeed * horizontal * moveScale;
             if (currentMoveSpeed != 0f && cameraScript.IsOutsideCameraX(
                 myRigidBody2D.position.x + .5f * Mathf.Sign(currentMoveSpeed) + currentMoveSpeed * Time.fixedDeltaTime))
             {
