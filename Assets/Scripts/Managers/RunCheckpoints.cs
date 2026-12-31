@@ -1,7 +1,8 @@
 using UnityEngine;
 
 /// <summary>Remembers safe landings in Main for one defeat retry across a scene reload.</summary>
-[DefaultExecutionOrder(100)]
+// Place the camera before ParallaxScript.Start samples its initial position.
+[DefaultExecutionOrder(-50)]
 public sealed class RunCheckpoints : MonoBehaviour
 {
     private enum Stage { Start, Crossing, Cave }
@@ -23,14 +24,6 @@ public sealed class RunCheckpoints : MonoBehaviour
         var destination = retry;
         ResetRetry();
 
-#if UNITY_EDITOR || FAYO_SWING_PREVIEW
-        // GameManager.Start moves Fayo to the practice bank before this script runs.
-        if (Mathf.Approximately(body.position.x, 48f))
-        {
-            enabled = false;
-            return;
-        }
-#endif
         if (destination == Stage.Start) return;
 
         reached = destination;
@@ -50,6 +43,18 @@ public sealed class RunCheckpoints : MonoBehaviour
         var cameraTransform = Camera.main.transform;
         cameraTransform.position = new Vector3(spawn.x, cave ? -29.8f : -1f, cameraTransform.position.z);
     }
+
+#if UNITY_EDITOR || FAYO_SWING_PREVIEW
+    private bool checkedPractice;
+
+    private void FixedUpdate()
+    {
+        // GameManager.Start places Fayo on the practice bank before the first physics tick.
+        if (checkedPractice) return;
+        checkedPractice = true;
+        if (Mathf.Approximately(body.position.x, 48f)) enabled = false;
+    }
+#endif
 
     private void LateUpdate()
     {
