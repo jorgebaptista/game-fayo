@@ -65,7 +65,13 @@ await Wait.Until(() => box.enabled, timeoutMs: 450, pollMs: 1);
 player.SendMessage("QueueStrike", false);
 player.TakeDamage(25f);
 if (box.enabled) throw new System.Exception("Hitbox active during hurt.");
-await System.Threading.Tasks.Task.Delay(160);
+await Wait.Until(() => anim.GetCurrentAnimatorClipInfo(0)[0].clip.name == "Fayo_Hurt_End", timeoutMs: 700, pollMs: 1);
+player.TakeDamage(10f);
+await Wait.Until(() => anim.GetCurrentAnimatorClipInfo(0)[0].clip.name == "Fayo_Hurt_Start", timeoutMs: 700, pollMs: 1);
+player.SendMessage("Attack", false);
+await System.Threading.Tasks.Task.Delay(115);
+if (box.enabled || anim.GetCurrentAnimatorClipInfo(0)[0].clip.name != "Fayo_Hurt_End")
+    throw new System.Exception("An attack cancelled the second hit reaction.");
 await Wait.Until(() => anim.GetCurrentAnimatorStateInfo(0).IsName("Idle"), timeoutMs: 1800);
 player.SendMessage("QueueStrike", false);
 await Wait.Until(() => box.enabled, timeoutMs: 450, pollMs: 1);

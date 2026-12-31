@@ -23,6 +23,10 @@ if (Step(-1f) != 0f) throw new System.Exception("Could reverse during heavy cont
 player.SendMessage("QueueStrike", true);
 await Wait.Until(() => !box.enabled, timeoutMs: 500, pollMs: 1);
 if (Step(1f) != 0f) throw new System.Exception("Moved between buffered heavy strikes.");
+float windup = Time.time;
+await Wait.Until(() => Time.time >= windup + .12f, timeoutMs: 600, pollMs: 1);
+if (box.enabled || Step(-1f) != 0f)
+    throw new System.Exception("Lost the movement lock during the second heavy windup.");
 await Wait.Until(() => box.enabled, timeoutMs: 600, pollMs: 1);
 if (Step(1f) != 0f) throw new System.Exception("Moved during repeated heavy strike.");
 await Wait.Until(() => !box.enabled, timeoutMs: 500);

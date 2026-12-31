@@ -28,6 +28,7 @@ public class PlayerScript : MonoBehaviour
     private float currentLife;
 
     private Transform damagerTransf;
+    private bool pendingHurt;
 
     public void TakeDamage(float damageReceived, Transform damagerTransform = null)
     {
@@ -49,11 +50,11 @@ public class PlayerScript : MonoBehaviour
             }
             else
             {
+                pendingHurt = true;
                 myAnimator.SetTrigger("Hurt");
                 StopMovement(true);
                 canHaveVelocity = false;
 
-                //UIManager.life blabla
             }
         }
     }
@@ -68,6 +69,9 @@ public class PlayerScript : MonoBehaviour
 
     public void Hurt(bool toggle = true)
     {
+        // The previous reaction can exit after the next hit has already arrived.
+        if (!toggle && pendingHurt) return;
+        pendingHurt = false;
         takingHit = toggle;
         canHaveVelocity = !toggle;
 
