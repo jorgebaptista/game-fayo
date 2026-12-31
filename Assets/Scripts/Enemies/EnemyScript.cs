@@ -68,11 +68,11 @@ public class EnemyScript : MonoBehaviour
         if (isAlive)
         {
             life -= 25;
+            EndAttack();
 
             if (life > 0)
             {
                 myAnimator.SetTrigger("Hurt");
-                EndAttack();
             }
             else Die();
         }
@@ -109,6 +109,9 @@ public class EnemyScript : MonoBehaviour
 
     private void Attack()
     {
+        // The animation event can arrive before the transition to Death.
+        if (!isAlive) return;
+
         myRigidBody2D.linearVelocity = new Vector2(-attackDashForce * transform.right.x, 0);
 
         attackTrigger.enabled = true;
@@ -156,7 +159,7 @@ public class EnemyScript : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Player"))
+        if (isAlive && attackTrigger.enabled && collision.CompareTag("Player"))
         {
             collision.GetComponent<PlayerScript>().TakeDamage(damage, transform);
 
