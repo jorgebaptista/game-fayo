@@ -27,6 +27,8 @@ public class PlayerScript : MonoBehaviour
 
     private float currentLife;
 
+    internal float HealthFraction => life > 0f ? Mathf.Clamp01(currentLife / life) : 0f;
+
     private Transform damagerTransf;
 
     public void TakeDamage(float damageReceived, Transform damagerTransform = null)
@@ -41,7 +43,6 @@ public class PlayerScript : MonoBehaviour
 
             if (currentLife <= 0)
             {
-                currentLife = 0;
                 Die();
             }
             else
@@ -88,6 +89,7 @@ public class PlayerScript : MonoBehaviour
 
     private void Die()
     {
+        currentLife = 0;
         isAlive = false;
         if (isSwinging || isThrowingSwing) ClearSwing();
 
