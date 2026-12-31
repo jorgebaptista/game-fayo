@@ -10,12 +10,18 @@ var ui = UnityEngine.Object.FindFirstObjectByType<UIManagerScript>();
 if (ui.Current != Menu.Playing || Time.timeScale != 1f)
     throw new System.Exception("Editor should enter gameplay.");
 
+var opener = UnityEngine.Object.FindFirstObjectByType<PlayerScript>();
+var rumble = typeof(PlayerScript).GetField("rumbleUntil",
+    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+opener.Rumble(2f);
 ui.TogglePause();
 // Simulate the real-time enemy hit-stop coroutine finishing while paused.
 Time.timeScale = 1f;
 int pauseFrame = Time.frameCount;
 await Wait.Until(() => Time.frameCount > pauseFrame + 1, timeoutMs: 2000);
 float paused = Time.time;
+if ((float)rumble.GetValue(opener) != 0f)
+    throw new System.Exception("Pause left the rumble active.");
 await System.Threading.Tasks.Task.Delay(150);
 if (ui.Current != Menu.Paused || !GameManager.instance.BlocksInput || Time.timeScale != 0f || Time.time != paused)
     throw new System.Exception("Pause did not freeze the level.");

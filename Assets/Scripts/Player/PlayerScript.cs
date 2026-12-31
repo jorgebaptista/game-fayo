@@ -90,7 +90,7 @@ public class PlayerScript : MonoBehaviour
     {
         isAlive = false;
 
-        StartCoroutine(RumbleJoystick());
+        Rumble(.5f);
 
         myAnimator.SetTrigger("Die");
 
@@ -98,12 +98,20 @@ public class PlayerScript : MonoBehaviour
         myRigidBody2D.AddForce(new Vector2(-deathForce * transform.right.x, deathForce));
     } 
 
-    private IEnumerator RumbleJoystick(float rumbleTime = .5f)
+    private float rumbleUntil;
+
+    public void Rumble(float seconds)
     {
+        rumbleUntil = Time.unscaledTime + seconds;
         GamePad.SetVibration(PlayerIndex.One, 0, 1f);
+    }
 
-        yield return new WaitForSecondsRealtime(rumbleTime);
+    private void OnDisable() => StopRumble();
 
+    private void StopRumble()
+    {
+        if (rumbleUntil == 0f) return;
+        rumbleUntil = 0f;
         GamePad.SetVibration(PlayerIndex.One, 0, 0);
     }
     #endregion
@@ -438,7 +446,9 @@ public class PlayerScript : MonoBehaviour
 
     private void Update()
     {
-        if (GameManager.instance && GameManager.instance.BlocksInput) return;
+        bool blocked = GameManager.instance && GameManager.instance.BlocksInput;
+        if (rumbleUntil != 0f && (blocked || Time.unscaledTime >= rumbleUntil)) StopRumble();
+        if (blocked) return;
 
         if (isAlive)
         {
@@ -614,7 +624,7 @@ public class PlayerScript : MonoBehaviour
 
         //GetComponent<SpriteRenderer>().color = Color.white;
 
-        StartCoroutine(RumbleJoystick(.1f));
+        Rumble(.1f);
 
         GetComponent<SpriteRenderer>().color = Color.clear;
 
