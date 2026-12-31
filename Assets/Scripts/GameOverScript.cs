@@ -7,7 +7,7 @@ public class GameOverScript : MonoBehaviour
 {
     private static readonly Color Honey = new Color(1f, .8f, .44f);
     private static readonly Color Ivory = new Color(1f, .96f, .88f);
-    private Texture2D forest, logo, resume, restart, quit;
+    private Texture2D logo, resume, restart, quit;
     private GUIStyle lettering;
 
     private static float Scale => Mathf.Min(Screen.width / 600f, Screen.height / 720f);
@@ -25,7 +25,7 @@ public class GameOverScript : MonoBehaviour
         return Centered(start + index * 72, 300, 68);
     }
 
-    internal void Draw(Menu menu, Choice[] options, int selected)
+    internal void Draw(Menu menu, Choice[] options, int selected, TitleSequence title)
     {
         if (lettering == null)
         {
@@ -40,22 +40,36 @@ public class GameOverScript : MonoBehaviour
             resume = Resources.Load<Texture2D>("FayoMenu/Resume");
             restart = Resources.Load<Texture2D>("FayoMenu/Restart");
             quit = Resources.Load<Texture2D>("FayoMenu/Quit");
-            if (menu == Menu.Title) forest = Resources.Load<Texture2D>("FayoMenu/Forest");
         }
 
         Color original = GUI.color;
         var screen = new Rect(0, 0, Screen.width, Screen.height);
-        if (menu == Menu.Title && forest)
+        Color fade = Color.white;
+        if (title != null)
         {
-            GUI.color = Color.white;
-            GUI.DrawTexture(screen, forest, ScaleMode.ScaleAndCrop);
+            fade.a = title.Draw(screen, menu == Menu.Intro);
+            if (fade.a <= 0f)
+            {
+                if (title.ShowSkip)
+                {
+                    GUI.color = Ivory;
+                    Label(new Rect(screen.width - 176 * Scale, screen.height - 56 * Scale,
+                        160 * Scale, 40 * Scale), "Skip  /  Enter", 17);
+                }
+                GUI.color = original;
+                return;
+            }
         }
-        GUI.color = new Color(.105f, .045f, .15f, menu == Menu.Title ? .6f : .78f);
-        GUI.DrawTexture(screen, Texture2D.whiteTexture);
+        else
+        {
+            GUI.color = new Color(.105f, .045f, .15f, .78f);
+            GUI.DrawTexture(screen, Texture2D.whiteTexture);
+        }
 
-        GUI.color = Ivory;
-        if (menu == Menu.Title && logo)
-            GUI.DrawTexture(Centered(-108, 500, 244), logo, ScaleMode.ScaleToFit);
+        GUI.color = Ivory * fade;
+        if (title != null && logo)
+            GUI.DrawTexture(Centered(-108 + 4 * Mathf.Sin(Time.unscaledTime * 1.8f) - 25 * (1 - fade.a),
+                500, 244), logo, ScaleMode.ScaleToFit);
         else
         {
             string heading = menu switch
@@ -70,7 +84,7 @@ public class GameOverScript : MonoBehaviour
 
         for (int i = 0; i < options.Length; i++)
         {
-            Rect row = Row(menu, i);
+            Rect row = Row(title != null ? Menu.Title : menu, i);
             Texture2D art = options[i] switch
             {
                 Choice.Resume => resume,
@@ -78,7 +92,7 @@ public class GameOverScript : MonoBehaviour
                 Choice.Quit => quit,
                 _ => null
             };
-            GUI.color = i == selected ? Honey : Ivory;
+            GUI.color = (i == selected ? Honey : Ivory) * fade;
             if (i == selected)
             {
                 var previous = GUI.matrix;
@@ -98,10 +112,10 @@ public class GameOverScript : MonoBehaviour
                 i == selected ? 36 : 32);
         }
 
-        GUI.color = Honey;
+        GUI.color = Honey * fade;
         string hint = menu switch
         {
-            Menu.Title => "Enter to select     /     Esc to pause in game",
+            Menu.Title or Menu.Intro => "Enter to select     /     Esc to pause in game",
             Menu.Paused => "Esc to resume     /     Enter to select",
             _ => "R to retry     /     Enter to select"
         };

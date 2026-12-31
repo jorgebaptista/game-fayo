@@ -5,6 +5,8 @@ Fayo game
 
 The Windows player starts on the title screen. Press **Enter** or **Space** to play. Use **Esc** to pause or resume. Navigate with **W/S** or **Up/Down**, then confirm with **Enter** or **Space**. You can also click an option. Restart reloads the level. Main Menu discards the current run.
 
+Play starts a short animated opening. Press **Enter**, **Space**, **Esc** or click again to skip it. The game clock stays frozen until the opening finishes. Restarts bypass the title and animation.
+
 Collect the key in the cave to win. After defeat or victory, press **R** to retry immediately or choose an option. Neither screen times out.
 
 Unity Editor Play Mode starts directly in Main. To see the title, pause and choose Main Menu. With Unity Pipeline installed, run `unity command script eval --file Tests/Menus.cs` and `unity command script eval --file Tests/Restart.cs` in separate fresh runs of Main. Leave the controls idle.

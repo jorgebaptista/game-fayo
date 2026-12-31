@@ -37,6 +37,24 @@ ui = UnityEngine.Object.FindFirstObjectByType<UIManagerScript>();
 if (ui.Current != Menu.Title || Time.timeScale != 0f || !GameManager.instance.BlocksInput)
     throw new System.Exception("Expected a fresh level frozen at the title.");
 ui.Confirm();
+if (ui.Current != Menu.Intro || Time.timeScale != 0f || !GameManager.instance.BlocksInput)
+    throw new System.Exception("Play should begin the animated opening with the level frozen.");
+float introStart = Time.unscaledTime;
+await Wait.Until(() => ui.Current == Menu.Playing, timeoutMs: 4500);
+if (Time.unscaledTime - introStart < 2.5f || Time.timeScale != 1f)
+    throw new System.Exception("The opening ended early or left gameplay frozen.");
+
+// Return to the title, reload the sheets, and skip on a second press.
+ui.TogglePause();
+ui.ReturnToTitle();
+await Wait.Until(() => !ui && GameManager.instance, timeoutMs: 5000);
+ui = UnityEngine.Object.FindFirstObjectByType<UIManagerScript>();
+ui.Confirm();
+await System.Threading.Tasks.Task.Delay(500);
+if (ui.Current != Menu.Intro) throw new System.Exception("Cannot replay the opening.");
+ui.Confirm();
+if (ui.Current != Menu.Playing || !GameManager.instance.BlocksInput || Time.timeScale != 1f)
+    throw new System.Exception("Skip should consume its input and start the level.");
 await Wait.Until(() => Time.timeSinceLevelLoad > 3f, timeoutMs: 6000);
 
 // The Key's animation owns its world position. Enter its trigger in the final cave.
@@ -57,4 +75,4 @@ await Wait.Until(() => !ui && GameManager.instance, timeoutMs: 5000);
 if (UnityEngine.Object.FindFirstObjectByType<UIManagerScript>().Current != Menu.Playing ||
     Time.timeScale != 1f || !GameObject.Find("Key"))
     throw new System.Exception("Replay did not restore gameplay and the Key.");
-return "Pause, resume, title, Key victory and replay passed.";
+return "Pause, resume, animated title, Play, skip, Key victory and replay passed.";

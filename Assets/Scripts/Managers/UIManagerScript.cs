@@ -4,7 +4,7 @@
 [DefaultExecutionOrder(-100)]
 public class UIManagerScript : MonoBehaviour
 {
-    public enum Menu { Playing, Title, Paused, Defeat, Victory }
+    public enum Menu { Playing, Title, Paused, Defeat, Victory, Intro }
     internal enum Choice { Play, Resume, Restart, Title, Quit }
 
     private static readonly Choice[] Launch = { Choice.Play, Choice.Quit };
@@ -14,6 +14,7 @@ public class UIManagerScript : MonoBehaviour
 
     [SerializeField] private GameObject gameOverScreen;
     private GameOverScript view;
+    private TitleSequence title;
     private Choice[] options;
     private int selected;
     private int changedFrame = -1;
@@ -35,10 +36,18 @@ public class UIManagerScript : MonoBehaviour
 
     internal void Show(Menu menu)
     {
+        if (menu == Menu.Title) title = new TitleSequence();
+        else if (menu == Menu.Intro) title.Start();
+        else if (title != null)
+        {
+            title.Release();
+            title = null;
+        }
         Current = menu;
         changedFrame = Time.frameCount;
         Time.timeScale = menu == Menu.Playing ? 1f : 0f;
-        options = menu == Menu.Title ? Launch : menu == Menu.Paused ? PauseOptions : Results;
+        options = menu == Menu.Title || menu == Menu.Intro ? Launch :
+            menu == Menu.Paused ? PauseOptions : Results;
         selected = 0;
         lastMouse = Input.mousePosition;
         stick = StickDirection();
@@ -63,7 +72,7 @@ public class UIManagerScript : MonoBehaviour
 
     public void ReturnToTitle()
     {
-        if (Current == Menu.Playing || Current == Menu.Title) return;
+        if (Current == Menu.Playing || Current == Menu.Title || Current == Menu.Intro) return;
         launchPending = true;
         GameManager.instance.RestartScene();
     }
@@ -71,9 +80,16 @@ public class UIManagerScript : MonoBehaviour
     public void Confirm()
     {
         if (Current == Menu.Playing) return;
+        if (Current == Menu.Intro)
+        {
+            Show(Menu.Playing);
+            return;
+        }
         switch (options[selected])
         {
             case Choice.Play:
+                Show(Menu.Intro);
+                break;
             case Choice.Resume:
                 Show(Menu.Playing);
                 break;
@@ -99,9 +115,20 @@ public class UIManagerScript : MonoBehaviour
         return axis > .6f ? 1 : axis < -.6f ? -1 : 0;
     }
 
+    private static bool ConfirmPressed() =>
+        Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) ||
+        Input.GetButtonDown("Jump") || Input.GetKeyDown(KeyCode.JoystickButton0);
+
     private void Update()
     {
         if (changedFrame == Time.frameCount) return;
+        if (Current == Menu.Intro)
+        {
+            if (title.Finished || ConfirmPressed() || Input.GetMouseButtonDown(0) ||
+                Input.GetButtonDown("Cancel") || Input.GetKeyDown(KeyCode.JoystickButton7))
+                Show(Menu.Playing);
+            return;
+        }
         // Cancel also maps to Grab, so only use it when the menu owns input.
         if (Input.GetKeyDown(KeyCode.JoystickButton7) || Input.GetKeyDown(KeyCode.Escape) ||
             (Current == Menu.Paused && Input.GetButtonDown("Cancel")))
@@ -137,9 +164,7 @@ public class UIManagerScript : MonoBehaviour
             }
         }
 
-        if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) ||
-            Input.GetButtonDown("Jump") ||
-            Input.GetKeyDown(KeyCode.JoystickButton0)) Confirm();
+        if (ConfirmPressed()) Confirm();
         else if ((Current == Menu.Defeat || Current == Menu.Victory) && Input.GetKeyDown(KeyCode.R))
             GameManager.instance.RestartScene();
     }
@@ -147,6 +172,6 @@ public class UIManagerScript : MonoBehaviour
     private void OnGUI()
     {
         if (Current != Menu.Playing && Event.current.type == EventType.Repaint)
-            view.Draw(Current, options, selected);
+            view.Draw(Current, options, selected, title);
     }
 }
