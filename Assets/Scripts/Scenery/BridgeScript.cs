@@ -6,7 +6,6 @@ public class BridgeScript : MonoBehaviour
     private Transform player;
     private Collider2D target;
     private InteractionHint hint;
-    private BridgeScript tree;
     private AudioSource sound;
     private Transform trunk;
     private bool paused;
@@ -18,9 +17,6 @@ public class BridgeScript : MonoBehaviour
         player = GameObject.FindGameObjectWithTag("Player").transform;
         target = GetComponent<Collider2D>();
         hint = new InteractionHint(transform);
-        // Both approaches share the trunk, its damage and a single audio source.
-        tree = bridgeAnimator.GetComponentInChildren<BridgeScript>();
-        if (tree != this) return;
         trunk = bridgeAnimator.transform.Find("Bridge_Top");
         sound = bridgeAnimator.gameObject.AddComponent<AudioSource>();
         sound.playOnAwake = false;
@@ -32,9 +28,7 @@ public class BridgeScript : MonoBehaviour
     {
         var bounds = target.bounds;
         bool near = !bridgeAnimator.enabled && bounds.SqrDistance(player.position) < 4f;
-        string prompt = tree.firstHit == 0 ? "Left Ctrl ×2   /   Left Alt" : "One more strike";
-        hint.Update(near ? prompt : null, bounds.center + Vector3.up * 2.4f, tree.firstHit == 0 ? .8f : .25f);
-        if (tree != this) return;
+        hint.Update(near && firstHit == 0 ? "Left Ctrl   Strike" : null, bounds.center + Vector3.up * 2.4f, 4f);
 
         if (Time.timeScale == 0f && sound.isPlaying)
         {
@@ -65,7 +59,7 @@ public class BridgeScript : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (!bridgeAnimator.enabled && collision.CompareTag("PlayerAttack"))
-            tree.Strike(collision.GetComponentInParent<PlayerScript>());
+            Strike(collision.GetComponentInParent<PlayerScript>());
     }
 
     private void Strike(PlayerScript attacker)

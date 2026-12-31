@@ -22,6 +22,9 @@ if (player.IsOnLeverRoom)
     throw new System.Exception("Push remained active outside the room.");
 
 var bridge = UnityEngine.Object.FindFirstObjectByType<BridgeScript>();
+if (UnityEngine.Object.FindObjectsByType<BridgeScript>(FindObjectsSortMode.None).Length != 1 ||
+    !bridge.transform.IsChildOf(GameObject.Find("Bridge").transform))
+    throw new System.Exception("Only the actual trunk should accept attacks or show a tree hint.");
 var animator = bridge.GetComponentInParent<Animator>();
 bridge.SendMessage("OnTriggerEnter2D", bodies[0]);
 if (animator.enabled) throw new System.Exception("Walking lowered the bridge.");
