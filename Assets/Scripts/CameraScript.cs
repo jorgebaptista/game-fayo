@@ -23,6 +23,7 @@ public class CameraScript : MonoBehaviour
     [Tooltip("Target for camera to follow if 'Follow Player' is unchecked.")]
     private Transform target;
     private Transform playerTransform;
+    private PlayerScript player;
 
     [Header("Limits")]
     [Space]
@@ -50,6 +51,7 @@ public class CameraScript : MonoBehaviour
         currentMinLimit = minLimit;
 
         playerTransform = GameObject.FindGameObjectWithTag("Player").GetComponent<Transform>();
+        player = playerTransform.GetComponent<PlayerScript>();
 
         SetupRealLimits(GetComponent<Camera>(), maxLimit, minLimit);
         offset = transform.position;
@@ -75,8 +77,11 @@ public class CameraScript : MonoBehaviour
         {
             targetPosition.x = Mathf.Clamp(targetPosition.x,
                 minLimitX, maxLimitX);
-            targetPosition.y = Mathf.Clamp(targetPosition.y,
-                minLimitY, maxLimitY);
+            // Hold the riverbank framing until Fayo approaches the top edge.
+            // Leave headroom for the highest arc, then resume normal follow on release.
+            if (followPlayer && player.IsOnScarf)
+                targetPosition.y = Mathf.Min(targetPosition.y - verticalExtent + 2.2f, minLimitY + 0.85f);
+            targetPosition.y = Mathf.Clamp(targetPosition.y, minLimitY, maxLimitY);
         }
 
         transform.position = Vector3.SmoothDamp(transform.position,
