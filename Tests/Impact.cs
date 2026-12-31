@@ -21,4 +21,16 @@ try
     await Wait.Until(() => !enemy.gameObject.activeSelf, timeoutMs: 3200);
 }
 finally { UnityEngine.Object.Destroy(enemy.gameObject); }
-return "Immediate local feedback, recovery, finishing strike and fade passed.";
+
+var heavyTarget = UnityEngine.Object.Instantiate(original, Vector3.up * 1000f, Quaternion.identity);
+try
+{
+    int created = Time.frameCount;
+    await Wait.Until(() => Time.frameCount > created + 1, timeoutMs: 2000);
+    heavyTarget.TakeDamage(50f);
+    if (heavyTarget.GetComponent<Rigidbody2D>().bodyType != RigidbodyType2D.Dynamic)
+        throw new System.Exception("A 50-damage heavy hit did not defeat a fresh critter.");
+    await Wait.Until(() => !heavyTarget.gameObject.activeSelf, timeoutMs: 3200);
+}
+finally { UnityEngine.Object.Destroy(heavyTarget.gameObject); }
+return "Local feedback, two light hits, one heavy hit and both fades passed.";

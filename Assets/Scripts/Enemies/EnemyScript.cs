@@ -75,7 +75,7 @@ public class EnemyScript : MonoBehaviour
     {
         if (isAlive)
         {
-            life -= 25;
+            life -= damage;
             EndAttack();
             ShowImpact(life <= 0f);
 
