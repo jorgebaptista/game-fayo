@@ -9,6 +9,14 @@ Press **Left Shift** on the ground to dash in the held direction, or in the dire
 
 For a regression check, start Main in Play Mode with Unity Pipeline installed and run `unity command script eval --file Tests/Movement.cs` from the project root. Leave the controls idle. The test checks takeoff timing, jump heights, descent time, jumping again on landing, dash speed and range in both directions, and the fading trail.
 
+## Scarf swing
+
+At the tree with the purple scarf, hold **D** toward the water and tap **E** near the edge. Fayo can catch the branch from a run, a standstill or a jump. Steer with **A/D**. Press **Space** or tap **E** again as you swing up the far side to launch. You can jump once more in the air. Outside the branch's reach, **E** leaves movement alone. It still operates the lever in the lever room.
+
+In the Editor and builds with `FAYO_SWING_PREVIEW`, **F5** restarts at the crossing and keeps retries there. **F6** restarts at the beginning. Normal builds omit these shortcuts.
+
+To check the catch, both release directions and repeat attempts, start Main in Play Mode and run `unity command script eval --file Tests/Swing.cs` with the controls idle.
+
 ## Movement audio in Main
 
 Fayo starts with grass sounds for steps, takeoffs and landings. The Audio Manager's **Melodic Movement Range** fades in the original tonal effects from world X = 16 to X = 176 near the cave lever. Grass stays at 45% of its opening level at the end. Movement cues share the furthest mix reached. Backtracking keeps it and a restart clears it.
