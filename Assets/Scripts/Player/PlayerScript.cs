@@ -308,6 +308,7 @@ public class PlayerScript : MonoBehaviour
     private LayerMask branchLayerMask;
 
     private bool isSwinging;
+    internal bool IsOnScarf => isThrowingSwing || isSwinging;
 
     private bool isPushing;
 
