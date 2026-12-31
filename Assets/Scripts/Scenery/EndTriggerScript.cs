@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class EndTriggerScript : MonoBehaviour
 {
@@ -8,8 +6,7 @@ public class EndTriggerScript : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            //GameManager.instance.WinGame();
-
+            GameManager.instance.WinGame();
             gameObject.SetActive(false);
         }
     }
