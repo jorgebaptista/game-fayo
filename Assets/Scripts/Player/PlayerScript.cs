@@ -258,6 +258,7 @@ public class PlayerScript : MonoBehaviour
     #region Attack
     [Header("Attack Properties")]
     [Space]
+    [Tooltip("Heavy scarf damage. Ground and aerial light strikes deal half this amount.")]
     [SerializeField]
     private float damage = 50f;
 
@@ -269,6 +270,7 @@ public class PlayerScript : MonoBehaviour
     private float queueExpires, queuedDirection, chainUntil;
     private int lightChain;
     private float attackMoveScale = 1f;
+    private float strikeDamage;
     private readonly HashSet<EnemyScript> struck = new HashSet<EnemyScript>();
 
     // Keep one intent, never a backlog of attacks after the button is released.
@@ -351,6 +353,8 @@ public class PlayerScript : MonoBehaviour
         bool chaining = Time.time < chainUntil;
         runningStrike = airborne || (chaining ? !runningStrike : horizontal != 0f);
         bool groundLight = !longStrike && !airborne;
+        // A buffered follow-up must not change the damage of the current swing.
+        strikeDamage = longStrike ? damage : damage * .5f;
         lightChain = groundLight ? (chaining ? Mathf.Min(3, lightChain + 1) : 1) : 0;
         chainUntil = groundLight ? Time.time + .48f : 0f;
         // Keep a single swipe mobile. Repeated swings trade ground speed for pressure.
@@ -670,7 +674,7 @@ public class PlayerScript : MonoBehaviour
         {
             if (attackTrigger.enabled && collision.TryGetComponent<EnemyScript>(out var enemy) &&
                 attackTrigger.IsTouching(collision) && struck.Add(enemy))
-                enemy.TakeDamage(damage);
+                enemy.TakeDamage(strikeDamage);
         }
     }
 
