@@ -6399,7 +6399,6 @@ GameObject:
   - component: {fileID: 560969151}
   - component: {fileID: 560969154}
   - component: {fileID: 560969153}
-  - component: {fileID: 560969152}
   m_Layer: 14
   m_Name: Bridge_Bot (1)
   m_TagString: Untagged
@@ -6422,19 +6421,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1783045283}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &560969152
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 560969150}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a60077eba4721924d8b46bb257f79df9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  bridgeAnimator: {fileID: 1783045284}
 --- !u!61 &560969153
 BoxCollider2D:
   m_ObjectHideFlags: 0

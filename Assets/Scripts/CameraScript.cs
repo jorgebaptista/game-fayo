@@ -43,6 +43,7 @@ public class CameraScript : MonoBehaviour
     private float horizontalExtent, verticalExtent;
 
     private Vector3 targetPosition, velocity, offset, lastOffsetPosition;
+    private float shakeStart, shakeDuration, shakeRange;
 
     #region Main
     private void Awake()
@@ -84,8 +85,17 @@ public class CameraScript : MonoBehaviour
             targetPosition.y = Mathf.Clamp(targetPosition.y, minLimitY, maxLimitY);
         }
 
-        transform.position = Vector3.SmoothDamp(transform.position,
+        // Keep the visual kick out of the follow spring, even when a new hit interrupts it.
+        var follow = Vector3.SmoothDamp(transform.position - lastOffsetPosition,
             targetPosition, ref velocity, delay);
+        // A long drop can outrun the follow spring. Leave room below Fayo's feet.
+        if (followPlayer && useLimits && playerTransform.position.y > currentMinLimit.y)
+        {
+            float highest = Mathf.Max(minLimitY, playerTransform.position.y + verticalExtent - 1.35f);
+            follow.y = Mathf.Min(follow.y, highest);
+        }
+        lastOffsetPosition = ShakeOffset(Time.time - shakeStart);
+        transform.position = follow + lastOffsetPosition;
     }
     #endregion
 
@@ -125,28 +135,19 @@ public class CameraScript : MonoBehaviour
     #region Shake
     public void ShakeCamera(float duration = 0.5f, float range = 2)
     {
-        StopAllCoroutines();
-        StartCoroutine(DoShake(duration, range));
+        shakeStart = Time.time;
+        shakeDuration = duration;
+        // Legacy fall triggers requested a shake larger than Fayo's height.
+        shakeRange = Mathf.Min(.4f, range);
     }
 
-    private IEnumerator DoShake(float duration, float range)
+    private Vector3 ShakeOffset(float elapsed)
     {
-        while (duration > 0)
-        {
-            transform.localPosition -= lastOffsetPosition;
-
-            lastOffsetPosition = Random.insideUnitCircle * range;
-
-            transform.localPosition += lastOffsetPosition;
-
-            if (duration < 0.5f)
-            {
-                range *= 0.9f;
-            }
-
-            duration -= Time.deltaTime;
-            yield return null;
-        }
+        if (elapsed >= shakeDuration) return Vector3.zero;
+        float remaining = 1f - elapsed / shakeDuration;
+        // Start with a vertical impact and settle over game time, including pause.
+        return new Vector3(.35f * Mathf.Sin(76f * elapsed), -Mathf.Cos(56f * elapsed), 0f)
+            * (shakeRange * remaining * remaining);
     } 
     #endregion
 

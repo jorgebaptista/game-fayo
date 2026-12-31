@@ -271,6 +271,10 @@ public class PlayerScript : MonoBehaviour
     #endregion
 
     #region Attack
+    // Scenery can receive several contacts from a single animated hitbox.
+    internal int ScarfContactId { get; private set; }
+    internal bool IsHeavyContact => myAnimator.GetCurrentAnimatorStateInfo(0).IsName("Fayo_Ranged_Mid");
+
     [Header("Attack Properties")]
     [Space]
     [Tooltip("Heavy scarf damage. Ground and aerial light strikes deal half this amount.")]
@@ -352,6 +356,7 @@ public class PlayerScript : MonoBehaviour
         if (toggle && (!isAlive || takingHit)) return;
         attackTrigger.enabled = toggle;
         isAttacking = toggle;
+        if (toggle) ScarfContactId++;
 
         if (!toggle) canHaveVelocity = true;
     }
