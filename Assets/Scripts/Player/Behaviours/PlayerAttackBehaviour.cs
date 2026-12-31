@@ -19,6 +19,7 @@ public class PlayerAttackBehaviour : StateMachineBehaviour
 
     override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        playerScript.ToggleAttack(false);
+        // A recovery state may exit after the next windup has already locked movement.
+        if (canAttack) playerScript.ToggleAttack(false);
     }
 }
