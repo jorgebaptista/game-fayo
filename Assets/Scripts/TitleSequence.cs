@@ -4,9 +4,10 @@ using Menu = UIManagerScript.Menu;
 // The level stays stopped while the opening or ending plays on the real-time clock.
 internal sealed class TitleSequence
 {
-    private const float WalkStart = .22f;
-    private const float PanStart = 1.94f;
-    private const float End = 2.8f;
+    private const float NodTime = .18f;
+    private const float WalkStart = NodTime + .22f;
+    private const float PanStart = NodTime + 1.94f;
+    private const float End = NodTime + 2.8f;
     private const float StudioTime = 1.65f;
     private const float StrikeTime = 18f / 15;
     private readonly Texture2D forest, entrance, face, studio, scarf, sweep;
@@ -35,6 +36,19 @@ internal sealed class TitleSequence
     public bool Finished(Menu menu) => Elapsed >= (menu == Menu.Studio ? StudioTime :
         menu == Menu.Strike ? StrikeTime : End);
     public bool ShowSkip => Elapsed > WalkStart && Elapsed < PanStart;
+
+    private static int PortraitPose(float seconds, bool confirming)
+    {
+        // The last three drawings lower Fayo's head. Play them once on confirmation.
+        if (confirming) return 6 + Mathf.Min(2, (int)(seconds / (NodTime / 2f)));
+
+        // Keep the scarf moving on the level poses. Only 3 and 4 have closed eyes.
+        float cycle = seconds % 4f;
+        if (cycle >= 3.84f) return 5;
+        if (cycle >= 3.76f) return 4;
+        if (cycle >= 3.68f) return 3;
+        return (int)Mathf.PingPong((int)(cycle / .16f), 2f);
+    }
 
     public void Release()
     {
@@ -84,11 +98,10 @@ internal sealed class TitleSequence
             float h = Mathf.Min(screen.height * .91f, screen.width * .525f);
             float w = h * 16 / 9;
             var portrait = new Rect(screen.width * .76f - w * .44f, screen.height - h, w, h);
-            int beat = (int)((Time.unscaledTime - opened) * 10) % 32;
-            // Return along the open-eyed poses, reserving the blink for one pass.
-            int pose = beat <= 8 ? beat : 8 - (int)Mathf.PingPong(beat - 8, 2);
+            int pose = menu == Menu.Intro ? PortraitPose(t, true) :
+                PortraitPose(Time.unscaledTime - opened, false);
             DrawCell(portrait, face, pose, 3);
-            float fade = Mathf.SmoothStep(1, 0, t / WalkStart);
+            float fade = Mathf.SmoothStep(1, 0, (t - NodTime) / (WalkStart - NodTime));
             Shade(screen, 1 - fade, Color.black);
             return fade;
         }

@@ -11,6 +11,22 @@ if (ui.Current != Menu.Playing || Time.timeScale != 1f)
     throw new System.Exception("Editor should enter gameplay.");
 
 // Exercise the standalone startup in the Editor without changing its fast path.
+var portrait = typeof(UIManagerScript).Assembly.GetType("TitleSequence").GetMethod("PortraitPose",
+    System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+if (portrait == null) throw new System.Exception("Missing portrait timing.");
+int Pose(float t, bool play) => (int)portrait.Invoke(null, new object[] { t, play });
+int blinks = 0;
+bool closed = false;
+for (int i = 0; i < 1200; ++i)
+{
+    int pose = Pose(i / 100f, false);
+    if (pose < 0 || pose > 5) throw new System.Exception("Nod during idle.");
+    bool blink = pose == 3 || pose == 4;
+    if (blink && !closed) ++blinks;
+    closed = blink;
+}
+if (blinks != 3 || Pose(0, true) != 6 || Pose(.10f, true) != 7 || Pose(.20f, true) != 8)
+    throw new System.Exception("Expected occasional blinks and a single nod on Play.");
 ui.SendMessage("Show", Menu.Studio);
 if (Time.timeScale != 0f || ui.Current != Menu.Studio) throw new System.Exception("Missing studio card.");
 await Wait.Until(() => ui.Current == Menu.Title, timeoutMs: 3500);

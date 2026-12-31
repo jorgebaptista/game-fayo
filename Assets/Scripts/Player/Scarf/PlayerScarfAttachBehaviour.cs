@@ -1,27 +1,10 @@
-﻿using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>Connect the player exactly once when the scarf finishes extending.</summary>
 public class PlayerScarfAttachBehaviour : StateMachineBehaviour
 {
-    private bool done;
-
-    private ScarfScript scarfScript;
-
-    public override void OnStateMachineEnter(Animator animator, int stateMachinePathHash)
+    public override void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        done = false;
-
-        scarfScript = scarfScript ?? animator.GetComponent<ScarfScript>();
-    }
-
-    override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
-    {
-        if (!done && stateInfo.normalizedTime < 0.95)
-        {
-            done = true;
-
-            animator.GetComponent<ScarfScript>().AttachToBranch();
-        }
+        animator.GetComponentInParent<PlayerScript>().AttachToBranch();
     }
 }

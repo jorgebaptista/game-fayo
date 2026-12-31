@@ -5,7 +5,7 @@ Fayo game
 
 The Windows player opens with Blue Deer, then the title screen. Press **Enter** or **Space** to play. Use **Esc** to pause or resume. Navigate with **W/S** or **Up/Down**, then confirm with **Enter** or **Space**. You can also click an option. Restart reloads the level. Main Menu discards the current run.
 
-Play starts Fayo’s walk into the forest. The 2018 trailer shows the walk before gameplay and the frontal scarf strike before the final logo. This version uses the strike when you collect the key. Press **Enter**, **Space**, **Esc** or click to skip a sequence. The game clock stays frozen during playback. Restarts bypass the title and studio card.
+Fayo blinks occasionally at the title and nods once when you choose Play, then walks into the forest. The 2018 trailer shows the walk before gameplay and the frontal scarf strike before the final logo. This version uses the strike when you collect the key. Press **Enter**, **Space**, **Esc** or click to skip a sequence. The game clock stays frozen during playback. Restarts bypass the title and studio card.
 
 Collect the key in the cave to win. After defeat or victory, press **R** to retry immediately or choose an option. After defeat, you return to your last safe landing on the far bank or at the cave entrance. Restart from Pause and replay after victory both start at the beginning. Neither results screen times out.
 
@@ -18,6 +18,14 @@ Move with **A/D** or the arrow keys. Press **Space** to jump and press it again 
 Press **Left Shift** on the ground to dash in the held direction, or in the direction Fayo faces if no direction is held. The dash starts fast and slows over 0.14 seconds, covering about 2.65 units on open ground. Jump to interrupt it. The next dash is available 0.3 seconds after the last one started.
 
 For a regression check, start Main in Play Mode with Unity Pipeline installed and run `unity command script eval --file Tests/Movement.cs` from the project root. Leave the controls idle. The test checks takeoff timing, jump heights, descent time, jumping again on landing, dash speed and range in both directions, and the fading trail.
+
+## Scarf swing
+
+At the tree with the purple scarf, hold **D** toward the water and tap **E** near the edge. Fayo can catch the branch from a run, a standstill or a jump. Steer with **A/D**. Press **Space** or tap **E** again as you swing up the far side to launch. You can jump once more in the air. Outside the branch's reach, **E** leaves movement alone. It still operates the lever in the lever room.
+
+In the Editor and builds with `FAYO_SWING_PREVIEW`, **F5** restarts at the crossing and keeps retries there. **F6** restarts at the beginning. Normal builds omit these shortcuts.
+
+To check the catch, both release directions and repeat attempts, start Main in Play Mode and run `unity command script eval --file Tests/Swing.cs` with the controls idle.
 
 ## Movement audio in Main
 
