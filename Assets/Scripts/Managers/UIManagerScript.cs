@@ -20,6 +20,7 @@ public class UIManagerScript : MonoBehaviour
     private int changedFrame = -1;
     private int stick;
     private Vector2 lastMouse;
+    private RunCheckpoints checkpoints;
 
     public Menu Current { get; private set; }
     public bool BlocksInput => Current != Menu.Playing || changedFrame == Time.frameCount;
@@ -32,6 +33,7 @@ public class UIManagerScript : MonoBehaviour
         view = gameOverScreen.GetComponent<GameOverScript>();
         if (launch != Menu.Playing) Show(launch);
         launch = Menu.Playing;
+        checkpoints = gameObject.AddComponent<RunCheckpoints>();
     }
 
     internal void Show(Menu menu)
@@ -96,7 +98,7 @@ public class UIManagerScript : MonoBehaviour
                 Show(Menu.Playing);
                 break;
             case Choice.Restart:
-                GameManager.instance.RestartScene();
+                RestartFromMenu();
                 break;
             case Choice.Title:
                 ReturnToTitle();
@@ -170,7 +172,13 @@ public class UIManagerScript : MonoBehaviour
 
         if (ConfirmPressed()) Confirm();
         else if ((Current == Menu.Defeat || Current == Menu.Victory) && Input.GetKeyDown(KeyCode.R))
-            GameManager.instance.RestartScene();
+            RestartFromMenu();
+    }
+
+    private void RestartFromMenu()
+    {
+        if (Current == Menu.Defeat) checkpoints.PrepareRetry();
+        GameManager.instance.RestartScene();
     }
 
     private void OnGUI()
