@@ -116,6 +116,7 @@ public class AudioManagerScript : MonoBehaviour
     [Space]
     [SerializeField]
     private Sound[] sounds;
+    private LevelAmbience ambience;
 
     [Tooltip("World X where the first tones fade in and where they reach full volume.")]
     [SerializeField] private Vector2 melodicMovementRange = new Vector2(16f, 176f);
@@ -143,6 +144,7 @@ public class AudioManagerScript : MonoBehaviour
 
     private void Awake()
     {
+        ambience = gameObject.AddComponent<LevelAmbience>();
         foreach (Sound sound in sounds)
         {
             switch (sound.type)
@@ -207,6 +209,7 @@ public class AudioManagerScript : MonoBehaviour
 
     public void StopAllSounds()
     {
+        if (ambience) ambience.StopPlayback();
         if (musicAudioSource) musicAudioSource.Stop();
         if (sFXAudioSource) sFXAudioSource.Stop();
         if (playerAudioSource) playerAudioSource.Stop();

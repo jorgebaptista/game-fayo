@@ -177,17 +177,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   airborne: 0
---- !u!114 &114229712585870430
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3c065fe9e8150034da5466f9c03861be, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &114235800058796840
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -284,17 +273,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   airborne: 0
---- !u!114 &114487394032961416
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3c065fe9e8150034da5466f9c03861be, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &114527613488955560
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -352,17 +330,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 51f2d38ebfe1f18448f88fd7913db123, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &114844979300123586
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a070fb0ed643ea44eb454ee0a842239b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!114 &114845106776425532
@@ -1377,10 +1344,10 @@ AnimatorStateTransition:
   m_Mute: 0
   m_IsExit: 0
   serializedVersion: 3
-  m_TransitionDuration: 0.25
+  m_TransitionDuration: 0
   m_TransitionOffset: 0
   m_ExitTime: 0.625
-  m_HasExitTime: 1
+  m_HasExitTime: 0
   m_HasFixedDuration: 1
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
@@ -2250,13 +2217,12 @@ AnimatorState:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: Start
-  m_Speed: 1
+  m_Speed: 3
   m_CycleOffset: 0
   m_Transitions:
-  - {fileID: 1101423752632381548}
   - {fileID: 1101485777345670460}
-  m_StateMachineBehaviours:
-  - {fileID: 114844979300123586}
+  - {fileID: 1101423752632381548}
+  m_StateMachineBehaviours: []
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -2310,8 +2276,7 @@ AnimatorState:
   - {fileID: 1101677972292161700}
   - {fileID: 1101649724909402472}
   - {fileID: 1101328255117124740}
-  m_StateMachineBehaviours:
-  - {fileID: 114229712585870430}
+  m_StateMachineBehaviours: []
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -2363,7 +2328,7 @@ AnimatorState:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: Run Start
-  m_Speed: 1.2
+  m_Speed: 3.8
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 1101713371542131034}
@@ -2393,8 +2358,7 @@ AnimatorState:
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 1101856012626032250}
-  m_StateMachineBehaviours:
-  - {fileID: 114487394032961416}
+  m_StateMachineBehaviours: []
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
@@ -2472,7 +2436,7 @@ AnimatorState:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: Fayo_Ranged_End
-  m_Speed: 1
+  m_Speed: 1.7
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 1101634749085385380}
@@ -2586,7 +2550,7 @@ AnimatorState:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: Start
-  m_Speed: 1
+  m_Speed: 1.7
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 1101081142606838430}
@@ -2664,7 +2628,7 @@ AnimatorState:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: Run Mid
-  m_Speed: 1
+  m_Speed: 1.9
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 1101286249912119514}
@@ -2691,7 +2655,7 @@ AnimatorState:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: Idle Start
-  m_Speed: 2
+  m_Speed: 5.5
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 1101080765408145348}
@@ -2744,7 +2708,7 @@ AnimatorState:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: Fayo_Ranged_Mid
-  m_Speed: 1
+  m_Speed: 1.25
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 1101545071742368196}
@@ -2975,7 +2939,7 @@ AnimatorState:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: Run End
-  m_Speed: 1.2
+  m_Speed: 1.8
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 1101712979936426500}
@@ -3056,7 +3020,7 @@ AnimatorState:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: Idle End
-  m_Speed: 1.2
+  m_Speed: 2.8
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 1101942657150941772}

@@ -1,8 +1,8 @@
 // In Main, enter Play Mode and run from the project root with Pipeline installed:
 // unity command script eval --file Tests/Restart.cs
-// Press a key at the first prompt to test input, or wait for both timeouts.
+// Leave controls idle. Confirm the default retry option programmatically.
 using UnityEngine;
-using System.Linq;
+using Menu = UIManagerScript.Menu;
 
 if (!Application.isPlaying || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "Main")
     throw new System.InvalidOperationException("Run in Play Mode in Main.");
@@ -16,13 +16,14 @@ for (int cycle = 0; cycle < 2; cycle++)
     if (cycle == 1 && player.GetComponent<Animator>().GetBool("Is Grounded"))
         throw new System.Exception("Expected to test death in mid-air.");
     player.TakeDamage(float.MaxValue);
-    await Wait.Until(() => UnityEngine.Object.FindFirstObjectByType<GameOverScript>() != null, timeoutMs: 5000);
-    var screen = UnityEngine.Object.FindFirstObjectByType<GameOverScript>();
-    await Wait.Until(() => screen.GetComponentsInChildren<UnityEngine.UI.Text>()
-        .Any(label => label.text.Contains("restart")), timeoutMs: 4000);
-    await Wait.Until(() => player == null, timeoutMs: 12000);
+    var screen = UnityEngine.Object.FindFirstObjectByType<UIManagerScript>();
+    await Wait.Until(() => screen.Current == Menu.Defeat, timeoutMs: 5000);
+    if (Time.timeScale != 0f || !GameManager.instance.BlocksInput)
+        throw new System.Exception("Death did not freeze gameplay.");
+    screen.Confirm();
+    await Wait.Until(() => player == null, timeoutMs: 5000);
     await Wait.Until(() => UnityEngine.Object.FindFirstObjectByType<PlayerScript>() != null, timeoutMs: 5000);
-    if (Time.timeScale != 1f || UnityEngine.Object.FindFirstObjectByType<GameOverScript>() != null)
+    if (Time.timeScale != 1f || UnityEngine.Object.FindFirstObjectByType<UIManagerScript>().Current != Menu.Playing)
         throw new System.Exception("Restart left the game paused or the game-over screen visible.");
 }
 // Reload during the death animation, before it can show the game-over screen.
@@ -42,7 +43,7 @@ try
     previous.RestartScene();
     await Wait.Until(() => !dying && GameManager.instance && GameManager.instance != previous,
         timeoutMs: 6000);
-    if (failed || UnityEngine.Object.FindFirstObjectByType<GameOverScript>() != null)
+    if (failed || Time.timeScale != 1f || UnityEngine.Object.FindFirstObjectByType<UIManagerScript>().Current != Menu.Playing)
         throw new System.Exception("Game over fired during a scene restart.");
 }
 finally
