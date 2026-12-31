@@ -1,102 +1,40 @@
-﻿using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>Fits the original scarf animation between Fayo and the latched branch.</summary>
 public class ScarfScript : MonoBehaviour
 {
-    [Header("Properties")]
-    [Space]
-    [SerializeField]
-    private DistanceJoint2D playerJoint;
-    [SerializeField]
-    private DistanceJoint2D branchJoint;
-
-    private bool isTouchingBranch, detaching;
-
-    private Vector2 originalPosition;
-    private Quaternion originalRotation;
-
-    private Vector2 branchPosition;
-
-    private Animator myAnimator;
-    private Rigidbody2D myRigidBody2D;
-
-    private PlayerScript playerScript;
+    // Vector from the artist's pivot to the tip of the fully extended sprite.
+    private static readonly Vector2 Tip = new Vector2(4.316f, 3.457f);
+    private PlayerScript player;
+    private Animator animator;
+    private bool retracting;
 
     private void Awake()
     {
-        myAnimator = GetComponent<Animator>();
-        myRigidBody2D = GetComponent<Rigidbody2D>();
-
-        playerScript = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerScript>();
-    }
-
-    private void Start()
-    {
-        originalPosition = transform.localPosition;
-        originalRotation = transform.localRotation;
-    }
-
-    private void LateUpdate()
-    {
-        if (detaching)
-        {
-            if (transform.position.x < branchPosition.x) transform.forward = Camera.main.transform.forward;
-            else transform.forward = new Vector3(0, 0, -1);
-        }
+        player = GetComponentInParent<PlayerScript>();
+        animator = GetComponent<Animator>();
     }
 
     private void OnEnable()
     {
-        isTouchingBranch = playerScript.IsTargettingBranch;
-
-        if (isTouchingBranch)
-        {
-            myAnimator.SetTrigger("Success");
-
-        }
-        else myAnimator.SetTrigger("Fail");
+        retracting = false;
+        animator.SetTrigger("Success");
     }
 
-    private void OnDisable()
+    private void LateUpdate()
     {
-        transform.localPosition = originalPosition;
-        transform.localRotation = originalRotation;
-
-        playerJoint.enabled = false;
-
-        branchJoint.connectedBody = null;
-        branchJoint.enabled = false;
-
-        detaching = false;
+        if (retracting || !player.BranchCollider) return;
+        // Only the player's joint drives physics. A second dynamic body on a
+        // child transform fights it, especially when swinging across the pivot.
+        Vector2 reach = player.transform.InverseTransformPoint(player.BranchCollider.transform.position);
+        transform.localRotation = Quaternion.Euler(0f, 0f, Vector2.SignedAngle(Tip, reach));
+        transform.localScale = Vector3.one * (reach.magnitude / Tip.magnitude);
     }
 
-    public void AttachToBranch(bool toggle = true)
+    /// <summary>Let the existing end clip draw the scarf back from its last pose.</summary>
+    public void Retract()
     {
-        if (toggle)
-        {
-            myRigidBody2D.isKinematic = false;
-
-            branchJoint.connectedBody = playerScript.BranchCollider.attachedRigidbody;
-            branchPosition = playerScript.BranchCollider.transform.position;
-
-            playerScript.AttachToBranch();
-
-            playerJoint.enabled = true;
-            branchJoint.enabled = true; 
-        }
-        else
-        {
-            detaching = true;
-
-            myRigidBody2D.isKinematic = true;
-
-            branchJoint.connectedBody = null;
-
-            playerJoint.enabled = false;
-            branchJoint.enabled = false;
-
-            myAnimator.SetTrigger("Done");
-        }
+        retracting = true;
+        animator.SetTrigger("Done");
     }
 }
