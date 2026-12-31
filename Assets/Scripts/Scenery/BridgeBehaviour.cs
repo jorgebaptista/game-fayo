@@ -11,7 +11,7 @@ public class BridgeBehaviour : StateMachineBehaviour
         if (!done && stateInfo.normalizedTime >= 1f)
         {
             done = true;
-            Camera.main.GetComponent<CameraScript>().ShakeCamera(.14f, .12f);
+            Camera.main.GetComponent<CameraScript>().ShakeCamera(.24f, .30f);
         }
     }
 }
