@@ -43,7 +43,8 @@ player.SendMessage("Attack", true);
 await Wait.Until(() => box.enabled, timeoutMs: 650, pollMs: 1);
 float reach = Mathf.Abs(box.bounds.center.x - body.position.x);
 float ranged = Time.time - start;
-if (reach < 2.5f || ranged > .23f) throw new System.Exception($"Long strike {reach} at {ranged}.");
+if (reach < 2.5f || ranged < .265f || ranged > .36f || ranged - contact < .15f)
+    throw new System.Exception($"Heavy strike reach {reach}, windup {ranged:F3}s vs light {contact:F3}s.");
 await Wait.Until(() => anim.GetCurrentAnimatorStateInfo(0).IsName("Idle"), timeoutMs: 1600);
 
 // Damage interrupts an active swing and clears the buffered follow-up.
