@@ -22,7 +22,9 @@ for (int stage = 0; stage < 3; stage++)
         entrance.SendMessage("OnTriggerEnter2D", player.GetComponent<Collider2D>());
         body.position = new Vector2(124f, -28f);
     }
-    await Wait.Until(() => animator.GetBool("Is Grounded") && Mathf.Abs(body.linearVelocity.y) < .1f &&
+    // Teleporting can leave the old ground flag set until the next physics step.
+    await Wait.Until(() => body.position.y < (stage == 0 ? -3f : -30f) &&
+        animator.GetBool("Is Grounded") && Mathf.Abs(body.linearVelocity.y) < .1f &&
         Mathf.Abs(body.position.x - (stage == 0 ? 68f : 124f)) < .2f, timeoutMs: 5000);
     int landed = Time.frameCount;
     await Wait.Until(() => Time.frameCount > landed + 2, timeoutMs: 2000);
