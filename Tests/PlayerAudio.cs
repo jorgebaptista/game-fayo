@@ -16,9 +16,12 @@ var animator = player.GetComponent<Animator>();
 var clips = animator.runtimeAnimatorController.animationClips;
 var start = clips.First(c => c.name == "Fayo_Run_Start");
 var run = clips.First(c => c.name == "Fayo_Run");
-foreach (string name in new[] { "Fayo_Jump_Start", "Fayo_Jump_Double", "Fayo_Swing_Start" })
+foreach (string name in new[] { "Fayo_Jump_Start", "Fayo_Jump_Double" })
     if (clips.First(c => c.name == name).events.Count(e => e.functionName == "Jump") != 1)
         throw new System.Exception($"Missing takeoff event in {name}.");
+// Ground casts play on input. A clip event would replay the jump on an air grab.
+if (clips.First(c => c.name == "Fayo_Swing_Start").events.Any(e => e.functionName == "Jump"))
+    throw new System.Exception("Swing animation repeats takeoff. Check cast and release audio in Tests/Swing.cs.");
 var land = clips.First(c => c.name == "Fayo_Land");
 if (start.events.Count(e => e.functionName == "PlayFirstFootstep" && e.time < 0.1f) != 1 ||
     run.events.Count(e => e.functionName == "PlayFootstep") != 2 ||
