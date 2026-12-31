@@ -282,6 +282,8 @@ public class PlayerScript : MonoBehaviour
 
     private void Attack(bool disableVelocity = false)
     {
+        // A turn and strike can arrive together before FixedUpdate locks facing during the attack.
+        if (horizontal != 0f && (horizontal < 0f) != isFacingLeft) Flip();
         PlayEffect("Attack");
         isAttacking = true;
         StopMovement();
