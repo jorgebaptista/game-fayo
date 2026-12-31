@@ -32,8 +32,8 @@ public class UIManagerScript : MonoBehaviour
 
     private void Awake()
     {
-        view = gameOverScreen.GetComponent<GameOverScript>();
         player = FindFirstObjectByType<PlayerScript>();
+        view = gameOverScreen.GetComponent<GameOverScript>();
         if (launchPending) Show(Menu.Title);
         launchPending = false;
     }
