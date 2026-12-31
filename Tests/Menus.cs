@@ -1,0 +1,54 @@
+// Start Main in Editor Play Mode and leave controls idle.
+// unity command script eval --file Tests/Menus.cs
+using UnityEngine;
+using Menu = UIManagerScript.Menu;
+
+if (!Application.isPlaying || UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "Main")
+    throw new System.InvalidOperationException("Run in Play Mode in Main.");
+
+var ui = UnityEngine.Object.FindFirstObjectByType<UIManagerScript>();
+if (ui.Current != Menu.Playing || Time.timeScale != 1f)
+    throw new System.Exception("Editor should enter gameplay.");
+
+ui.TogglePause();
+// Simulate the real-time enemy hit-stop coroutine finishing while paused.
+Time.timeScale = 1f;
+int pauseFrame = Time.frameCount;
+await Wait.Until(() => Time.frameCount > pauseFrame + 1, timeoutMs: 2000);
+float paused = Time.time;
+await System.Threading.Tasks.Task.Delay(150);
+if (ui.Current != Menu.Paused || !GameManager.instance.BlocksInput || Time.timeScale != 0f || Time.time != paused)
+    throw new System.Exception("Pause did not freeze the level.");
+ui.Confirm();
+if (ui.Current != Menu.Playing || !GameManager.instance.BlocksInput || Time.timeScale != 1f)
+    throw new System.Exception("Resume must consume its input frame.");
+await Wait.Until(() => Time.time > paused && !GameManager.instance.BlocksInput, timeoutMs: 2000);
+
+ui.TogglePause();
+ui.ReturnToTitle();
+await Wait.Until(() => !ui && GameManager.instance, timeoutMs: 5000);
+ui = UnityEngine.Object.FindFirstObjectByType<UIManagerScript>();
+if (ui.Current != Menu.Title || Time.timeScale != 0f || !GameManager.instance.BlocksInput)
+    throw new System.Exception("Expected a fresh level frozen at the title.");
+ui.Confirm();
+await Wait.Until(() => Time.timeSinceLevelLoad > 3f, timeoutMs: 6000);
+
+// The Key's animation owns its world position. Enter its trigger in the final cave.
+var player = UnityEngine.Object.FindFirstObjectByType<PlayerScript>();
+var key = GameObject.Find("Key");
+Camera.main.GetComponent<CameraScript>().SetupRealLimits(Camera.main,
+    new Vector2(207f, -24.8f), new Vector2(89.84f, -34.82f));
+var body = player.GetComponent<Rigidbody2D>();
+body.position = (Vector2)key.GetComponent<Collider2D>().bounds.center - Vector2.up * 0.5f;
+body.WakeUp();
+await Wait.Until(() => ui.Current == Menu.Victory, timeoutMs: 2000);
+GameManager.instance.GameOver();
+ui.TogglePause();
+if (key.activeSelf || ui.Current != Menu.Victory || Time.timeScale != 0f || !GameManager.instance.BlocksInput)
+    throw new System.Exception("Key did not lock in a single victory.");
+ui.Confirm();
+await Wait.Until(() => !ui && GameManager.instance, timeoutMs: 5000);
+if (UnityEngine.Object.FindFirstObjectByType<UIManagerScript>().Current != Menu.Playing ||
+    Time.timeScale != 1f || !GameObject.Find("Key"))
+    throw new System.Exception("Replay did not restore gameplay and the Key.");
+return "Pause, resume, title, Key victory and replay passed.";

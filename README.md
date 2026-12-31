@@ -1,6 +1,14 @@
 # game-fayo
 Fayo game
 
+## Menus and retries
+
+The Windows player starts on the title screen. Press **Enter** or **Space** to play. Use **Esc** to pause or resume. Navigate with **W/S** or **Up/Down**, then confirm with **Enter** or **Space**. You can also click an option. Restart reloads the level. Main Menu discards the current run.
+
+Collect the key in the cave to win. After defeat or victory, press **R** to retry immediately or choose an option. Neither screen times out.
+
+Unity Editor Play Mode starts directly in Main. To see the title, pause and choose Main Menu. With Unity Pipeline installed, run `unity command script eval --file Tests/Menus.cs` and `unity command script eval --file Tests/Restart.cs` in separate fresh runs of Main. Leave the controls idle.
+
 ## Movement controls
 
 Move with **A/D** or the arrow keys. Press **Space** to jump and press it again in the air for a stronger second jump. Both takeoffs use the first frame of the animation. Fayo falls faster after the apex. The extra gravity only applies on the way down and leaves swinging unchanged.
