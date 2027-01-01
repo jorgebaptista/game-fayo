@@ -19,6 +19,7 @@ public sealed class LevelAmbience : MonoBehaviour
         var hero = FindFirstObjectByType<PlayerScript>();
         if (!hero) return;
         player = hero.transform;
+        gameObject.AddComponent<ForestDrift>();
         key = FindFirstObjectByType<EndTriggerScript>();
         wind = CreateSource("audio_amb_wind1", true);
         pickup = CreateSource("audio_char_interactENDLVL", false);

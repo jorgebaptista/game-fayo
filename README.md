@@ -4,6 +4,12 @@ Fayo is a hand-drawn platformer where a scarf doubles as a grappling hook and a 
 
 Team Fayo won **Best Children’s Game** (Melhor Jogo Infantil) and received a **Best Game** nomination at the 2018 PlayStation Talents awards in Portugal. [Full results at PróximoNível](https://proximonivel.pt/keo-vence-os-premios-playstation-talents-em-portugal/) · [2018 awards ceremony and winners](https://canoticias.pt/premios-playstation-2018-gala-completa-playstation/)
 
+## Visuals
+
+Leaves and pollen stir as Fayo passes. Blue motes take over underground, where the original cave artwork lights the descent and lever room. Look for a white flourish on the second jump and soft shadows under Fayo and the Crystal Critters. The new menu lettering follows the painted buttons.
+
+See the [art inventory and visual checks](docs/visuals.md) for the recovered artwork and unused poses. Run `Tests/ContactShadows.cs`, `Tests/ForestDrift.cs`, `Tests/MenuLettering.cs` and `Tests/VisualPolish.cs` in separate fresh runs of Main.
+
 ## Menus and retries
 
 Choose **How to Play** on the title or pause menu. The diagram and hints follow keyboard and gamepad input. Keyboard labels use Windows or Mac conventions according to the operating system. Click a tab or press **Left/Right** to preview any diagram. **Esc** or **Back** returns to the previous menu.

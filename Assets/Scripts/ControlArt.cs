@@ -180,7 +180,9 @@ internal static class ControlArt
         GUI.color = Color.white;
         float s = Scale;
         Vector2 At(float x, float y) => new Vector2(Screen.width/2f + x*s, Screen.height/2f + y*s);
-        Label(At(0,-290), "How to play", 44*s, Paper);
+        GUI.color = Paper;
+        GUI.DrawTexture(Box(At(0,-290), 360*s, 54*s), MenuLettering.Get("How to Play"), ScaleMode.ScaleToFit);
+        GUI.color = Color.white;
         for (int i=0;i<FayoInput.PageCount;i++)
         {
             var tab = Tab(i);

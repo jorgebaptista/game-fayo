@@ -61,6 +61,7 @@ public class EnemyScript : MonoBehaviour
         myAnimator = GetComponent<Animator>();
         myRigidBody2D = GetComponent<Rigidbody2D>();
         normalTint = mySpriteRenderer.color;
+        ContactShadow.Attach(GetComponent<BoxCollider2D>(), () => isAlive);
         audioManager = FindFirstObjectByType<AudioManagerScript>();
         var hero = FindFirstObjectByType<PlayerScript>();
         if (hero) player = hero.transform;
