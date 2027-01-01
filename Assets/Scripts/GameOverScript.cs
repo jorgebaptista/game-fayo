@@ -53,6 +53,7 @@ public class GameOverScript : MonoBehaviour
             fade.a = title.Draw(screen, menu, foregroundTree);
             if (fade.a <= 0f)
             {
+                if (menu == Menu.Studio) DrawStudioAwards(title.StudioOpacity);
                 if (menu == Menu.Intro && title.ShowSkip)
                 {
                     GUI.color = Ivory;
@@ -134,15 +135,71 @@ public class GameOverScript : MonoBehaviour
             }
         }
 
-        GUI.color = Honey * fade;
-        string hint = menu switch
+        if (menu == Menu.Title || menu == Menu.Intro)
         {
-            Menu.Title or Menu.Intro => "W / S to choose     /     Enter to select",
-            Menu.Paused => "Esc to resume     /     Enter to select",
-            _ => "R to retry     /     Enter to select"
-        };
-        if (menu != Menu.Controls) Label(Centered(268, 540, 40, title != null), hint, 19);
+            var award = Centered(278, 430, 76, true);
+            DrawAward(award.center, award.width / 430f, "WINNER", ChildrensGame, fade, true);
+        }
+        else if (menu != Menu.Controls)
+        {
+            GUI.color = Honey;
+            string hint = menu == Menu.Paused ? "Esc to resume     /     Enter to select" : "R to retry     /     Enter to select";
+            Label(Centered(268, 540, 40), hint, 19);
+        }
         GUI.color = original;
+    }
+
+    private const string ChildrensGame = "Best Children’s Game";
+    private const string Festival = "PlayStation Talents Portugal  ·  2018";
+
+    private void DrawStudioAwards(float alpha)
+    {
+        var fade = new Color(1, 1, 1, alpha);
+        float s = Mathf.Min(Screen.width / 850f, Screen.height / 720f);
+        var center = new Vector2(Screen.width * .5f, Screen.height * .76f);
+        GUI.color = Ivory * fade;
+        lettering.fontSize = Mathf.RoundToInt(19 * s);
+        GUI.Label(new Rect(0, center.y - 85 * s, Screen.width, 32 * s), Festival, lettering);
+        DrawAward(center + Vector2.left * (188 * s), s, "WINNER", ChildrensGame, fade);
+        DrawAward(center + Vector2.right * (188 * s), s, "NOMINEE", "Best Game", fade);
+    }
+
+    private void DrawAward(Vector2 center, float s, string result, string category, Color fade, bool showFestival = false)
+    {
+        void Line(float y, int size, string text, Color color)
+        {
+            lettering.fontSize = Mathf.Max(1, Mathf.RoundToInt(size * s));
+            var line = new Rect(center.x - 170 * s, center.y + (y - 14) * s, 340 * s, 28 * s);
+            GUI.color = color * fade;
+            GUI.Label(line, text, lettering);
+        }
+        Line(showFestival ? -24 : -15, 15, result, Honey);
+        Line(showFestival ? 0 : 11, 21, category, Ivory);
+        if (showFestival) Line(25, 14, Festival, Ivory);
+
+        // Two small sprigs frame the credit without importing a platform logo.
+        GUI.color = Color.white;
+        var original = GUI.matrix;
+        float inner = showFestival ? 168 : 130;
+        for (int side = -1; side <= 1; side += 2)
+        {
+            for (int i = 0; i < 6; i++)
+            {
+                float t = i / 5f;
+                var node = center + new Vector2(side * (inner + 24 * t * (2 - t)), 33 - 53 * t) * s;
+                for (int leaf = -1; leaf <= 1; leaf++)
+                {
+                    if (i == 5 && leaf != 0) continue;
+                    float angle = side * (43 * (1 - t) + 35 * leaf);
+                    GUIUtility.RotateAroundPivot(angle, node);
+                    float width = leaf == 0 && i < 5 ? 1.4f : 5f;
+                    GUI.DrawTexture(new Rect(node.x - width * .5f * s, node.y - 15 * s, width * s, 15 * s),
+                        Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, Honey * fade,
+                        Vector4.zero, new Vector4(width, 0, width, 0) * s);
+                    GUI.matrix = original;
+                }
+            }
+        }
     }
 
     private void DrawControls()

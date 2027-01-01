@@ -1,5 +1,8 @@
-# game-fayo
-Fayo game
+# Fayo
+
+Fayo is a hand-drawn platformer where a scarf doubles as a grappling hook and a weapon. Cross the river, open the cave door and find the key.
+
+Team Fayo won **Best Children’s Game** (Melhor Jogo Infantil) and received a **Best Game** nomination at the 2018 PlayStation Talents awards in Portugal. [Full results at PróximoNível](https://proximonivel.pt/keo-vence-os-premios-playstation-talents-em-portugal/) · [2018 awards ceremony and winners](https://canoticias.pt/premios-playstation-2018-gala-completa-playstation/)
 
 ## Menus and retries
 
@@ -7,7 +10,7 @@ Choose **How to Play** on the title or pause menu for keyboard controls. **Esc**
 
 Run `Tests/Controls.cs` and `Tests/Hints.cs` separately in fresh Main Play Mode sessions with Unity Pipeline to check both menus and the delayed prompts.
 
-The Windows player opens with Blue Deer, then the title screen. Press **Enter** or **Space** to play. Use **Esc** to pause or resume. Navigate with **W/S** or **Up/Down**, then confirm with **Enter** or **Space**. You can also click an option. Restart reloads the level. Main Menu discards the current run.
+The Windows player opens with a skippable Blue Deer card showing the award and nomination. The title screen keeps just the win. Press **Enter** or **Space** to play. Use **Esc** to pause or resume. Navigate with **W/S** or **Up/Down**, then confirm with **Enter** or **Space**. You can also click an option. Restart reloads the level. Main Menu discards the current run.
 
 Fayo blinks occasionally at the title and nods once when you choose Play, then walks into the forest. The 2018 trailer shows the walk before gameplay and the frontal scarf strike before the final logo. This version uses the strike when you collect the key. Press **Enter**, **Space**, **Esc** or click to skip a sequence. The game clock stays frozen during playback. Restarts bypass the title and studio card.
 

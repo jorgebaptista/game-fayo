@@ -29,7 +29,9 @@ if (blinks != 3 || Pose(0, true) != 6 || Pose(.10f, true) != 7 || Pose(.20f, tru
     throw new System.Exception("Expected occasional blinks and a single nod on Play.");
 ui.SendMessage("Show", Menu.Studio);
 if (Time.timeScale != 0f || ui.Current != Menu.Studio) throw new System.Exception("Missing studio card.");
-await Wait.Until(() => ui.Current == Menu.Title, timeoutMs: 3500);
+float cardStarted = Time.unscaledTime;
+await Wait.Until(() => ui.Current == Menu.Title, timeoutMs: 5200);
+if (Time.unscaledTime - cardStarted < 3f) throw new System.Exception("Award card ended too soon.");
 ui.Confirm();
 ui.Confirm();
 await Wait.Until(() => !GameManager.instance.BlocksInput, timeoutMs: 2000);

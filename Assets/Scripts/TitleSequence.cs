@@ -8,12 +8,14 @@ internal sealed class TitleSequence
     private const float WalkStart = NodTime + .22f;
     private const float PanStart = NodTime + 1.94f;
     private const float End = NodTime + 2.8f;
-    private const float StudioTime = 1.65f;
+    private const float StudioTime = 3.2f;
     private const float StrikeTime = 18f / 15;
     private readonly Texture2D forest, entrance, face, studio, scarf, sweep;
     private readonly float opened;
     private float started;
     private float Elapsed => Time.unscaledTime - started;
+    internal float StudioOpacity => Mathf.SmoothStep(0, 1, Elapsed / .28f) *
+        Mathf.SmoothStep(0, 1, (StudioTime - Elapsed) / .32f);
 
     public TitleSequence(Menu menu)
     {
@@ -68,11 +70,9 @@ internal sealed class TitleSequence
         if (menu == Menu.Studio)
         {
             Shade(screen, 1, new Color(.035f, .045f, .09f));
-            float fade = Mathf.SmoothStep(0, 1, Elapsed / .28f) *
-                Mathf.SmoothStep(0, 1, (StudioTime - Elapsed) / .32f);
-            GUI.color = new Color(1, 1, 1, fade);
-            float h = Mathf.Min(.49f * screen.height, screen.width * .52f);
-            GUI.DrawTexture(new Rect(0, (screen.height - h) / 2, screen.width, h), studio, ScaleMode.ScaleToFit);
+            GUI.color = new Color(1, 1, 1, StudioOpacity);
+            float h = Mathf.Min(.47f * screen.height, screen.width * .52f);
+            GUI.DrawTexture(new Rect(0, screen.height * .36f - h / 2, screen.width, h), studio, ScaleMode.ScaleToFit);
             return 0;
         }
         if (menu == Menu.Strike)
