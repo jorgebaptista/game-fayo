@@ -12,7 +12,9 @@ On Windows, move with the left stick. Jump with **A / ×**, use **X / □** for 
 
 At the river, a swing hint appears after four seconds standing still within reach. Once you catch the branch, it stays hidden for the rest of that run. The tree and lever also wait four seconds before offering help. A strike dismisses the tree hint.
 
-Run `Tests/InputDevices.cs`, `Tests/Controls.cs` and `Tests/Hints.cs` separately in fresh Main Play Mode sessions with Unity Pipeline to check device selection, bindings, menus and delayed prompts.
+Changing rows or tabs plays a quiet grass rustle. A higher tone confirms a choice and a lower tone signals Back or Resume. The menu reuses three original footstep recordings on its own audio source, leaving the movement sound sequence intact.
+
+Run `Tests/InputDevices.cs`, `Tests/Controls.cs`, `Tests/MenuAudio.cs` and `Tests/Hints.cs` separately in fresh Main Play Mode sessions with Unity Pipeline to check device selection, bindings, menus, sound cues and delayed prompts.
 
 The skippable opening shows Blue Deer, followed by the PlayStation win and the four laurels from the team’s 2018 promotional banner. Press **Enter** or **Space** on the title to play. Use **Esc** to pause or resume. Navigate with **W/S** or **Up/Down**, then confirm with **Enter** or **Space**. You can also click an option. Restart reloads the level. Main Menu discards the current run.
 

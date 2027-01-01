@@ -12,8 +12,11 @@ public class UIManagerScript : MonoBehaviour
     private static readonly Choice[] ControlsOptions = { Choice.Back };
     private static readonly Choice[] Results = { Choice.Restart, Choice.Title, Choice.Quit };
     private static Menu launch;
+    private static bool retryCue;
 
     [SerializeField] private GameObject gameOverScreen;
+    [SerializeField] private AudioClip menuMove, menuConfirm, menuBack;
+    private AudioSource menuAudio;
     private GameOverScript view;
     private PlayerScript player;
     private readonly HealthHud healthHud = new HealthHud();
@@ -31,15 +34,49 @@ public class UIManagerScript : MonoBehaviour
     public bool BlocksInput => Current != Menu.Playing || changedFrame == Time.frameCount;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetLaunch() => launch = Application.isEditor ? Menu.Playing : Menu.Studio;
+    private static void ResetLaunch()
+    {
+        launch = Application.isEditor ? Menu.Playing : Menu.Studio;
+        retryCue = false;
+    }
 
     private void Awake()
     {
         player = FindFirstObjectByType<PlayerScript>();
         view = gameOverScreen.GetComponent<GameOverScript>();
+        menuAudio = gameObject.AddComponent<AudioSource>();
+        menuAudio.playOnAwake = false;
         if (launch != Menu.Playing) Show(launch);
+        // A scene reload cuts off the outgoing source. Play the response on arrival.
+        if (launch == Menu.Title) PlayCue(menuBack);
+        else if (retryCue) PlayCue(menuConfirm);
+        retryCue = false;
         launch = Menu.Playing;
         checkpoints = gameObject.AddComponent<RunCheckpoints>();
+    }
+
+    private void PlayCue(AudioClip clip)
+    {
+        if (!clip) return;
+        // Replace the previous cue so quick scrolling never stacks sounds.
+        menuAudio.clip = clip;
+        menuAudio.pitch = clip == menuMove ? 1.32f : 1f;
+        menuAudio.volume = clip == menuMove ? .24f : clip == menuBack ? .45f : .65f;
+        menuAudio.Play();
+    }
+
+    private void SelectRow(int index)
+    {
+        if (selected == index) return;
+        selected = index;
+        PlayCue(menuMove);
+    }
+
+    private void SelectPage(FayoInput.Device page)
+    {
+        if (view.ControlsPage == page) return;
+        view.ControlsPage = page;
+        PlayCue(menuMove);
     }
 
     internal void Show(Menu menu)
@@ -81,8 +118,10 @@ public class UIManagerScript : MonoBehaviour
     public void TogglePause()
     {
         if (Current == Menu.Controls) { Confirm(); return; }
-        if (Current == Menu.Playing) Show(Menu.Paused);
-        else if (Current == Menu.Paused) Show(Menu.Playing);
+        if (Current != Menu.Playing && Current != Menu.Paused) return;
+        bool opening = Current == Menu.Playing;
+        PlayCue(opening ? menuConfirm : menuBack);
+        Show(opening ? Menu.Paused : Menu.Playing);
     }
 
     public void ReturnToTitle()
@@ -103,16 +142,19 @@ public class UIManagerScript : MonoBehaviour
         switch (options[selected])
         {
             case Choice.Controls:
+                PlayCue(menuConfirm);
                 Show(Menu.Controls);
                 break;
             case Choice.Back:
+                PlayCue(menuBack);
                 Show(title != null ? Menu.Title : Menu.Paused);
                 break;
             case Choice.Play:
+                PlayCue(menuConfirm);
                 Show(Menu.Intro);
                 break;
             case Choice.Resume:
-                Show(Menu.Playing);
+                TogglePause();
                 break;
             case Choice.Restart:
                 RestartFromMenu();
@@ -162,8 +204,8 @@ public class UIManagerScript : MonoBehaviour
         if (Current == Menu.Controls)
         {
             int tab = Input.GetKeyDown(KeyCode.LeftArrow) ? -1 : Input.GetKeyDown(KeyCode.RightArrow) ? 1 : 0;
-            if (tab != 0) view.ControlsPage = (FayoInput.Device)(((int)view.ControlsPage + tab +
-                FayoInput.PageCount) % FayoInput.PageCount);
+            if (tab != 0) SelectPage((FayoInput.Device)(((int)view.ControlsPage + tab +
+                FayoInput.PageCount) % FayoInput.PageCount));
         }
 
         int direction = StickDirection();
@@ -171,7 +213,7 @@ public class UIManagerScript : MonoBehaviour
         stick = direction;
         if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W)) step = -1;
         if (Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S)) step = 1;
-        selected = (selected + step + options.Length) % options.Length;
+        int next = (selected + step + options.Length) % options.Length;
 
         Vector2 mouse = Input.mousePosition;
         bool click = Input.GetMouseButtonDown(0);
@@ -183,15 +225,16 @@ public class UIManagerScript : MonoBehaviour
                 for (int i = 0; i < FayoInput.PageCount; i++)
                     if (ControlArt.Tab(i).Contains(mouse))
                     {
-                        view.ControlsPage = (FayoInput.Device)i;
+                        SelectPage((FayoInput.Device)i);
                         return;
                     }
             for (int i = 0; i < options.Length; i++)
             {
                 if (!GameOverScript.Row(Current, i).Contains(mouse)) continue;
-                selected = i;
+                next = i;
                 if (click)
                 {
+                    selected = i;
                     Confirm();
                     return;
                 }
@@ -199,14 +242,20 @@ public class UIManagerScript : MonoBehaviour
             }
         }
 
-        if (FayoInput.Pressed(FayoInput.Action.Select)) Confirm();
+        if (FayoInput.Pressed(FayoInput.Action.Select))
+        {
+            selected = next;
+            Confirm();
+        }
         else if ((Current == Menu.Defeat || Current == Menu.Victory) && Input.GetKeyDown(KeyCode.R))
             RestartFromMenu();
+        else SelectRow(next);
     }
 
     private void RestartFromMenu()
     {
         if (Current == Menu.Defeat) checkpoints.PrepareRetry();
+        retryCue = true;
         GameManager.instance.RestartScene();
     }
 
