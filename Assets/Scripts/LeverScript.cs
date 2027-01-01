@@ -32,7 +32,8 @@ public class LeverScript : MonoBehaviour
         string message = null;
         if (Time.time < openedUntil) message = "Door open below";
         else if (target.enabled && player.IsOnLeverRoom) message = PushHint();
-        hint.Update(message, transform.position + Vector3.up * 1.6f, target.enabled ? 4f : 0f);
+        hint.Update(message, transform.position + Vector3.up * 1.6f, target.enabled ? 4f : 0f,
+            message == "Push" ? FayoInput.Action.Grab : FayoInput.Action.None);
     }
 
     private string PushHint()
@@ -45,7 +46,7 @@ public class LeverScript : MonoBehaviour
         if (Mathf.Abs(distance) < reach - tolerance) return "Step back";
         if (Mathf.Abs(distance) > reach + tolerance) return "Move closer";
         if (distance * player.transform.right.x < 0f) return "Face the lever";
-        return "E   Push";
+        return "Push";
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

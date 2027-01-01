@@ -1,7 +1,9 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+#if UNITY_EDITOR_WIN || (UNITY_STANDALONE_WIN && !UNITY_EDITOR)
 using XInputDotNetPure;
+#endif
 #region Debug
 #if UNITY_EDITOR
 using UnityEditor;
@@ -115,7 +117,9 @@ public class PlayerScript : MonoBehaviour
     public void Rumble(float seconds)
     {
         rumbleUntil = Time.unscaledTime + seconds;
+#if UNITY_EDITOR_WIN || (UNITY_STANDALONE_WIN && !UNITY_EDITOR)
         GamePad.SetVibration(PlayerIndex.One, 0, 1f);
+#endif
     }
 
     private void OnDisable() => StopRumble();
@@ -124,7 +128,9 @@ public class PlayerScript : MonoBehaviour
     {
         if (rumbleUntil == 0f) return;
         rumbleUntil = 0f;
+#if UNITY_EDITOR_WIN || (UNITY_STANDALONE_WIN && !UNITY_EDITOR)
         GamePad.SetVibration(PlayerIndex.One, 0, 0);
+#endif
     }
     #endregion
 
@@ -314,14 +320,14 @@ public class PlayerScript : MonoBehaviour
             if (!isAttacking) airStrikeUsed = false;
         }
         if (takingHit || isSwinging || isPushing || scarf.activeSelf || jump ||
-            Input.GetButtonDown("Grab") || Input.GetButtonDown("Dash"))
+            FayoInput.Pressed(FayoInput.Action.Grab) || FayoInput.Pressed(FayoInput.Action.Dash))
         {
             queuedStrike = false;
             return;
         }
 
-        if (Input.GetButtonDown("Melee")) QueueStrike(false);
-        else if (Input.GetButtonDown("Ranged")) QueueStrike(true);
+        if (FayoInput.Pressed(FayoInput.Action.Light)) QueueStrike(false);
+        else if (FayoInput.Pressed(FayoInput.Action.Heavy)) QueueStrike(true);
         if (!queuedStrike) return;
         if (Time.time > queueExpires) { queuedStrike = false; return; }
         if (!isAttacking && !isDashing && !isGrounded && !queuedLong && !airStrikeUsed)
@@ -459,7 +465,7 @@ public class PlayerScript : MonoBehaviour
         }
         if (!branchNearby) return;
         swingHint ??= new InteractionHint(transform);
-        swingHint.Update("E   Swing", transform.position + Vector3.up * 1.65f, 4f);
+        swingHint.Update("Swing", transform.position + Vector3.up * 1.65f, 4f, FayoInput.Action.Grab);
     }
 
     private Collider2D BranchInReach()
@@ -625,14 +631,14 @@ public class PlayerScript : MonoBehaviour
         {
             horizontal = Input.GetAxisRaw("Horizontal");
 
-            jump = Input.GetButtonDown("Jump");
+            jump = FayoInput.Pressed(FayoInput.Action.Jump);
             UpdateStrikes();
 
             if (!isSwinging)
             {
                 // The ground probe still overlaps the floor during the first takeoff ticks.
                 bool rising = isAirborne && myRigidBody2D.linearVelocity.y > 0f;
-                if (Input.GetButtonDown("Grab") && !IsOnLeverRoom && !isDashing && !isAttacking &&
+                if (FayoInput.Pressed(FayoInput.Action.Grab) && !IsOnLeverRoom && !isDashing && !isAttacking &&
                     !isThrowingSwing && !carryingSwing && !isPushing)
                     TryGrabBranch();
                 if (jump && !isAttacking && !isThrowingSwing && !isPushing &&
@@ -644,7 +650,7 @@ public class PlayerScript : MonoBehaviour
 
                 if (isGrounded && !isDashing && !isAttacking && !jump && !isThrowingSwing && !isPushing && !isAirborne)
                 {
-                    if (Input.GetButtonDown("Dash"))
+                    if (FayoInput.Pressed(FayoInput.Action.Dash))
                     {
                         Dash();
                     }
@@ -652,7 +658,7 @@ public class PlayerScript : MonoBehaviour
                     {
                         StartQueuedStrike();
                     }
-                    else if (IsOnLeverRoom && Input.GetButtonDown("Grab"))
+                    else if (IsOnLeverRoom && FayoInput.Pressed(FayoInput.Action.Grab))
                     {
                         myAnimator.SetTrigger("Push");
                         isPushing = true;
@@ -664,7 +670,7 @@ public class PlayerScript : MonoBehaviour
             }
             else if (!isDashing && !isAttacking)
             {
-                if (Input.GetButtonDown("Grab") || jump) AttachToBranch(false);
+                if (FayoInput.Pressed(FayoInput.Action.Grab) || jump) AttachToBranch(false);
             }
         }
     }

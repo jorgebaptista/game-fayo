@@ -4149,6 +4149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   foregroundTree: {fileID: 2800000, guid: 86833a5770940b54db5d947033d7689f, type: 3}
+  playStationController: {fileID: 2800000, guid: 27287c11faa8c824c9bbbdc6e6279f48, type: 3}
 --- !u!1 &341037066
 GameObject:
   m_ObjectHideFlags: 0

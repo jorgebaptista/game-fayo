@@ -8,14 +8,15 @@ internal sealed class TitleSequence
     private const float WalkStart = NodTime + .22f;
     private const float PanStart = NodTime + 1.94f;
     private const float End = NodTime + 2.8f;
-    private const float StudioTime = 3.2f;
+    private const float StudioTime = 4.5f;
     private const float StrikeTime = 18f / 15;
     private readonly Texture2D forest, entrance, face, studio, scarf, sweep;
     private readonly float opened;
     private float started;
     private float Elapsed => Time.unscaledTime - started;
-    internal float StudioOpacity => Mathf.SmoothStep(0, 1, Elapsed / .28f) *
-        Mathf.SmoothStep(0, 1, (StudioTime - Elapsed) / .32f);
+    internal float AwardsOpacity => Mathf.SmoothStep(0, 1, (Elapsed - 1.4f) / .25f) *
+        Mathf.SmoothStep(0, 1, (StudioTime - Elapsed) / .28f);
+    internal Texture2D FestivalBanner { get; private set; }
 
     public TitleSequence(Menu menu)
     {
@@ -26,7 +27,11 @@ internal sealed class TitleSequence
         }
         else
         {
-            if (menu == Menu.Studio) studio = Resources.Load<Texture2D>("FayoMenu/BlueDeer");
+            if (menu == Menu.Studio)
+            {
+                studio = Resources.Load<Texture2D>("FayoMenu/BlueDeer");
+                FestivalBanner = Resources.Load<Texture2D>("FayoMenu/FestivalBanner");
+            }
             forest = Resources.Load<Texture2D>("FayoMenu/Forest");
             entrance = Resources.Load<Texture2D>("FayoMenu/Entrance");
             face = Resources.Load<Texture2D>("FayoMenu/Face");
@@ -54,6 +59,7 @@ internal sealed class TitleSequence
 
     public void Release()
     {
+        ReleaseBanner();
         // Only these sequences use the sheets. Release them before resuming the game.
         if (forest) Resources.UnloadAsset(forest);
         if (entrance) Resources.UnloadAsset(entrance);
@@ -63,6 +69,12 @@ internal sealed class TitleSequence
         if (sweep) Resources.UnloadAsset(sweep);
     }
 
+    internal void ReleaseBanner()
+    {
+        if (FestivalBanner) Resources.UnloadAsset(FestivalBanner);
+        FestivalBanner = null;
+    }
+
     // The returned opacity controls the title lettering and options.
     public float Draw(Rect screen, Menu menu, Texture2D tree)
     {
@@ -70,9 +82,10 @@ internal sealed class TitleSequence
         if (menu == Menu.Studio)
         {
             Shade(screen, 1, new Color(.035f, .045f, .09f));
-            GUI.color = new Color(1, 1, 1, StudioOpacity);
+            float opacity = Mathf.SmoothStep(0, 1, Elapsed / .2f) * Mathf.SmoothStep(0, 1, (1.4f - Elapsed) / .24f);
+            GUI.color = new Color(1, 1, 1, opacity);
             float h = Mathf.Min(.47f * screen.height, screen.width * .52f);
-            GUI.DrawTexture(new Rect(0, screen.height * .36f - h / 2, screen.width, h), studio, ScaleMode.ScaleToFit);
+            GUI.DrawTexture(new Rect(0, (screen.height - h) / 2, screen.width, h), studio, ScaleMode.ScaleToFit);
             return 0;
         }
         if (menu == Menu.Strike)
