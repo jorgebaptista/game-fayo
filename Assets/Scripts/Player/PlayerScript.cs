@@ -697,7 +697,8 @@ public class PlayerScript : MonoBehaviour
         if (isAlive)
         {
             #region Movement
-            if (isGrounded)
+            // After release, the last pendulum speed must not trigger Run on an idle landing.
+            if (isGrounded || carryingSwing)
             {
                 myAnimator.SetFloat("Horizontal", Mathf.Abs(horizontal * 1.5f)); 
             }
