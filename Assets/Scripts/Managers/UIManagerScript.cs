@@ -4,11 +4,12 @@
 [DefaultExecutionOrder(-100)]
 public class UIManagerScript : MonoBehaviour
 {
-    public enum Menu { Playing, Title, Paused, Defeat, Victory, Intro, Studio, Strike }
-    internal enum Choice { Play, Resume, Restart, Title, Quit }
+    public enum Menu { Playing, Title, Paused, Defeat, Victory, Intro, Studio, Strike, Controls }
+    internal enum Choice { Play, Resume, Restart, Title, Quit, Controls, Back }
 
-    private static readonly Choice[] Launch = { Choice.Play, Choice.Quit };
-    private static readonly Choice[] PauseOptions = { Choice.Resume, Choice.Restart, Choice.Title, Choice.Quit };
+    private static readonly Choice[] Launch = { Choice.Play, Choice.Controls, Choice.Quit };
+    private static readonly Choice[] PauseOptions = { Choice.Resume, Choice.Controls, Choice.Restart, Choice.Title, Choice.Quit };
+    private static readonly Choice[] ControlsOptions = { Choice.Back };
     private static readonly Choice[] Results = { Choice.Restart, Choice.Title, Choice.Quit };
     private static Menu launch;
 
@@ -47,7 +48,7 @@ public class UIManagerScript : MonoBehaviour
         if (menu == Menu.Studio || menu == Menu.Strike || menu == Menu.Title)
             title ??= new TitleSequence(menu);
         else if (menu == Menu.Intro) title.StartWalk();
-        else if (title != null)
+        else if (title != null && menu != Menu.Controls)
         {
             title.Release();
             title = null;
@@ -56,7 +57,7 @@ public class UIManagerScript : MonoBehaviour
         changedFrame = Time.frameCount;
         Time.timeScale = menu == Menu.Playing ? 1f : 0f;
         options = menu == Menu.Title || menu == Menu.Intro ? Launch :
-            menu == Menu.Paused ? PauseOptions : Results;
+            menu == Menu.Paused ? PauseOptions : menu == Menu.Controls ? ControlsOptions : Results;
         selected = 0;
         lastMouse = Input.mousePosition;
         stick = StickDirection();
@@ -73,8 +74,11 @@ public class UIManagerScript : MonoBehaviour
         if (Current != Menu.Playing) Time.timeScale = 1f;
     }
 
+    private bool InSequence => Current == Menu.Studio || Current == Menu.Intro || Current == Menu.Strike;
+
     public void TogglePause()
     {
+        if (Current == Menu.Controls) { Confirm(); return; }
         if (Current == Menu.Playing) Show(Menu.Paused);
         else if (Current == Menu.Paused) Show(Menu.Playing);
     }
@@ -89,13 +93,19 @@ public class UIManagerScript : MonoBehaviour
     public void Confirm()
     {
         if (Current == Menu.Playing) return;
-        if (title != null && Current != Menu.Title)
+        if (InSequence)
         {
             Show(Current == Menu.Studio ? Menu.Title : Current == Menu.Strike ? Menu.Victory : Menu.Playing);
             return;
         }
         switch (options[selected])
         {
+            case Choice.Controls:
+                Show(Menu.Controls);
+                break;
+            case Choice.Back:
+                Show(title != null ? Menu.Title : Menu.Paused);
+                break;
             case Choice.Play:
                 Show(Menu.Intro);
                 break;
@@ -131,7 +141,7 @@ public class UIManagerScript : MonoBehaviour
     private void Update()
     {
         if (changedFrame == Time.frameCount) return;
-        if (title != null && Current != Menu.Title)
+        if (InSequence)
         {
             if (Current == Menu.Strike && Input.GetKeyDown(KeyCode.R))
                 GameManager.instance.RestartScene();
@@ -142,7 +152,7 @@ public class UIManagerScript : MonoBehaviour
         }
         // Cancel also maps to Grab, so only use it when the menu owns input.
         if (Input.GetKeyDown(KeyCode.JoystickButton7) || Input.GetKeyDown(KeyCode.Escape) ||
-            (Current == Menu.Paused && Input.GetButtonDown("Cancel")))
+            ((Current == Menu.Paused || Current == Menu.Controls) && Input.GetButtonDown("Cancel")))
         {
             TogglePause();
             return;

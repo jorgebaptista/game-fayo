@@ -3,6 +3,10 @@ Fayo game
 
 ## Menus and retries
 
+Choose **How to Play** on the title or pause menu for keyboard controls. **Esc** or **Back** returns to the previous menu. At the river, a swing hint appears after four seconds standing still within reach. Once you catch the branch, it stays hidden for the rest of that run. The tree and lever also wait four seconds before offering help. A strike dismisses the tree hint.
+
+Run `Tests/Controls.cs` and `Tests/Hints.cs` separately in fresh Main Play Mode sessions with Unity Pipeline to check both menus and the delayed prompts.
+
 The Windows player opens with Blue Deer, then the title screen. Press **Enter** or **Space** to play. Use **Esc** to pause or resume. Navigate with **W/S** or **Up/Down**, then confirm with **Enter** or **Space**. You can also click an option. Restart reloads the level. Main Menu discards the current run.
 
 Fayo blinks occasionally at the title and nods once when you choose Play, then walks into the forest. The 2018 trailer shows the walk before gameplay and the frontal scarf strike before the final logo. This version uses the strike when you collect the key. Press **Enter**, **Space**, **Esc** or click to skip a sequence. The game clock stays frozen during playback. Restarts bypass the title and studio card.

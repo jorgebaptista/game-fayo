@@ -267,6 +267,7 @@ public class PlayerScript : MonoBehaviour
     private void LateUpdate()
     {
         dashTrail.Tick(isAlive && isDashing);
+        UpdateSwingHint();
     }
     #endregion
 
@@ -433,15 +434,47 @@ public class PlayerScript : MonoBehaviour
     [SerializeField]
     private Collider2D pushTrigger;
 
-    private void TryGrabBranch()
+    private InteractionHint swingHint;
+    private Vector2? hintPosition;
+    private bool learnedSwing, branchNearby;
+
+    private void UpdateSwingHint()
     {
-        if (scarf.activeSelf) return;
-        // The authored check sits at the tip of a fully extended scarf. Search
-        // from overhead to just beyond that point, once, at the input frame.
+        if (learnedSwing) return;
+        if (!isAlive || !isGrounded || IsOnScarf || isAttacking || isDashing || IsOnLeverRoom ||
+            horizontal != 0f || Mathf.Abs(myRigidBody2D.linearVelocity.x) > .05f)
+        {
+            hintPosition = null;
+            swingHint?.Update(null, default);
+            return;
+        }
+
+        // Check reach once per stop, using the same cast as an actual grab.
+        var position = myRigidBody2D.position;
+        if (!hintPosition.HasValue || (position - hintPosition.Value).sqrMagnitude > .01f)
+        {
+            hintPosition = position;
+            swingHint?.Update(null, default);
+            branchNearby = BranchInReach() != null;
+        }
+        if (!branchNearby) return;
+        swingHint ??= new InteractionHint(transform);
+        swingHint.Update("E   Swing", transform.position + Vector3.up * 1.65f, 4f);
+    }
+
+    private Collider2D BranchInReach()
+    {
         Vector2 reach = swingTarget.localPosition;
         Vector2 center = myRigidBody2D.position + Vector2.up * reach.y;
         var target = Physics2D.OverlapBox(center, new Vector2(2f * reach.x + 2f, 4.5f), 0f, branchLayerMask);
-        if (!target || !target.attachedRigidbody || !target.attachedRigidbody.simulated) return;
+        return target && target.attachedRigidbody && target.attachedRigidbody.simulated ? target : null;
+    }
+
+    private void TryGrabBranch()
+    {
+        if (scarf.activeSelf) return;
+        var target = BranchInReach();
+        if (!target) return;
 
         BranchCollider = target;
         if ((target.transform.position.x < transform.position.x) != isFacingLeft) Flip();
@@ -465,6 +498,8 @@ public class PlayerScript : MonoBehaviour
             }
             isThrowingSwing = false;
             isSwinging = true;
+            learnedSwing = true;
+            swingHint?.Update(null, default);
             Vector2 offset = myRigidBody2D.position - BranchCollider.attachedRigidbody.position;
             myDistanceJoint2D.autoConfigureDistance = false;
             myDistanceJoint2D.connectedBody = BranchCollider.attachedRigidbody;
@@ -692,7 +727,12 @@ public class PlayerScript : MonoBehaviour
                     velocity.x = Mathf.MoveTowards(velocity.x, currentMoveSpeed, 18f * Time.fixedDeltaTime);
                     myRigidBody2D.linearVelocity = velocity;
                 }
-                if (isGrounded && velocity.y <= 0.1f) carryingSwing = false;
+                if (isGrounded && velocity.y <= 0.1f)
+                {
+                    // A very short release can reach the ground before the landing clip runs.
+                    carryingSwing = false;
+                    isAirborne = false;
+                }
             }
             #endregion
         }
