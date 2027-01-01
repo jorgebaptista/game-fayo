@@ -34,6 +34,7 @@ public class EnemyScript : MonoBehaviour
     private Color normalTint;
     private Vector2 recoil;
     private HitBurst burst;
+    private AudioManagerScript audioManager;
     private Transform player;
 
     [SerializeField]
@@ -60,6 +61,7 @@ public class EnemyScript : MonoBehaviour
         myAnimator = GetComponent<Animator>();
         myRigidBody2D = GetComponent<Rigidbody2D>();
         normalTint = mySpriteRenderer.color;
+        audioManager = FindFirstObjectByType<AudioManagerScript>();
         var hero = FindFirstObjectByType<PlayerScript>();
         if (hero) player = hero.transform;
     }
@@ -78,6 +80,8 @@ public class EnemyScript : MonoBehaviour
             life -= damage;
             EndAttack();
             ShowImpact(life <= 0f);
+            if (damage > 0f && audioManager)
+                audioManager.PlaySound(life <= 0f ? "EnemyBreak" : "EnemyHit", gameObject);
 
             if (life > 0)
             {

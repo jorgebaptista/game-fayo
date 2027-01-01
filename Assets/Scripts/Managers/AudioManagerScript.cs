@@ -144,6 +144,11 @@ public class AudioManagerScript : MonoBehaviour
 
     private void Awake()
     {
+        if (!sFXAudioSource)
+        {
+            sFXAudioSource = gameObject.AddComponent<AudioSource>();
+            sFXAudioSource.playOnAwake = false;
+        }
         ambience = gameObject.AddComponent<LevelAmbience>();
         foreach (Sound sound in sounds)
         {
