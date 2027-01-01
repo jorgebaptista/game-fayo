@@ -66,6 +66,8 @@ public class LeverScript : MonoBehaviour
             myAnimator.enabled = true;
 
             crystalBlock.SetActive(false);
+            var audioManager = FindFirstObjectByType<AudioManagerScript>();
+            if (audioManager) audioManager.PlaySound("CaveDoor", gameObject);
 
             Camera.main.GetComponent<CameraScript>().ShakeCamera(2f, .1f);
 

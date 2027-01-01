@@ -27,6 +27,20 @@ In the Editor and builds with `FAYO_SWING_PREVIEW`, **F5** restarts at the cross
 
 To check the catch, both release directions and repeat attempts, start Main in Play Mode and run `unity command script eval --file Tests/Swing.cs` with the controls idle.
 
+## Gameplay effects
+
+The Audio Manager plays short effects on a separate 2D source so they can overlap footsteps and attacks. The seven clips in `Assets/Audio/Interact` below are edits of the team's recordings. Volumes can be adjusted independently in Main.
+
+| Cue | Trigger | Original material |
+| --- | --- | --- |
+| EnemyHit / EnemyBreak | A surviving hit or a finishing blow | Tree fall and landing, with attack and fire-out textures on the break |
+| PlayerHurt | Fayo takes damage | Landing, attack, tree fall and fire-out |
+| Dash | The dash starts | Grass, fire-out and tree fall |
+| ScarfCatch / SwingPass | The scarf connects, then passes quickly under the branch | Grass, tree fall and attack for the catch, fire-out for the rush |
+| CaveDoor | The lever opens the door | Tree fall, attack and fire-out |
+
+In a fresh Main Play Mode session, run `unity command script eval --file Tests/GameplayAudio.cs` with controls idle. The test exercises the lever and combat through defeat. Restart Main afterwards.
+
 ## Movement audio in Main
 
 Fayo starts with grass sounds for steps, takeoffs and landings. The Audio Manager's **Melodic Movement Range** fades in the original tonal effects from world X = 16 to X = 176 near the cave lever. Grass stays at 45% of its opening level at the end. Movement cues share the furthest mix reached. Backtracking keeps it and a restart clears it.

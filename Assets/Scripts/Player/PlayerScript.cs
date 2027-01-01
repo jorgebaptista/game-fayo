@@ -42,6 +42,7 @@ public class PlayerScript : MonoBehaviour
             takingHit = true;
 
             currentLife -= damageReceived;
+            if (damageReceived > 0f) PlayEffect("PlayerHurt");
 
             if (damagerTransform != null) FaceEnemy(damagerTransform);
 
@@ -246,6 +247,7 @@ public class PlayerScript : MonoBehaviour
         dashVelocity = (isFacingLeft ? -dashDistance : dashDistance) / (totalDashTicks * Time.fixedDeltaTime);
         dashTrail.Begin();
         nextDashTime = Time.time + dashCooldown;
+        PlayEffect("Dash");
         myAnimator.SetBool("Dashing", true);
     }
 
@@ -411,6 +413,7 @@ public class PlayerScript : MonoBehaviour
     private LayerMask branchLayerMask;
 
     private bool isSwinging;
+    private bool swingPassArmed;
     internal bool IsOnScarf => isThrowingSwing || isSwinging;
 
     private bool isPushing;
@@ -470,6 +473,8 @@ public class PlayerScript : MonoBehaviour
             myDistanceJoint2D.connectedBody = BranchCollider.attachedRigidbody;
             myDistanceJoint2D.distance = offset.magnitude;
             myDistanceJoint2D.enabled = true;
+            swingPassArmed = false;
+            PlayEffect("ScarfCatch");
             myRigidBody2D.linearDamping = swingDrag;
             // Start the arc even from a standstill, without killing a running approach.
             Vector2 tangent = new Vector2(-offset.y, offset.x).normalized;
@@ -510,6 +515,13 @@ public class PlayerScript : MonoBehaviour
         Vector2 radius = (myRigidBody2D.position - myDistanceJoint2D.connectedBody.position).normalized;
         Vector2 tangent = new Vector2(-radius.y, radius.x);
         float speed = Vector2.Dot(myRigidBody2D.linearVelocity, tangent);
+        // Arm away from the bottom so a nearly stationary scarf cannot chatter.
+        if (Mathf.Abs(radius.x) > .25f) swingPassArmed = true;
+        else if (swingPassArmed && radius.y < 0f && Mathf.Abs(radius.x) < .08f)
+        {
+            swingPassArmed = false;
+            if (Mathf.Abs(speed) > 3f) PlayEffect("SwingPass");
+        }
         if (speed * horizontal < SwingDriveLimit)
             myRigidBody2D.AddForce(tangent * (horizontal * baseSwingForce * Mathf.Max(0f, -radius.y)));
         myAnimator.SetFloat("Horizontal", myRigidBody2D.linearVelocity.x);

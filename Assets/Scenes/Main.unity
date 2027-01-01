@@ -27054,6 +27054,118 @@ MonoBehaviour:
     randomizePitch: 0
     pitch: 1
     minPitch: 0.5
+  - name: EnemyHit
+    variations:
+    - clip: {fileID: 8300000, guid: d44d919f97064edcb62409b384abb971, type: 3}
+      gain: 1
+    type: 1
+    spatialize: 0
+    overrideAudioSource: 0
+    minDistance: 3
+    maxDistance: 10
+    rolloffMode: 1
+    randomizeVol: 0
+    volume: 1
+    minVolume: 0.5
+    randomizePitch: 0
+    pitch: 1
+    minPitch: 0.5
+  - name: EnemyBreak
+    variations:
+    - clip: {fileID: 8300000, guid: 586e531ed5f348abb194a050f9fc7d2e, type: 3}
+      gain: 1
+    type: 1
+    spatialize: 0
+    overrideAudioSource: 0
+    minDistance: 3
+    maxDistance: 10
+    rolloffMode: 1
+    randomizeVol: 0
+    volume: 1
+    minVolume: 0.5
+    randomizePitch: 0
+    pitch: 1
+    minPitch: 0.5
+  - name: PlayerHurt
+    variations:
+    - clip: {fileID: 8300000, guid: 34baf6d4a9a84872bcb8f78fbb84417d, type: 3}
+      gain: 1
+    type: 1
+    spatialize: 0
+    overrideAudioSource: 0
+    minDistance: 3
+    maxDistance: 10
+    rolloffMode: 1
+    randomizeVol: 0
+    volume: 1
+    minVolume: 0.5
+    randomizePitch: 0
+    pitch: 1
+    minPitch: 0.5
+  - name: Dash
+    variations:
+    - clip: {fileID: 8300000, guid: 5039b781cd8548c49129313e0f6e3cd5, type: 3}
+      gain: 1
+    type: 1
+    spatialize: 0
+    overrideAudioSource: 0
+    minDistance: 3
+    maxDistance: 10
+    rolloffMode: 1
+    randomizeVol: 0
+    volume: 1
+    minVolume: 0.5
+    randomizePitch: 0
+    pitch: 1
+    minPitch: 0.5
+  - name: ScarfCatch
+    variations:
+    - clip: {fileID: 8300000, guid: 95fb1cba0d924821a0522bb0e13e6566, type: 3}
+      gain: 1
+    type: 1
+    spatialize: 0
+    overrideAudioSource: 0
+    minDistance: 3
+    maxDistance: 10
+    rolloffMode: 1
+    randomizeVol: 0
+    volume: 1
+    minVolume: 0.5
+    randomizePitch: 0
+    pitch: 1
+    minPitch: 0.5
+  - name: SwingPass
+    variations:
+    - clip: {fileID: 8300000, guid: 46c6225f5f1144f5a06a79430e894e8f, type: 3}
+      gain: 1
+    type: 1
+    spatialize: 0
+    overrideAudioSource: 0
+    minDistance: 3
+    maxDistance: 10
+    rolloffMode: 1
+    randomizeVol: 0
+    volume: 1
+    minVolume: 0.5
+    randomizePitch: 0
+    pitch: 1
+    minPitch: 0.5
+  - name: CaveDoor
+    variations:
+    - clip: {fileID: 8300000, guid: 26251cb324e147cf8504fe059b9071c8, type: 3}
+      gain: 1
+    type: 1
+    spatialize: 0
+    overrideAudioSource: 0
+    minDistance: 3
+    maxDistance: 10
+    rolloffMode: 1
+    randomizeVol: 0
+    volume: 1
+    minVolume: 0.5
+    randomizePitch: 0
+    pitch: 1
+    minPitch: 0.5
 --- !u!1 &2145999165
 GameObject:
   m_ObjectHideFlags: 0
