@@ -94,7 +94,8 @@ public class GameOverScript : MonoBehaviour
                 Menu.Victory => "Key Found!",
                 _ => "Fayo"
             };
-            Label(Centered(-166, 560, 110), heading, 68);
+            GUI.DrawTexture(Centered(-166, 560, 76), heading == "Fayo" && logo
+                ? logo : MenuLettering.Get(heading), ScaleMode.ScaleToFit);
         }
 
         for (int i = 0; i < options.Length; i++)
@@ -105,7 +106,10 @@ public class GameOverScript : MonoBehaviour
                 Choice.Resume => resume,
                 Choice.Restart => restart,
                 Choice.Quit => quit,
-                _ => null
+                Choice.Title => MenuLettering.Get("Main Menu"),
+                Choice.Controls => MenuLettering.Get("How to Play"),
+                Choice.Back => MenuLettering.Get("Back"),
+                _ => MenuLettering.Get("Play")
             };
             GUI.color = (i == selected ? Honey : Ivory) * fade;
             if (i == selected)
@@ -117,24 +121,9 @@ public class GameOverScript : MonoBehaviour
                 GUI.DrawTexture(marker, Texture2D.whiteTexture);
                 GUI.matrix = previous;
             }
-            if (art)
-            {
-                float height = (i == selected ? 46 : 41) * Scale;
-                GUI.DrawTexture(new Rect(row.x, row.center.y - height / 2, row.width, height),
-                    art, ScaleMode.ScaleToFit);
-            }
-            else
-            {
-                string text = options[i] switch
-                {
-                    Choice.Title => "MAIN MENU",
-                    Choice.Controls => "HOW TO PLAY",
-                    Choice.Back => "BACK",
-                    _ => "PLAY"
-                };
-                int size = options[i] == Choice.Controls ? 28 : 32;
-                Label(row, text, i == selected ? size + 3 : size);
-            }
+            float height = (i == selected ? 46 : 41) * Scale;
+            GUI.DrawTexture(new Rect(row.x, row.center.y - height / 2, row.width, height),
+                art, ScaleMode.ScaleToFit);
         }
 
         if (menu == Menu.Paused || menu == Menu.Victory || menu == Menu.Defeat)

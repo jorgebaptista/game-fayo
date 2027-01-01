@@ -1563,6 +1563,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 148560626}
+  - component: {fileID: 148560627}
   m_Layer: 0
   m_Name: Crystal Cave
   m_TagString: Untagged
@@ -1606,6 +1607,24 @@ Transform:
   - {fileID: 1379562401}
   m_Father: {fileID: 1122815117}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &148560627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 148560625}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 364cdb653928486b9c824f843aee52e4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  backdrop: {fileID: 21300000, guid: 9123531506fd3604a87c5735ea587eed, type: 3}
+  blueWash: {fileID: 21300000, guid: 162bc1000b06946429f3f5ecbefaa3e1, type: 3}
+  spark: {fileID: 21300000, guid: 5c1a17761b816414fab49edc94a05968, type: 3}
+  lamps:
+  - {fileID: 1224091793}
+  - {fileID: 1852663650}
 --- !u!1 &150977796
 GameObject:
   m_ObjectHideFlags: 0

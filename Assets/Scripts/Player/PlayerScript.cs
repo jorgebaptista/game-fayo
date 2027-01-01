@@ -209,10 +209,12 @@ public class PlayerScript : MonoBehaviour
     LayerMask groundLayerMask;
 
     private bool jump, isGrounded, isAirborne, canDoubleJump = true;
+    private JumpFlourish jumpFlourish;
 
     private void Jump(int jumpIndex)
     {
         PlayMovement("Jump", "MelodicJump");
+        if (jumpIndex == 1) jumpFlourish.Play(groundCheck.position);
         // Frame-zero events can fire before the animator changes double-jump eligibility.
         float force = jumpIndex == 1 ? doubleJumpForce : jumpForce;
         myRigidBody2D.linearVelocity = new Vector2(myRigidBody2D.linearVelocity.x, 0);
@@ -275,6 +277,7 @@ public class PlayerScript : MonoBehaviour
     private void LateUpdate()
     {
         dashTrail.Tick(isAlive && isDashing);
+        jumpFlourish.Tick();
         UpdateSwingHint();
     }
     #endregion
@@ -618,6 +621,8 @@ public class PlayerScript : MonoBehaviour
         audioManager = FindFirstObjectByType<AudioManagerScript>();
         myAnimator = GetComponent<Animator>();
         dashTrail = new DashTrail(GetComponent<SpriteRenderer>());
+        jumpFlourish = new JumpFlourish(GetComponent<SpriteRenderer>());
+        ContactShadow.Attach(GetComponent<CircleCollider2D>(), () => isAlive);
         myDistanceJoint2D = GetComponent<DistanceJoint2D>();
 
         myRigidBody2D = GetComponent<Rigidbody2D>();
@@ -692,7 +697,8 @@ public class PlayerScript : MonoBehaviour
         if (isAlive)
         {
             #region Movement
-            if (isGrounded)
+            // After release, the last pendulum speed must not trigger Run on an idle landing.
+            if (isGrounded || carryingSwing)
             {
                 myAnimator.SetFloat("Horizontal", Mathf.Abs(horizontal * 1.5f)); 
             }
