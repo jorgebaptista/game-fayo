@@ -417,6 +417,7 @@ public class PlayerScript : MonoBehaviour
     [Space]
     [SerializeField]
     private GameObject scarf;
+    private EndTriggerScript key;
     [SerializeField]
     private Transform swingTarget;
     [SerializeField]
@@ -480,6 +481,19 @@ public class PlayerScript : MonoBehaviour
         Vector2 center = myRigidBody2D.position + Vector2.up * reach.y;
         var target = Physics2D.OverlapBox(center, new Vector2(2f * reach.x + 2f, 4.5f), 0f, branchLayerMask);
         return target && target.attachedRigidbody && target.attachedRigidbody.simulated ? target : null;
+    }
+
+    // The scarf can claim the key on the ground or in the air, without attaching a joint.
+    internal bool CanGrabKey => isAlive && !takingHit && !isAttacking && !isDashing &&
+        !IsOnScarf && !carryingSwing && !isPushing && !IsOnLeverRoom && !scarf.activeSelf;
+
+    private bool TryGrabKey()
+    {
+        if (!key || !CanGrabKey || GameManager.instance.BlocksInput || !key.InReach(transform.position))
+            return false;
+        if ((key.transform.position.x < transform.position.x) != isFacingLeft) Flip();
+        GameManager.instance.WinGame(key, scarf.GetComponent<ScarfScript>());
+        return true;
     }
 
     private void TryGrabBranch()
@@ -620,6 +634,7 @@ public class PlayerScript : MonoBehaviour
     {
         audioManager = FindFirstObjectByType<AudioManagerScript>();
         myAnimator = GetComponent<Animator>();
+        key = FindFirstObjectByType<EndTriggerScript>();
         dashTrail = new DashTrail(GetComponent<SpriteRenderer>());
         jumpFlourish = new JumpFlourish(GetComponent<SpriteRenderer>());
         ContactShadow.Attach(GetComponent<CircleCollider2D>(), () => isAlive);
@@ -657,7 +672,10 @@ public class PlayerScript : MonoBehaviour
                 bool rising = isAirborne && myRigidBody2D.linearVelocity.y > 0f;
                 if (FayoInput.Pressed(FayoInput.Action.Grab) && !IsOnLeverRoom && !isDashing && !isAttacking &&
                     !isThrowingSwing && !carryingSwing && !isPushing)
+                {
+                    if (TryGrabKey()) return;
                     TryGrabBranch();
+                }
                 if (jump && !isAttacking && !isThrowingSwing && !isPushing &&
                     ((isGrounded && !isAirborne) || (canDoubleJump && (!isGrounded || rising))))
                 {

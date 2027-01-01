@@ -88,7 +88,7 @@ if (ui.Current != Menu.Playing || !GameManager.instance.BlocksInput || Time.time
     throw new System.Exception("Skip should consume its input and start the level.");
 await Wait.Until(() => Time.timeSinceLevelLoad > 3f, timeoutMs: 6000);
 
-// The Key's animation owns its world position. Enter its trigger in the final cave.
+// The key needs a deliberate grab, even if Fayo walks straight through it.
 var player = UnityEngine.Object.FindFirstObjectByType<PlayerScript>();
 var key = GameObject.Find("Key");
 Camera.main.GetComponent<CameraScript>().SetupRealLimits(Camera.main,
@@ -96,6 +96,12 @@ Camera.main.GetComponent<CameraScript>().SetupRealLimits(Camera.main,
 var body = player.GetComponent<Rigidbody2D>();
 body.position = (Vector2)key.GetComponent<Collider2D>().bounds.center - Vector2.up * 0.5f;
 body.WakeUp();
+await Wait.Until(() => player.transform.position.x > 202f, timeoutMs: 1000);
+await System.Threading.Tasks.Task.Delay(300);
+if (ui.Current != Menu.Playing || !key.activeSelf) throw new System.Exception("Contact claimed the key.");
+player.SendMessage("TryGrabKey");
+if (ui.Current != Menu.Collect || !GameManager.instance.BlocksInput || Time.timeScale != 0f)
+    throw new System.Exception("Grab did not lock in the pickup.");
 await Wait.Until(() => ui.Current == Menu.Strike, timeoutMs: 2000);
 if (Time.timeScale != 0f || key.activeSelf) throw new System.Exception("Key did not start the ending.");
 await Wait.Until(() => ui.Current == Menu.Victory, timeoutMs: 3000);

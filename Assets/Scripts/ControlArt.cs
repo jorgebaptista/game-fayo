@@ -242,16 +242,16 @@ internal static class ControlArt
         GUI.color = original;
     }
 
-    internal static void DrawFooter(bool paused, float s)
+    internal static void DrawFooter(bool paused, float s, float endingCenter = 0f)
     {
         var original = GUI.color;
         GUI.color = Color.white;
-        var center = new Vector2(Screen.width/2f, Screen.height/2f + 270*s);
+        var center = new Vector2(endingCenter > 0 ? endingCenter : Screen.width/2f, Screen.height/2f + 270*s);
         var pad = FayoInput.Current;
         if (paused || FayoInput.IsKeyboard(pad))
         {
             Button(center-Vector2.right*168*s,32*s,pad,paused ? Action.Pause : Action.Retry);
-            Label(center-Vector2.right*80*s,paused ? "Resume" : "Retry",19*s,Gold);
+            Label(center-Vector2.right*80*s,paused ? "Resume" : endingCenter > 0 ? "Replay" : "Retry",19*s,Gold);
             center.x += 105*s;
         }
         Button(center - Vector2.right*45*s,32*s,pad,Action.Select);

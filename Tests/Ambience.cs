@@ -39,7 +39,16 @@ finally
 }
 await Wait.Until(() => wind.volume > 0.6f, timeoutMs: 3500);
 var key = UnityEngine.Object.FindFirstObjectByType<EndTriggerScript>();
-key.SendMessage("OnTriggerEnter2D", player.GetComponent<CapsuleCollider2D>());
+UnityEngine.Object.FindFirstObjectByType<TriggerCaveFirstCamScript>()
+    .SendMessage("OnTriggerEnter2D", player.GetComponent<Collider2D>());
+Camera.main.GetComponent<CameraScript>().SetupRealLimits(Camera.main,
+    new Vector2(207f, -24.8f), new Vector2(89.84f, -34.82f));
+var body = player.GetComponent<Rigidbody2D>();
+body.position = new Vector2(201f, -31.8f);
+body.WakeUp();
+await Wait.Until(() => player.position.x > 200f, timeoutMs: 1500);
+if (pickup.isPlaying) throw new System.Exception("The pickup cue played before Grab.");
+player.SendMessage("TryGrabKey");
 await Wait.Until(() => pickup.isPlaying && !key.gameObject.activeSelf, timeoutMs: 1500);
 GameManager.instance.RestartScene();
 await Wait.Until(() => !wind && !pickup && UnityEngine.Object.FindFirstObjectByType<LevelAmbience>() != null,
