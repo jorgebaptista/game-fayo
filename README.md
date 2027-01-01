@@ -36,12 +36,14 @@ The Audio Manager plays short effects on a separate 2D source so they can overla
 | EnemyHit / EnemyBreak | A surviving hit or a finishing blow | Tree fall and landing, with attack and fire-out textures on the break |
 | PlayerHurt | Fayo takes damage | Landing, attack, tree fall and fire-out |
 | Dash | The dash starts | Grass, fire-out and tree fall |
-| ScarfCatch / SwingPass | The scarf connects, then passes quickly under the branch | Grass, tree fall and attack for the catch, fire-out for the rush |
+| ScarfCatch / SwingPass | The scarf connects, then passes quickly under the branch | Grass, tree fall and attack for the catch, ambient wind for the rush |
 | CaveDoor | The lever opens the door | Tree fall, attack and fire-out |
 
 In a fresh Main Play Mode session, run `unity command script eval --file Tests/GameplayAudio.cs` with controls idle. The test exercises the lever and combat through defeat. Restart Main afterwards.
 
 ## Movement audio in Main
+
+The third grass contact uses `GrassStepMatched.wav`, a trimmed and equalized edit of `audio_char_stepsgrass03.wav`. Keep its onset and bass close to the first two takes when adjusting the mix.
 
 Fayo starts with grass sounds for steps, takeoffs and landings. The Audio Manager's **Melodic Movement Range** fades in the original tonal effects from world X = 16 to X = 176 near the cave lever. Grass stays at 45% of its opening level at the end. Movement cues share the furthest mix reached. Backtracking keeps it and a restart clears it.
 

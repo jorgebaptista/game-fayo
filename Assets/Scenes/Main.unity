@@ -26930,8 +26930,8 @@ MonoBehaviour:
       gain: 1
     - clip: {fileID: 8300000, guid: fbc93c4877d9f804190e7d66342cdf8e, type: 3}
       gain: 0.95
-    - clip: {fileID: 8300000, guid: 72eb5cd1222194d4dabf7017b7b3b733, type: 3}
-      gain: 1.4
+    - clip: {fileID: 8300000, guid: 76fa13a278d34fe9bc37ded1be6071e6, type: 3}
+      gain: 1
     type: 2
     spatialize: 0
     overrideAudioSource: 0

@@ -50,6 +50,32 @@ var tones = sounds.Single(s => s.name == "MelodicFootstep");
 if (grass.variations.Length != 3 || tones.variations.Length != 6 ||
     grass.variations.Concat(tones.variations).Any(v => !v.clip || v.gain <= 0))
     throw new System.Exception("Incomplete footstep recordings.");
+// Compare the imported takes at playback gain. A late, bass-heavy take breaks the running cadence.
+var onsets = new System.Collections.Generic.List<float>();
+var bassLevels = new System.Collections.Generic.List<float>();
+var levels = new System.Collections.Generic.List<float>();
+foreach (var take in grass.variations)
+{
+    var clip = take.clip;
+    var samples = new float[clip.samples * clip.channels];
+    if (!clip.GetData(samples, 0)) throw new System.Exception("Cannot read " + clip.name);
+    int start = System.Array.FindIndex(samples, s => Mathf.Abs(s) * take.gain > .015f);
+    if (start < 0) throw new System.Exception("Silent grass step " + clip.name);
+    onsets.Add((float)start / clip.channels / clip.frequency);
+    levels.Add(take.gain * Mathf.Sqrt(samples.Average(s => s * s)));
+    // A five-millisecond moving average isolates the low thud below about 200 Hz.
+    int window = (clip.frequency / 200) * clip.channels;
+    float sum = 0f, energy = 0f;
+    for (int i = 0; i < samples.Length; i++)
+    {
+        sum += samples[i] - (i < window ? 0f : samples[i - window]);
+        energy += sum * sum;
+    }
+    bassLevels.Add(take.gain * Mathf.Sqrt(energy / samples.Length) / window);
+}
+if (onsets.Max() - onsets.Min() > .015f || bassLevels.Max() > 2f * bassLevels.Min() ||
+    levels.Max() > 1.3f * levels.Min())
+    throw new System.Exception($"Grass steps differ in timing or level. Onsets {string.Join(", ", onsets)}. Bass {string.Join(", ", bassLevels)}. RMS {string.Join(", ", levels)}.");
 foreach (var pair in new[] { ("Jump", "UP"), ("Landing", "DOWN") })
 {
     string prefix = "audio_char_jump" + pair.Item2;
@@ -83,7 +109,9 @@ try
         if (Mathf.Abs(mix - expected[index]) > 0.001f ||
             (int)cursor.GetValue(tones) != index % 6 || (int)cursor.GetValue(grass) != (index + 2) % 3 ||
             (int)cursor.GetValue(jumpTones) != index % 2 || (int)cursor.GetValue(landingTones) != index % 2)
-            throw new System.Exception($"Incorrect movement layers at {x}, mix {mix}.");
+            throw new System.Exception($"Incorrect movement layers at {x}, mix {mix}. " +
+                $"Grass {cursor.GetValue(grass)}, tones {cursor.GetValue(tones)}, " +
+                $"jump {cursor.GetValue(jumpTones)}, landing {cursor.GetValue(landingTones)}, player {player.transform.position}.");
         index++;
     }
 }
