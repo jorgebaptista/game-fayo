@@ -1,9 +1,20 @@
-# game-fayo
-Fayo game
+# Fayo
+
+Fayo is a hand-drawn platformer where a scarf doubles as a grappling hook and a weapon. Cross the river, open the cave door and find the key.
+
+Team Fayo won **Best Children’s Game** (Melhor Jogo Infantil) and received a **Best Game** nomination at the 2018 PlayStation Talents awards in Portugal. [Full results at PróximoNível](https://proximonivel.pt/keo-vence-os-premios-playstation-talents-em-portugal/) · [2018 awards ceremony and winners](https://canoticias.pt/premios-playstation-2018-gala-completa-playstation/)
 
 ## Menus and retries
 
-The Windows player opens with Blue Deer, then the title screen. Press **Enter** or **Space** to play. Use **Esc** to pause or resume. Navigate with **W/S** or **Up/Down**, then confirm with **Enter** or **Space**. You can also click an option. Restart reloads the level. Main Menu discards the current run.
+Choose **How to Play** on the title or pause menu. The diagram and hints follow keyboard and gamepad input. Keyboard labels use Windows or Mac conventions according to the operating system. Click a tab or press **Left/Right** to preview any diagram. **Esc** or **Back** returns to the previous menu.
+
+On Windows, move with the left stick. Jump with **A / ×**, use **X / □** for a light attack and **Y / △** for a heavy attack, grab with **B / ○** and dash with **LB / L1**. Press **Menu / Options** to pause. Unity identifies pads by the name the driver reports. A PlayStation pad presented as XInput uses Xbox prompts. Unknown models default to Xbox. Mac keyboard labels and simulated controller reports have been checked in the Windows editor. Native macOS and physical controllers still need playtesting.
+
+At the river, a swing hint appears after four seconds standing still within reach. Once you catch the branch, it stays hidden for the rest of that run. The tree and lever also wait four seconds before offering help. A strike dismisses the tree hint.
+
+Run `Tests/InputDevices.cs`, `Tests/Controls.cs` and `Tests/Hints.cs` separately in fresh Main Play Mode sessions with Unity Pipeline to check device selection, bindings, menus and delayed prompts.
+
+The skippable opening shows Blue Deer, followed by the PlayStation win and the four laurels from the team’s 2018 promotional banner. Press **Enter** or **Space** on the title to play. Use **Esc** to pause or resume. Navigate with **W/S** or **Up/Down**, then confirm with **Enter** or **Space**. You can also click an option. Restart reloads the level. Main Menu discards the current run.
 
 Fayo blinks occasionally at the title and nods once when you choose Play, then walks into the forest. The 2018 trailer shows the walk before gameplay and the frontal scarf strike before the final logo. This version uses the strike when you collect the key. Press **Enter**, **Space**, **Esc** or click to skip a sequence. The game clock stays frozen during playback. Restarts bypass the title and studio card.
 

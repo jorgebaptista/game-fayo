@@ -4,11 +4,12 @@
 [DefaultExecutionOrder(-100)]
 public class UIManagerScript : MonoBehaviour
 {
-    public enum Menu { Playing, Title, Paused, Defeat, Victory, Intro, Studio, Strike }
-    internal enum Choice { Play, Resume, Restart, Title, Quit }
+    public enum Menu { Playing, Title, Paused, Defeat, Victory, Intro, Studio, Strike, Controls }
+    internal enum Choice { Play, Resume, Restart, Title, Quit, Controls, Back }
 
-    private static readonly Choice[] Launch = { Choice.Play, Choice.Quit };
-    private static readonly Choice[] PauseOptions = { Choice.Resume, Choice.Restart, Choice.Title, Choice.Quit };
+    private static readonly Choice[] Launch = { Choice.Play, Choice.Controls, Choice.Quit };
+    private static readonly Choice[] PauseOptions = { Choice.Resume, Choice.Controls, Choice.Restart, Choice.Title, Choice.Quit };
+    private static readonly Choice[] ControlsOptions = { Choice.Back };
     private static readonly Choice[] Results = { Choice.Restart, Choice.Title, Choice.Quit };
     private static Menu launch;
 
@@ -43,20 +44,22 @@ public class UIManagerScript : MonoBehaviour
 
     internal void Show(Menu menu)
     {
+        if (Current == Menu.Studio && menu != Menu.Studio) title?.ReleaseBanner();
         if (menu == Menu.Victory && Current != Menu.Strike) menu = Menu.Strike;
         if (menu == Menu.Studio || menu == Menu.Strike || menu == Menu.Title)
             title ??= new TitleSequence(menu);
         else if (menu == Menu.Intro) title.StartWalk();
-        else if (title != null)
+        else if (title != null && menu != Menu.Controls)
         {
             title.Release();
             title = null;
         }
         Current = menu;
+        if (menu == Menu.Controls) view.ControlsPage = FayoInput.Current;
         changedFrame = Time.frameCount;
         Time.timeScale = menu == Menu.Playing ? 1f : 0f;
         options = menu == Menu.Title || menu == Menu.Intro ? Launch :
-            menu == Menu.Paused ? PauseOptions : Results;
+            menu == Menu.Paused ? PauseOptions : menu == Menu.Controls ? ControlsOptions : Results;
         selected = 0;
         lastMouse = Input.mousePosition;
         stick = StickDirection();
@@ -73,8 +76,11 @@ public class UIManagerScript : MonoBehaviour
         if (Current != Menu.Playing) Time.timeScale = 1f;
     }
 
+    private bool InSequence => Current == Menu.Studio || Current == Menu.Intro || Current == Menu.Strike;
+
     public void TogglePause()
     {
+        if (Current == Menu.Controls) { Confirm(); return; }
         if (Current == Menu.Playing) Show(Menu.Paused);
         else if (Current == Menu.Paused) Show(Menu.Playing);
     }
@@ -89,13 +95,19 @@ public class UIManagerScript : MonoBehaviour
     public void Confirm()
     {
         if (Current == Menu.Playing) return;
-        if (title != null && Current != Menu.Title)
+        if (InSequence)
         {
             Show(Current == Menu.Studio ? Menu.Title : Current == Menu.Strike ? Menu.Victory : Menu.Playing);
             return;
         }
         switch (options[selected])
         {
+            case Choice.Controls:
+                Show(Menu.Controls);
+                break;
+            case Choice.Back:
+                Show(title != null ? Menu.Title : Menu.Paused);
+                break;
             case Choice.Play:
                 Show(Menu.Intro);
                 break;
@@ -124,30 +136,35 @@ public class UIManagerScript : MonoBehaviour
         return axis > .6f ? 1 : axis < -.6f ? -1 : 0;
     }
 
-    private static bool ConfirmPressed() =>
-        Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) ||
-        Input.GetButtonDown("Jump") || Input.GetKeyDown(KeyCode.JoystickButton0);
-
     private void Update()
     {
+        var previous = FayoInput.Current;
+        FayoInput.Poll();
+        if (Current == Menu.Controls && previous != FayoInput.Current)
+            view.ControlsPage = FayoInput.Current;
         if (changedFrame == Time.frameCount) return;
-        if (title != null && Current != Menu.Title)
+        if (InSequence)
         {
             if (Current == Menu.Strike && Input.GetKeyDown(KeyCode.R))
                 GameManager.instance.RestartScene();
-            else if (title.Finished(Current) || ConfirmPressed() || Input.GetMouseButtonDown(0) ||
-                Input.GetButtonDown("Cancel") || Input.GetKeyDown(KeyCode.JoystickButton7))
+            else if (title.Finished(Current) || FayoInput.Pressed(FayoInput.Action.Select) || Input.GetMouseButtonDown(0) ||
+                FayoInput.PadPressed(FayoInput.Action.Grab) || FayoInput.Pressed(FayoInput.Action.Pause))
                 Confirm();
             return;
         }
-        // Cancel also maps to Grab, so only use it when the menu owns input.
-        if (Input.GetKeyDown(KeyCode.JoystickButton7) || Input.GetKeyDown(KeyCode.Escape) ||
-            (Current == Menu.Paused && Input.GetButtonDown("Cancel")))
+        if (FayoInput.Pressed(FayoInput.Action.Pause) ||
+            ((Current == Menu.Paused || Current == Menu.Controls) && FayoInput.PadPressed(FayoInput.Action.Grab)))
         {
             TogglePause();
             return;
         }
         if (Current == Menu.Playing) return;
+        if (Current == Menu.Controls)
+        {
+            int tab = Input.GetKeyDown(KeyCode.LeftArrow) ? -1 : Input.GetKeyDown(KeyCode.RightArrow) ? 1 : 0;
+            if (tab != 0) view.ControlsPage = (FayoInput.Device)(((int)view.ControlsPage + tab +
+                FayoInput.PageCount) % FayoInput.PageCount);
+        }
 
         int direction = StickDirection();
         int step = direction != stick ? direction : 0;
@@ -162,6 +179,13 @@ public class UIManagerScript : MonoBehaviour
         {
             lastMouse = mouse;
             mouse.y = Screen.height - mouse.y;
+            if (Current == Menu.Controls && click)
+                for (int i = 0; i < FayoInput.PageCount; i++)
+                    if (ControlArt.Tab(i).Contains(mouse))
+                    {
+                        view.ControlsPage = (FayoInput.Device)i;
+                        return;
+                    }
             for (int i = 0; i < options.Length; i++)
             {
                 if (!GameOverScript.Row(Current, i).Contains(mouse)) continue;
@@ -175,7 +199,7 @@ public class UIManagerScript : MonoBehaviour
             }
         }
 
-        if (ConfirmPressed()) Confirm();
+        if (FayoInput.Pressed(FayoInput.Action.Select)) Confirm();
         else if ((Current == Menu.Defeat || Current == Menu.Victory) && Input.GetKeyDown(KeyCode.R))
             RestartFromMenu();
     }

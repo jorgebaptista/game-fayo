@@ -8,9 +8,7 @@ public class LeverScript : MonoBehaviour
     private PlayerScript player;
     private BoxCollider2D push;
     private Collider2D target;
-    private EndTriggerScript key;
     private InteractionHint hint;
-    private InteractionHint keyHint;
     private float openedUntil;
 
     [SerializeField]
@@ -27,8 +25,6 @@ public class LeverScript : MonoBehaviour
         player = FindFirstObjectByType<PlayerScript>();
         push = GameObject.FindGameObjectWithTag("Lever Trigger").GetComponent<BoxCollider2D>();
         hint = new InteractionHint(transform);
-        key = FindFirstObjectByType<EndTriggerScript>();
-        if (key) keyHint = new InteractionHint(key.transform);
     }
 
     private void LateUpdate()
@@ -36,14 +32,8 @@ public class LeverScript : MonoBehaviour
         string message = null;
         if (Time.time < openedUntil) message = "Door open below";
         else if (target.enabled && player.IsOnLeverRoom) message = PushHint();
-        hint.Update(message, transform.position + Vector3.up * 1.6f);
-
-        if (!target.enabled && key && key.isActiveAndEnabled)
-        {
-            var delta = key.transform.position - player.transform.position;
-            keyHint.Update(delta.sqrMagnitude < 16f ? "Touch the key" : null,
-                key.transform.position + Vector3.up * 1.8f, 1.2f);
-        }
+        hint.Update(message, transform.position + Vector3.up * 1.6f, target.enabled ? 4f : 0f,
+            message == "Push" ? FayoInput.Action.Grab : FayoInput.Action.None);
     }
 
     private string PushHint()
@@ -56,7 +46,7 @@ public class LeverScript : MonoBehaviour
         if (Mathf.Abs(distance) < reach - tolerance) return "Step back";
         if (Mathf.Abs(distance) > reach + tolerance) return "Move closer";
         if (distance * player.transform.right.x < 0f) return "Face the lever";
-        return "E   Push";
+        return "Push";
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

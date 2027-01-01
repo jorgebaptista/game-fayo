@@ -28,7 +28,7 @@ public class BridgeScript : MonoBehaviour
     {
         var bounds = target.bounds;
         bool near = !bridgeAnimator.enabled && bounds.SqrDistance(player.position) < 4f;
-        hint.Update(near && firstHit == 0 ? "Left Ctrl   Strike" : null, bounds.center + Vector3.up * 2.4f, 4f);
+        hint.Update(near && firstHit == 0 ? "Strike" : null, bounds.center + Vector3.up * 2.4f, 4f, FayoInput.Action.Light);
 
         if (Time.timeScale == 0f && sound.isPlaying)
         {

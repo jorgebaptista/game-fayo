@@ -29,7 +29,15 @@ if (blinks != 3 || Pose(0, true) != 6 || Pose(.10f, true) != 7 || Pose(.20f, tru
     throw new System.Exception("Expected occasional blinks and a single nod on Play.");
 ui.SendMessage("Show", Menu.Studio);
 if (Time.timeScale != 0f || ui.Current != Menu.Studio) throw new System.Exception("Missing studio card.");
-await Wait.Until(() => ui.Current == Menu.Title, timeoutMs: 3500);
+float cardStarted = Time.unscaledTime;
+var sequence = typeof(UIManagerScript).GetField("title", System.Reflection.BindingFlags.Instance |
+    System.Reflection.BindingFlags.NonPublic).GetValue(ui);
+var banner = sequence.GetType().GetProperty("FestivalBanner", System.Reflection.BindingFlags.Instance |
+    System.Reflection.BindingFlags.NonPublic);
+if (!(banner.GetValue(sequence) is Texture2D)) throw new System.Exception("Missing Fayo festival art.");
+await Wait.Until(() => ui.Current == Menu.Title, timeoutMs: 6500);
+if (Time.unscaledTime - cardStarted < 4f || banner.GetValue(sequence) != null)
+    throw new System.Exception("Opening ended early or held the festival texture on the title.");
 ui.Confirm();
 ui.Confirm();
 await Wait.Until(() => !GameManager.instance.BlocksInput, timeoutMs: 2000);
