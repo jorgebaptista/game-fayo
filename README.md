@@ -2,10 +2,7 @@
 
 The river is too wide to jump. The branch above it is just within reach.
 
-<p>
-  <img src="docs/images/title.png" width="49%" alt="Fayo in a purple scarf beside the hand-painted title">
-  <img src="docs/images/swing.png" width="49%" alt="Fayo swinging over the river by the scarf">
-</p>
+![Fayo catches a branch, swings across the river and lands on the other bank](docs/images/crossing.gif)
 
 **Fayo** is a hand-drawn platformer by Team Fayo. Catch a branch with your scarf, build up speed and let go to sail across the river. Turn a tree into a bridge, fend off Crystal Critters and follow the light of a golden key deep into the cave.
 
@@ -22,7 +19,7 @@ Open **How to Play** from the title or pause menu for the full keyboard and cont
   <img src="docs/images/cave.png" width="49%" alt="Fayo reaching for the glowing key among the cave crystals">
 </p>
 
-Listen as you go. The rustle of grass underfoot takes on a melody, one step at a time. As you descend, the forest music fades into the cave theme without missing a beat.
+Listen as you go. The rustle of grass underfoot takes on a melody, one step at a time. As you descend, the forest music fades into the cave theme.
 
 ## Inside the project
 

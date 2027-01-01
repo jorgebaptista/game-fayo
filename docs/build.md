@@ -19,7 +19,8 @@ $exe = Join-Path $out 'Fayo.exe'
 $log = Join-Path $PWD 'Builds/Windows.log'
 $argsForUnity = @('-batchmode', '-nographics', '-quit', '-projectPath', ('"' + $PWD.Path + '"'),
     '-buildTarget', 'Win64', '-buildWindows64Player', ('"' + $exe + '"'), '-logFile', ('"' + $log + '"'))
-$build = Start-Process -FilePath $env:UNITY_EDITOR -ArgumentList $argsForUnity -WindowStyle Hidden -PassThru -Wait
+$build = Start-Process -FilePath $env:UNITY_EDITOR -ArgumentList $argsForUnity -WindowStyle Hidden -PassThru
+if (!$build.WaitForExit(1800000)) { throw "Unity still running after 30 minutes. See $log" }
 if ($build.ExitCode -ne 0 -or !(Test-Path -LiteralPath $exe)) { throw "See $log" }
 Copy-Item -LiteralPath CREDITS.md -Destination $out
 ```
@@ -29,6 +30,6 @@ Keep the executable, data folder, Mono runtime, Unity runtime files and [credits
 ## Checks
 
 - Check the studio card, title, controls, pause and retry. Listen to the forest and cave mix, recover after a death, grab the key and play again. Check controller prompts with a physical controller.
-- For an automated check, use a **separate disposable copy** of the project. Copy [ReleaseSmoke.cs](../Tests/ReleaseSmoke.cs) into its Assets folder and build a second player. Run that player with `-batchmode -logFile smoke.log`. It mutes playback, advances the menus, probes the music mix, moves Fayo to the key and exits after replay. Check the log for `FAYO SMOKE PASSED` and any audio-device skip. Only package the original player.
+- For an automated check, use a **separate disposable copy** of the project. Copy [ReleaseSmoke.cs](../Tests/ReleaseSmoke.cs) into its Assets folder and build a second player. Run that player with `-batchmode -logFile smoke.log`. It mutes playback, advances the menus, probes the music mix, moves Fayo to the key and exits after replay. Require exit code 0, `FAYO SMOKE PASSED` and no failures or exceptions in the log. Check for any audio-device skip. Only package the original player.
 
 The two streamed tracks are both 154.125 seconds long. They start together and crossfade with altitude between Y = −6 and Y = −24. In the editor, **F9** fades the music off and back on while keeping effects audible.

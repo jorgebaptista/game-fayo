@@ -45,6 +45,7 @@ Download the Windows ZIP, choose **Extract All** and open **Fayo.exe** in the ex
 | Platform | Windows |
 | Genre | Platformer |
 | Tags | 2D, Hand-drawn, Singleplayer, Grappling Hook |
+| Gameplay clip | [River crossing](images/crossing.gif) |
 | Gallery order | [River swing](images/swing.png) · [Forest](images/forest.png) · [Crystal cave](images/cave.png) · [Title](images/title.png) |
 
 Use the [project credits](../CREDITS.md) for attribution. The gallery images are unedited captures from the Unity previews.

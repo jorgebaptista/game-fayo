@@ -8,6 +8,25 @@ using Menu = UIManagerScript.Menu;
 /// <summary>Exercises the standalone launch, depth mix and ending without driving the desktop.</summary>
 public sealed class ReleaseSmoke : MonoBehaviour
 {
+    private bool failed;
+
+    private void OnEnable() => Application.logMessageReceived += CheckLog;
+    private void OnDisable() => Application.logMessageReceived -= CheckLog;
+
+    private void CheckLog(string message, string stack, LogType type)
+    {
+        if (failed || type == LogType.Log || type == LogType.Warning) return;
+        failed = true;
+        StopAllCoroutines();
+        Application.Quit(1);
+    }
+
+    private void Update()
+    {
+        if (!failed && Time.realtimeSinceStartup > 90f)
+            Debug.LogError("FAILED overall timeout");
+    }
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void StartProbe()
     {
@@ -25,8 +44,8 @@ public sealed class ReleaseSmoke : MonoBehaviour
             if (Time.realtimeSinceStartup > deadline)
             {
                 Debug.LogError("FAILED " + check);
-                Application.Quit(1);
-                yield break;
+                // Never resume the calling coroutine after a failed check.
+                while (true) yield return null;
             }
             yield return null;
         }
@@ -51,11 +70,10 @@ public sealed class ReleaseSmoke : MonoBehaviour
         yield return Expect(() => forest.loop && cave.loop && forest.clip.samples == cave.clip.samples &&
             forest.clip.frequency == cave.clip.frequency && Mix(.28f, 0) && wind.volume > .6f, "forest");
         // A headless player can have no audio device. Only claim sample sync with a running DSP.
-        if (AudioSettings.dspTime > 0)
-        {
-            yield return Expect(() => forest.isPlaying && cave.isPlaying && forest.timeSamples > 0 &&
-                cave.timeSamples > 0 && Mathf.Abs(forest.timeSamples - cave.timeSamples) < 2048, "music playback and alignment");
-        }
+        bool hasDevice = AudioSettings.dspTime > 0;
+        bool Aligned() => forest.isPlaying && cave.isPlaying && forest.timeSamples > 0 &&
+            cave.timeSamples > 0 && Mathf.Abs(forest.timeSamples - cave.timeSamples) < 2048;
+        if (hasDevice) yield return Expect(Aligned, "music playback and alignment");
         else Debug.Log("SKIP audio device absent");
         var follow = typeof(LevelAmbience).GetField("player",
             System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
@@ -64,8 +82,10 @@ public sealed class ReleaseSmoke : MonoBehaviour
         follow.SetValue(music, probe.transform);
         probe.transform.position = Vector3.down * 15f;
         yield return Expect(() => Mix(.14f, .09f), "halfway");
+        if (hasDevice) yield return Expect(Aligned, "halfway alignment");
         probe.transform.position = Vector3.down * 28f;
         yield return Expect(() => Mix(0, .18f) && wind.volume < .15f, "cave");
+        if (hasDevice) yield return Expect(Aligned, "cave alignment");
         ui.TogglePause();
         yield return null;
         yield return Expect(() => ui.Current == Menu.Paused && Mix(0, .18f), "pause");
@@ -86,6 +106,7 @@ public sealed class ReleaseSmoke : MonoBehaviour
         ui.Confirm();
         yield return Expect(() => !ui && !forest && !cave && FindFirstObjectByType<UIManagerScript>()?.Current == Menu.Playing,
             "replay and release old sources");
+        if (failed) yield break;
         Debug.Log("FAYO SMOKE PASSED");
         Application.Quit(0);
     }
