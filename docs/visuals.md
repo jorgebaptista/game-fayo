@@ -12,15 +12,18 @@ The Crystal Cave object in Main references three paintings from `Assets/Sprites/
 
 The existing `caveluz2` still marks the key. The butterflies still use the five original poses. Leaves, pollen, shadows and the double-jump strokes are new effects. The new lettering complements the original Resume, Restart and Quit paintings.
 
+## Stopping
+
+The existing Run → End state plays the six original poses in `Player/---temp/Fayo_Run_End.png` at 24 fps. This keeps the previous quarter-second duration. The clip changes only the sprite. Its transitions still accept movement, jump and dash without waiting for the last frame. Run `Tests/Stop.cs` to check the poses, stationary physics body and interruptions. Check the placement of the drawn feet visually as Fayo settles into Idle.
+
 ## Unused artwork
 
 To reproduce the inventory, inspect dependencies of `Assets/Scenes/Main.unity` with `AssetDatabase.GetDependencies` and compare individual sprites against `EditorUtility.CollectDependencies` on the Main scene asset. Account for runtime loads from Resources, especially the menu textures. Static references show what Main can load, not which frames a particular playthrough reaches.
 
-Nine PNGs outside Resources still have no dependency from Main.
+Eight PNGs outside Resources still have no dependency from Main.
 
 | Location under `Assets/Sprites` | What remains |
 | --- | --- |
-| `Player/---temp` | `Fayo_Run_End.png` has six sliced poses. A short stop animation could cancel immediately on input. |
 | `Scenery/Forest/Stones` | `Stones_01.png` contains mossy rocks. |
 | `Scenery/Crystal Cave/Crystals` | `Crystals_Far.png`, `assets_crystal.png` and `crystal_lighting5.png` are sheets of cave artwork. |
 | `Scenery/Crystal Cave/Lights` | Layers 1, 3 and 4 of `light_*layer_crystal.png` remain available for other lighting treatments. |
@@ -35,6 +38,8 @@ Unity also reports 37 unreferenced slices on sheets still in use. These are pote
 | Fayo_Jump | 0, 10–11 |
 | Fayo_Swing | 15–18, 22–26 |
 | Fayo_Swing_02 | 0–15, 19–27 |
+
+Comparing the visible pixels across the swing sheets reduces those 34 unused swing slices to seven distinct drawings absent from the active swing. On the first sheet, 15 and 18 look like transitions between hanging poses. Frame 22 looks like a release. Frames 23–26 show dust at the feet and the scarf settling, making them candidates for a swing landing. Those interpretations are based on the artwork. The retired sheet has the same final five drawings at 19–23.
 
 The archived promotional images include a green forest, a red bridge and a masked figure in `scarf_switch.png`. They show possible art directions. No playable versions of those scenes were identified.
 
