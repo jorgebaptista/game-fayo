@@ -54,3 +54,8 @@ sysinfo.txt
 
 # Crashlytics generated file
 crashlytics-build.properties
+
+# Local Unity upgrade backups and machine-specific package policy
+/ProjectSettings/*.private.*
+/Packages/manifest.json.private.*
+/ProjectSettings/PackageManager.policy
