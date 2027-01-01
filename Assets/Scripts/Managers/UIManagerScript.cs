@@ -79,6 +79,15 @@ public class UIManagerScript : MonoBehaviour
         PlayCue(menuMove);
     }
 
+    private void UpdateControlsPage(int tab, bool deviceChanged)
+    {
+        // An arrow can also switch input devices. Navigate from the page the player saw.
+        if (tab != 0)
+            SelectPage((FayoInput.Device)(((int)view.ControlsPage + tab + FayoInput.PageCount) % FayoInput.PageCount));
+        else if (deviceChanged)
+            view.ControlsPage = FayoInput.Current;
+    }
+
     internal void Show(Menu menu)
     {
         if (Current == Menu.Studio && menu != Menu.Studio) title?.ReleaseBanner();
@@ -182,8 +191,6 @@ public class UIManagerScript : MonoBehaviour
     {
         var previous = FayoInput.Current;
         FayoInput.Poll();
-        if (Current == Menu.Controls && previous != FayoInput.Current)
-            view.ControlsPage = FayoInput.Current;
         if (changedFrame == Time.frameCount) return;
         if (InSequence)
         {
@@ -204,8 +211,7 @@ public class UIManagerScript : MonoBehaviour
         if (Current == Menu.Controls)
         {
             int tab = Input.GetKeyDown(KeyCode.LeftArrow) ? -1 : Input.GetKeyDown(KeyCode.RightArrow) ? 1 : 0;
-            if (tab != 0) SelectPage((FayoInput.Device)(((int)view.ControlsPage + tab +
-                FayoInput.PageCount) % FayoInput.PageCount));
+            UpdateControlsPage(tab, previous != FayoInput.Current);
         }
 
         int direction = StickDirection();

@@ -28,8 +28,16 @@ if (!audio.isPlaying) throw new System.Exception("Selection cue did not start.")
 ui.Confirm();
 Expect(confirm, Menu.Controls);
 var page = tab.GetParameters()[0].ParameterType;
-tab.Invoke(ui, new object[]{System.Enum.Parse(page, "Xbox")});
-tab.Invoke(ui, new object[]{System.Enum.Parse(page, "Mac")});
+var view = typeof(UIManagerScript).GetField("view", flags).GetValue(ui);
+var shown = typeof(GameOverScript).GetProperty("ControlsPage", flags);
+var navigate = typeof(UIManagerScript).GetMethod("UpdateControlsPage", flags);
+foreach (int direction in new[]{-1, 1})
+{
+    tab.Invoke(ui, new object[]{System.Enum.Parse(page, "Xbox")});
+    navigate.Invoke(ui, new object[]{direction, true});
+    if (shown.GetValue(view).ToString() != (direction < 0 ? "PlayStation" : "Keyboard"))
+        throw new System.Exception("An arrow after pad input must move from the visible Xbox page.");
+}
 Expect(move, Menu.Controls);
 ui.TogglePause();
 Expect(back, Menu.Paused);
