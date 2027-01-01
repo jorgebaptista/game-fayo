@@ -6,6 +6,7 @@ internal sealed class InteractionHint
 {
     private readonly Transform owner;
     private Text label;
+    private HintButton button;
     private float elapsed;
 
     internal InteractionHint(Transform owner)
@@ -13,7 +14,8 @@ internal sealed class InteractionHint
         this.owner = owner;
     }
 
-    internal void Update(string message, Vector3 position, float delay = 0f)
+    internal void Update(string message, Vector3 position, float delay = 0f,
+        FayoInput.Action action = FayoInput.Action.None)
     {
         elapsed = message == null ? 0f : elapsed + Time.deltaTime;
         if (message == null || elapsed < delay || Time.timeScale == 0f)
@@ -33,6 +35,8 @@ internal sealed class InteractionHint
             var text = new GameObject("Prompt", typeof(RectTransform), typeof(Text), typeof(Outline));
             text.transform.SetParent(root.transform, false);
             label = text.GetComponent<Text>();
+            button = text.AddComponent<HintButton>();
+            button.Label = label;
             label.rectTransform.sizeDelta = new Vector2(640f, 90f);
             label.rectTransform.localScale = Vector3.one * 0.01f;
             label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -49,6 +53,8 @@ internal sealed class InteractionHint
         // The lever rotates during activation. Keep its confirmation upright.
         label.transform.parent.SetPositionAndRotation(position, Quaternion.identity);
         label.text = message;
+        button.Action = action;
+        label.rectTransform.localPosition = action == FayoInput.Action.None ? Vector3.zero : Vector3.right * .32f;
         label.gameObject.SetActive(true);
     }
 }

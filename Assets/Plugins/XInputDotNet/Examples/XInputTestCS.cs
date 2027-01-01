@@ -1,3 +1,4 @@
+#if UNITY_EDITOR_WIN || (UNITY_STANDALONE_WIN && !UNITY_EDITOR)
 using UnityEngine;
 using XInputDotNetPure; // Required in C#
 
@@ -74,3 +75,4 @@ public class XInputTestCS : MonoBehaviour
         GUI.Label(new Rect(0, 0, Screen.width, Screen.height), text);
     }
 }
+#endif
