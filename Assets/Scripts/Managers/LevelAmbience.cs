@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>Mixes Main's wind by depth and animates the light above the key.</summary>
+/// <summary>Mixes Main's wind and music by depth and animates the light above the key.</summary>
 public sealed class LevelAmbience : MonoBehaviour
 {
     private Transform player;
@@ -9,10 +9,8 @@ public sealed class LevelAmbience : MonoBehaviour
     private SpriteRenderer glow;
     private Vector3 origin;
     private Color tint;
-#if UNITY_EDITOR || FAYO_AUDIO_PREVIEW
     private AudioSource forest, cave;
-    private bool preview = true;
-#endif
+    private bool musicEnabled = true;
 
     private void Awake()
     {
@@ -22,12 +20,14 @@ public sealed class LevelAmbience : MonoBehaviour
         gameObject.AddComponent<ForestDrift>();
         key = FindFirstObjectByType<EndTriggerScript>();
         wind = CreateSource("audio_amb_wind1", true);
+        if (wind) wind.Play();
         pickup = CreateSource("audio_char_interactENDLVL", false);
-#if UNITY_EDITOR || FAYO_AUDIO_PREVIEW
-        // Optional local recordings in the preview project only.
-        forest = CreateSource("FayoPreviewForest", true, optional: true);
-        cave = CreateSource("FayoPreviewCave", true, optional: true);
-#endif
+        forest = CreateSource("FayoForest", true);
+        cave = CreateSource("FayoCave", true);
+        // Both recordings span the same loop. Keep them aligned even while one is silent.
+        double start = AudioSettings.dspTime + .25;
+        if (forest) forest.PlayScheduled(start);
+        if (cave) cave.PlayScheduled(start);
         var overlay = GameObject.Find("caveluz2");
         if (overlay && overlay.TryGetComponent(out glow))
         {
@@ -36,23 +36,19 @@ public sealed class LevelAmbience : MonoBehaviour
         }
     }
 
-    private AudioSource CreateSource(string resource, bool loop, bool optional = false)
+    private AudioSource CreateSource(string resource, bool loop)
     {
         var clip = Resources.Load<AudioClip>(resource);
         if (!clip)
         {
-            if (!optional) Debug.LogError($"Missing ambience resource: {resource}", this);
+            Debug.LogError($"Missing ambience resource: {resource}", this);
             return null;
         }
         var source = gameObject.AddComponent<AudioSource>();
         source.playOnAwake = false;
         source.clip = clip;
         source.loop = loop;
-        if (loop)
-        {
-            source.volume = 0f;
-            source.Play();
-        }
+        if (loop) source.volume = 0f;
         return source;
     }
 
@@ -70,10 +66,10 @@ public sealed class LevelAmbience : MonoBehaviour
         float step = Time.unscaledDeltaTime / 2f;
         if (wind) wind.volume = Mathf.MoveTowards(wind.volume, Mathf.Lerp(0.75f, 0.1f, depth), step);
 #if UNITY_EDITOR || FAYO_AUDIO_PREVIEW
-        if ((forest || cave) && Input.GetKeyDown(KeyCode.F9)) preview = !preview;
-        if (forest) forest.volume = Mathf.MoveTowards(forest.volume, preview ? 0.28f * (1f - depth) : 0f, step * 0.28f);
-        if (cave) cave.volume = Mathf.MoveTowards(cave.volume, preview ? 0.18f * depth : 0f, step * 0.18f);
+        if (Input.GetKeyDown(KeyCode.F9)) musicEnabled = !musicEnabled;
 #endif
+        if (forest) forest.volume = Mathf.MoveTowards(forest.volume, musicEnabled ? 0.28f * (1f - depth) : 0f, step * 0.28f);
+        if (cave) cave.volume = Mathf.MoveTowards(cave.volume, musicEnabled ? 0.18f * depth : 0f, step * 0.18f);
         if (glow)
         {
             float t = Time.timeSinceLevelLoad;
@@ -90,9 +86,7 @@ public sealed class LevelAmbience : MonoBehaviour
         if (wind) wind.Stop();
         if (pickup) pickup.Stop();
         key = null;
-#if UNITY_EDITOR || FAYO_AUDIO_PREVIEW
         if (forest) forest.Stop();
         if (cave) cave.Stop();
-#endif
     }
 }
