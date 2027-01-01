@@ -2,6 +2,10 @@
 
 [Back to Fayo](../README.md) · [Building the game](build.md) · [Play Mode checks](#play-mode-checks)
 
+## Browser controls
+
+Open [Fayo on itch.io](https://jorgebaptista.itch.io/fayo) in a desktop browser. Click inside the game for sound and keyboard focus. Use **J** for light strikes, **K** for heavy strikes and **P** to pause or resume. Escape may leave fullscreen. The other keyboard controls match Windows.
+
 ## Windows controls
 
 | Action | Keyboard | Xbox | PlayStation |

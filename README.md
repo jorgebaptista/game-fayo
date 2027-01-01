@@ -8,7 +8,11 @@ The river is too wide to jump. The branch above it is just within reach.
 
 At the 2018 PlayStation Talents awards in Portugal, Fayo won **Best Children’s Game** (*Melhor Jogo Infantil*) and earned a **Best Game** nomination. [Full results](https://proximonivel.pt/keo-vence-os-premios-playstation-talents-em-portugal/) · [Awards ceremony](https://canoticias.pt/premios-playstation-2018-gala-completa-playstation/)
 
-## Play the Windows demo
+## Play Fayo
+
+[Play on itch.io](https://jorgebaptista.itch.io/fayo) · [Download for Windows](https://github.com/jorgebaptista/game-fayo/releases/tag/demo-1.0)
+
+In a desktop browser, start the game and click inside the frame for sound and keyboard focus. Use **J** and **K** to attack and **P** to pause.
 
 Extract the entire Windows build and run **Fayo.exe**. Press **Enter** to play. Move with **A/D**, jump twice with **Space** and grab with **E**. At the river, tap **E** beneath the purple scarf, then press **Space** as you swing up toward the far bank.
 

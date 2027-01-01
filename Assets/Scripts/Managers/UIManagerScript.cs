@@ -7,10 +7,20 @@ public class UIManagerScript : MonoBehaviour
     public enum Menu { Playing, Title, Paused, Defeat, Victory, Intro, Studio, Strike, Controls, Collect }
     internal enum Choice { Play, Resume, Restart, Title, Quit, Controls, Back }
 
-    private static readonly Choice[] Launch = { Choice.Play, Choice.Controls, Choice.Quit };
-    private static readonly Choice[] PauseOptions = { Choice.Resume, Choice.Controls, Choice.Restart, Choice.Title, Choice.Quit };
+    private static readonly Choice[] Launch = WithExit(Choice.Play, Choice.Controls);
+    private static readonly Choice[] PauseOptions = WithExit(Choice.Resume, Choice.Controls, Choice.Restart, Choice.Title);
     private static readonly Choice[] ControlsOptions = { Choice.Back };
-    private static readonly Choice[] Results = { Choice.Restart, Choice.Title, Choice.Quit };
+    private static readonly Choice[] Results = WithExit(Choice.Restart, Choice.Title);
+
+    private static Choice[] WithExit(params Choice[] choices)
+    {
+#if !UNITY_WEBGL || UNITY_EDITOR
+        System.Array.Resize(ref choices, choices.Length + 1);
+        choices[choices.Length - 1] = Choice.Quit;
+#endif
+        return choices;
+    }
+
     private static Menu launch;
     private static bool retryCue;
 

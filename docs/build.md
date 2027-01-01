@@ -1,4 +1,22 @@
-# Build Fayo for Windows
+# Build Fayo
+
+## Desktop browsers
+
+Install Web Build Support for Unity **6000.3.31f1**. Switch to Web in Build Profiles and run **Build → Fayo for Web** in a clean checkout. For a command-line build, run the editor with `-batchmode -nographics -quit -projectPath "<repo>" -buildTarget WebGL -executeMethod FayoWebBuild.Build -logFile "<log path>"`.
+
+Package the player with Python 3 from the repository root. Choose a fresh ZIP and test folder for each run.
+
+```powershell
+python Tools/Web/package.py Builds/Web Builds/Fayo-Web.zip
+python -m zipfile -e Builds/Fayo-Web.zip Builds/Preview
+python -m http.server 8080 --bind 127.0.0.1 --directory Builds/Preview
+```
+
+Open http://127.0.0.1:8080/ in a desktop browser. Click inside the game, start a run, move and jump, test both strikes with J and K, and use P to open the pause menu and check How to Play. Confirm the console has no loading errors. The wrapper keeps the scene at 16∶9 and uses Unity’s decompression fallback for static hosts.
+
+On itch.io select HTML, upload the ZIP as the browser file, set the frame to 960 × 540 and enable fullscreen. Keep the Windows download available separately. Repeat the checks from a signed-out browser.
+
+## Windows
 
 Use Unity **6000.3.31f1** with Windows x86-64 player support (Mono). The first import restores packages from the Unity registry. The game uses the legacy Input Manager and ships its own music and sound effects.
 

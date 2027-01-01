@@ -81,11 +81,18 @@ internal static class FayoInput
         bool keyboard = action switch
         {
             Action.Jump => Input.GetButtonDown("Jump"),
+#if UNITY_WEBGL && !UNITY_EDITOR
+            // Avoid browser shortcuts involving Ctrl and Alt while moving.
+            Action.Light => Input.GetKeyDown(KeyCode.J),
+            Action.Heavy => Input.GetKeyDown(KeyCode.K),
+            Action.Pause => Input.GetKeyDown(KeyCode.P) || Input.GetKeyDown(KeyCode.Escape),
+#else
             Action.Light => Input.GetButtonDown("Melee"),
             Action.Heavy => Input.GetButtonDown("Ranged"),
+            Action.Pause => Input.GetKeyDown(KeyCode.Escape),
+#endif
             Action.Grab => Input.GetButtonDown("Grab"),
             Action.Dash => Input.GetButtonDown("Dash"),
-            Action.Pause => Input.GetKeyDown(KeyCode.Escape),
             Action.Select => Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)
                 || Input.GetButtonDown("Jump"),
             _ => false
