@@ -6,7 +6,7 @@ var get = typeof(GameOverScript).Assembly.GetType("MenuLettering")
     .GetMethod("Get", BindingFlags.Static | BindingFlags.NonPublic);
 Texture2D Art(string label) => (Texture2D)get.Invoke(null, new object[] { label });
 foreach (string label in new[] { "Play", "How to Play", "Main Menu", "Back",
-    "Paused", "Game Over", "Key Found!", "Fayo" })
+    "Paused", "Game Over", "Demo Complete", "Play Again", "Fayo" })
 {
     var art = Art(label);
     if (!art || art != Art(label) || art.isReadable || art.mipmapCount < 2)
@@ -20,7 +20,7 @@ foreach (int width in new[] { 960, 1280 })
     {
         float rowWidth = 324 * (title ? Mathf.Min(1, width / 980f) : 1);
         float markerRight = 19 + 5 * Mathf.Sqrt(2);
-        foreach (string label in new[] { "Play", "How to Play", "Main Menu", "Back" })
+        foreach (string label in new[] { "Play", "How to Play", "Main Menu", "Back", "Play Again" })
         {
             var art = Art(label);
             float available = label == "Back" ? 260 : rowWidth;

@@ -49,9 +49,17 @@ public class GameManager : MonoBehaviour
         Finish(UIManagerScript.Menu.Defeat);
     }
 
-    public void WinGame()
+    internal void WinGame(EndTriggerScript key, ScarfScript scarf)
     {
-        Finish(UIManagerScript.Menu.Victory);
+        if (BlocksInput) return;
+        Finish(UIManagerScript.Menu.Collect);
+        StartCoroutine(Ending(key, scarf));
+    }
+
+    private System.Collections.IEnumerator Ending(EndTriggerScript key, ScarfScript scarf)
+    {
+        yield return key.PullIn(scarf);
+        uIManager.Show(UIManagerScript.Menu.Strike);
     }
 
     private void Finish(UIManagerScript.Menu result)
@@ -66,7 +74,8 @@ public class GameManager : MonoBehaviour
     {
         // Unloading can hide the dying player after the outgoing UI was destroyed.
         gameOver = true;
-        // LoadScene completes next frame. Stop the outgoing menu from freezing it again.
+        // LoadScene completes next frame. Neither the key pull nor the menu may freeze it again.
+        StopAllCoroutines();
         if (uIManager) uIManager.enabled = false;
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);

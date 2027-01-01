@@ -8,6 +8,15 @@ public class ScarfScript : MonoBehaviour
     private PlayerScript player;
     private Animator animator;
     private bool retracting;
+    private Transform key;
+
+    internal void ReachForKey(Transform target)
+    {
+        key = target;
+        gameObject.SetActive(true);
+        // The level freezes as soon as the key is claimed.
+        animator.updateMode = AnimatorUpdateMode.UnscaledTime;
+    }
 
     private void Awake()
     {
@@ -23,10 +32,10 @@ public class ScarfScript : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (retracting || !player.BranchCollider) return;
+        if (retracting || (!key && !player.BranchCollider)) return;
         // Only the player's joint drives physics. A second dynamic body on a
         // child transform fights it, especially when swinging across the pivot.
-        Vector2 reach = player.transform.InverseTransformPoint(player.BranchCollider.transform.position);
+        Vector2 reach = player.transform.InverseTransformPoint(key ? key.position : player.BranchCollider.transform.position);
         transform.localRotation = Quaternion.Euler(0f, 0f, Vector2.SignedAngle(Tip, reach));
         transform.localScale = Vector3.one * (reach.magnitude / Tip.magnitude);
     }

@@ -26,7 +26,11 @@ The skippable opening shows Blue Deer, followed by the PlayStation win and the f
 
 Fayo blinks occasionally at the title and nods once when you choose Play, then walks into the forest. The 2018 trailer shows the walk before gameplay and the frontal scarf strike before the final logo. This version uses the strike when you collect the key. Press **Enter**, **Space**, **Esc** or click to skip a sequence. The game clock stays frozen during playback. Restarts bypass the title and studio card.
 
-Collect the key in the cave to win. After defeat or victory, press **R** to retry immediately or choose an option. After defeat, you return to your last safe landing on the far bank or at the cave entrance. Restart from Pause and replay after victory both start at the beginning. Neither results screen times out.
+In the final chamber, approach the glowing key and press **Grab** (**E**, **B** or **○**) to pull it in with the scarf. A hint appears after three seconds in reach. Walking past the key leaves it in place. After the skippable close-up, **Demo Complete** offers Play Again, Main Menu and Quit.
+
+After defeat or victory, press **R** to retry immediately or choose an option. After defeat, you return to your last safe landing on the far bank or at the cave entrance. Restart from Pause and replay after victory both start at the beginning. Neither results screen times out.
+
+Run `Tests/KeyEnding.cs`, `Tests/Ambience.cs` and `Tests/Menus.cs` in separate fresh runs of Main to verify the pickup, sound, ending and replay.
 
 Unity Editor Play Mode starts directly in Main. To see the title, pause and choose Main Menu. With Unity Pipeline installed, run `unity command script eval --file Tests/Menus.cs` and `unity command script eval --file Tests/Restart.cs` in separate fresh runs of Main. Leave the controls idle.
 

@@ -4,7 +4,7 @@
 [DefaultExecutionOrder(-100)]
 public class UIManagerScript : MonoBehaviour
 {
-    public enum Menu { Playing, Title, Paused, Defeat, Victory, Intro, Studio, Strike, Controls }
+    public enum Menu { Playing, Title, Paused, Defeat, Victory, Intro, Studio, Strike, Controls, Collect }
     internal enum Choice { Play, Resume, Restart, Title, Quit, Controls, Back }
 
     private static readonly Choice[] Launch = { Choice.Play, Choice.Controls, Choice.Quit };
@@ -91,7 +91,6 @@ public class UIManagerScript : MonoBehaviour
     internal void Show(Menu menu)
     {
         if (Current == Menu.Studio && menu != Menu.Studio) title?.ReleaseBanner();
-        if (menu == Menu.Victory && Current != Menu.Strike) menu = Menu.Strike;
         if (menu == Menu.Studio || menu == Menu.Strike || menu == Menu.Title)
             title ??= new TitleSequence(menu);
         else if (menu == Menu.Intro) title.StartWalk();
@@ -142,7 +141,7 @@ public class UIManagerScript : MonoBehaviour
 
     public void Confirm()
     {
-        if (Current == Menu.Playing) return;
+        if (Current == Menu.Playing || Current == Menu.Collect) return;
         if (InSequence)
         {
             Show(Current == Menu.Studio ? Menu.Title : Current == Menu.Strike ? Menu.Victory : Menu.Playing);
@@ -191,7 +190,7 @@ public class UIManagerScript : MonoBehaviour
     {
         var previous = FayoInput.Current;
         FayoInput.Poll();
-        if (changedFrame == Time.frameCount) return;
+        if (changedFrame == Time.frameCount || Current == Menu.Collect) return;
         if (InSequence)
         {
             if (Current == Menu.Strike && Input.GetKeyDown(KeyCode.R))
@@ -270,7 +269,7 @@ public class UIManagerScript : MonoBehaviour
         if (Event.current.type != EventType.Repaint) return;
         if (DisplayedHealth is float health)
             healthHud.Draw(health);
-        else if (Current != Menu.Playing)
+        else if (Current != Menu.Playing && Current != Menu.Collect)
             view.Draw(Current, options, selected, title);
     }
 }
