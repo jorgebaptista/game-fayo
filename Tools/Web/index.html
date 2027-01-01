@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fayo · Team Fayo</title>
+<link rel="icon" href="data:,">
 <style>
   body { margin: 0; height: 100vh; display: grid; place-items: center;
          background: #100e20; color: #fff3da; font: 18px Georgia, serif }
@@ -11,7 +12,7 @@
   progress { display: block; width: min(50vw, 280px); height: 6px;
              margin: 1em auto; accent-color: #ffce75 }
 </style>
-<canvas width="960" height="540" tabindex="0" aria-label="Fayo"></canvas>
+<canvas id="unity-canvas" width="960" height="540" tabindex="0" aria-label="Fayo"></canvas>
 <div id="loading" role="status">Loading Fayo…<progress max="1" value="0"></progress></div>
 <script src="Build/Web.loader.js"></script>
 <script>

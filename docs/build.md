@@ -14,7 +14,7 @@ python -m http.server 8080 --bind 127.0.0.1 --directory Builds/Preview
 
 Open http://127.0.0.1:8080/ in a desktop browser. Click inside the game, start a run, move and jump, test both strikes with J and K, and use P to open the pause menu and check How to Play. Confirm the console has no loading errors. The wrapper keeps the scene at 16∶9 and uses Unity’s decompression fallback for static hosts.
 
-On itch.io select HTML, upload the ZIP as the browser file, set the frame to 960 × 540 and enable fullscreen. Keep the Windows download available separately. Repeat the checks from a signed-out browser.
+On itch.io select HTML, upload the ZIP as the browser file, set the frame to 960 × 540 and enable fullscreen. Keep the Windows download available separately. Repeat the checks from a signed-out browser. For standard gamepads, check that the bottom face button jumps, the left button strikes, the right button grabs and Menu or Options pauses.
 
 ## Windows
 
