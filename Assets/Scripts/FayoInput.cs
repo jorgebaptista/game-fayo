@@ -103,12 +103,11 @@ internal static class FayoInput
     internal static bool PadPressed(Action action) => !IsKeyboard(Current) && active >= 0 &&
         Input.GetKeyDown(KeyCode.Joystick1Button0 + active * 20 + InputIndex(Current, action, Application.platform));
 
-    // The browser reports standard gamepad positions for both controller families.
-    // Keep the driver's indices separate from the button artwork shown to the player.
+    // Unity's legacy Web input exposes the standard layout with triggers on axes.
+    // Browser button 9 (Menu/Options) arrives as joystick button 7. Keep pad-specific art.
     internal static int InputIndex(Device pad, Action action, RuntimePlatform platform)
     {
-        if (platform != RuntimePlatform.WebGLPlayer) return ButtonIndex(pad, action);
-        return action == Action.Pause ? 9 : ButtonIndex(Device.Xbox, action);
+        return ButtonIndex(platform == RuntimePlatform.WebGLPlayer ? Device.Xbox : pad, action);
     }
 
     internal static int ButtonIndex(Device pad, Action action) => action switch

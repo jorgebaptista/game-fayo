@@ -23,7 +23,7 @@ void DeviceCheck(string name, string expected, int[] buttons)
     var device = identify.Invoke(null, new object[]{name});
     Expect(device.ToString() == expected, "Wrong device for " + name);
     var actions = new[]{"Jump","Light","Heavy","Grab","Dash","Pause","Select"};
-    var standard = new[]{0,2,3,1,4,9,0};
+    var standard = new[]{0,2,3,1,4,7,0};
     for (int i=0;i<actions.Length;i++)
     {
         int button = (int)index.Invoke(null, new object[]{device, System.Enum.Parse(action,actions[i])});
