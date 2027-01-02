@@ -81,11 +81,18 @@ internal static class FayoInput
         bool keyboard = action switch
         {
             Action.Jump => Input.GetButtonDown("Jump"),
+#if UNITY_WEBGL && !UNITY_EDITOR
+            // Avoid browser shortcuts involving Ctrl and Alt while moving.
+            Action.Light => Input.GetKeyDown(KeyCode.J),
+            Action.Heavy => Input.GetKeyDown(KeyCode.K),
+            Action.Pause => Input.GetKeyDown(KeyCode.P) || Input.GetKeyDown(KeyCode.Escape),
+#else
             Action.Light => Input.GetButtonDown("Melee"),
             Action.Heavy => Input.GetButtonDown("Ranged"),
+            Action.Pause => Input.GetKeyDown(KeyCode.Escape),
+#endif
             Action.Grab => Input.GetButtonDown("Grab"),
             Action.Dash => Input.GetButtonDown("Dash"),
-            Action.Pause => Input.GetKeyDown(KeyCode.Escape),
             Action.Select => Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)
                 || Input.GetButtonDown("Jump"),
             _ => false
@@ -94,7 +101,14 @@ internal static class FayoInput
     }
 
     internal static bool PadPressed(Action action) => !IsKeyboard(Current) && active >= 0 &&
-        Input.GetKeyDown(KeyCode.Joystick1Button0 + active * 20 + ButtonIndex(Current, action));
+        Input.GetKeyDown(KeyCode.Joystick1Button0 + active * 20 + InputIndex(Current, action, Application.platform));
+
+    // Unity's legacy Web input exposes the standard layout with triggers on axes.
+    // Browser button 9 (Menu/Options) arrives as joystick button 7. Keep pad-specific art.
+    internal static int InputIndex(Device pad, Action action, RuntimePlatform platform)
+    {
+        return ButtonIndex(platform == RuntimePlatform.WebGLPlayer ? Device.Xbox : pad, action);
+    }
 
     internal static int ButtonIndex(Device pad, Action action) => action switch
     {

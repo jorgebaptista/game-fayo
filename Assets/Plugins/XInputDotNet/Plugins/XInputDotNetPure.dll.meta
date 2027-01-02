@@ -23,6 +23,7 @@ PluginImporter:
           Exclude OSXIntel: 1
           Exclude OSXIntel64: 1
           Exclude OSXUniversal: 1
+          Exclude WebGL: 1
           Exclude Win: 0
           Exclude Win64: 0
     data:
@@ -132,6 +133,12 @@ PluginImporter:
         enabled: 0
         settings:
           CPU: AnyCPU
+    data:
+      first:
+        WebGL: WebGL
+      second:
+        enabled: 0
+        settings: {}
     data:
       first:
         iPhone: iOS

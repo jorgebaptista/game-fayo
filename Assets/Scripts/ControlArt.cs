@@ -108,11 +108,17 @@ internal static class ControlArt
             switch (action)
             {
                 case Action.Jump: Key(c,h,"Space",2.4f); break;
+#if UNITY_WEBGL && !UNITY_EDITOR
+                case Action.Light: Key(c,h,"J",1.65f); break;
+                case Action.Heavy: Key(c,h,"K",1.65f); break;
+                case Action.Pause: Key(c,h,"P",1.65f); break;
+#else
                 case Action.Light: Key(c,h,pad == Pad.Mac ? "control" : "L Ctrl",2f); break;
                 case Action.Heavy: Key(c,h,pad == Pad.Mac ? "option" : "L Alt",2f); break;
+                case Action.Pause: Key(c,h,"Esc",1.65f); break;
+#endif
                 case Action.Grab: Key(c,h,"E"); break;
                 case Action.Dash: Key(c,h,"L Shift",2.35f); break;
-                case Action.Pause: Key(c,h,"Esc",1.65f); break;
                 case Action.Select: Key(c,h,pad == Pad.Mac ? "return" : "Enter",2.1f); break;
                 case Action.Retry: Key(c,h,"R"); break;
             }

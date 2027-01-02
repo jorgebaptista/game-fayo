@@ -2,7 +2,7 @@
 
 ## Short description
 
-Swing across a river, take on Crystal Critters and find a hidden key in this hand-drawn platformer for Windows.
+Swing across a river, take on Crystal Critters and find a hidden key in this hand-drawn platformer.
 
 ## Description
 
@@ -20,8 +20,9 @@ Listen closely along the way. Your first few steps rustle in the grass. By the t
 
 - **A/D** or **←/→** to move. Tap **Space** to jump and again to double jump.
 - **E** to grab or push. Press **E** or **Space** to let go mid-swing.
-- **Left Ctrl** for a quick strike, **Left Alt** for a heavy strike and **Left Shift** to dash.
-- **Esc** to pause. Choose **How to Play** for keyboard and controller diagrams.
+- **Left Shift** to dash. Choose **How to Play** for keyboard and controller diagrams.
+- In the browser, press **J** for a quick strike, **K** for a heavy strike and **P** to pause.
+- On Windows, use **Left Ctrl** for a quick strike, **Left Alt** for a heavy strike and **Esc** to pause.
 
 ### Team Fayo
 
@@ -42,7 +43,7 @@ Download the Windows ZIP, choose **Extract All** and open **Fayo.exe** in the ex
 | Field | Suggested value |
 | --- | --- |
 | Title | Fayo |
-| Platform | Windows |
+| Platform | HTML5 and Windows |
 | Genre | Platformer |
 | Tags | 2D, Hand-drawn, Singleplayer, Grappling Hook |
 | Gameplay clip | [River crossing](images/crossing.gif) |
